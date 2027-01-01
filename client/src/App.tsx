@@ -71,7 +71,13 @@ import BottomNav from "./components/BottomNav";
 import "./App.css";
 
 function Router() {
-  // make sure to consider if you need authentication for certain routes
+  const [location] = useLocation();
+  // Every page opens at the top, like Facebook/YouTube — without this the
+  // previous page's scroll position carries over and the top of the new
+  // page is hidden until the user scrolls back up.
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+  }, [location]);
   return (
     <Switch>
       <Route path={"/"} component={Home} />
