@@ -76,97 +76,31 @@ export function ReelsPage() {
   const shareReelToStory = async (reel: NonNullable<typeof trendingReels>[number]) => { if (!isAuthenticated) { setLocation("/login"); return; } try { await shareToStory.mutateAsync({ mediaUrl: reel.videoUrl, mediaType: "video", caption: reel.caption || "TRILLIONER LINK Short", sourceType: "reel", sourceId: reel.id }); toast.success("Short added to your Story."); } catch (error) { toast.error(error instanceof Error ? error.message : "Could not share this Short to your Story."); } };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 p-4" onTouchStart={onFeedTouchStart} onTouchMove={onFeedTouchMove} onTouchEnd={onFeedTouchEnd}><div className={`mx-auto flex items-center justify-center overflow-hidden text-xs text-purple-100 transition-all ${pullDistance > 0 || refreshing ? "h-9 opacity-100" : "h-0 opacity-0"}`} style={{ transform: `translateY(${Math.min(pullDistance, 20)}px)` }} aria-live="polite"><RefreshCw className={`mr-2 h-4 w-4 ${refreshing ? "animate-spin" : ""}`} />{refreshing ? "Refreshing Shorts…" : pullDistance >= 72 ? "Release to refresh" : "Pull down to refresh"}</div>
+    <div className="min-h-screen bg-[#0f0f0f] p-4" onTouchStart={onFeedTouchStart} onTouchMove={onFeedTouchMove} onTouchEnd={onFeedTouchEnd}><div className={`mx-auto flex items-center justify-center overflow-hidden text-xs text-[#aaaaaa] transition-all ${pullDistance > 0 || refreshing ? "h-9 opacity-100" : "h-0 opacity-0"}`} style={{ transform: `translateY(${Math.min(pullDistance, 20)}px)` }} aria-live="polite"><RefreshCw className={`mr-2 h-4 w-4 ${refreshing ? "animate-spin" : ""}`} />{refreshing ? "Refreshing Reels…" : pullDistance >= 72 ? "Release to refresh" : "Pull down to refresh"}</div>
       <div className="max-w-6xl mx-auto">
         {/* Header */}
-        <div className="mb-8">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"><div><p className="text-xs font-semibold uppercase tracking-[0.24em] text-cyan-300">TRILLIONER LINK / Short-form</p><h1 className="text-4xl font-bold text-white mb-2">Shorts</h1><p className="text-purple-200">Fast, vertical videos built for discovery.</p></div><Button onClick={() => setLocation("/videos")} variant="outline" className="border-purple-300/30 bg-transparent text-white hover:bg-purple-500/15 hover:text-white">Open long-form videos</Button></div>
-        </div>
+        <div className="mb-6 flex items-center justify-between"><h1 className="text-2xl font-bold text-white">Reels</h1><Button onClick={() => setLocation("/videos")} variant="outline" className="rounded-full border-0 bg-[#272727] text-white hover:bg-[#3d3d3d] hover:text-white">Videos</Button></div>
 
-        {/* Create Short Button */}
-        {user && (
-          <Button
-            onClick={() => setShowCreateForm(!showCreateForm)}
-            className="mb-6 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700"
-          >
-            {showCreateForm ? "Cancel" : "Create Short"}
-          </Button>
-        )}
-
-        {/* Create Short Form */}
-        {showCreateForm && (
-          <Card className="mb-8 p-6 bg-slate-800 border-purple-500">
-            <form onSubmit={handleCreateReel} className="space-y-4">
-              <div>
-                <label className="block text-sm font-medium text-purple-200 mb-2">Video URL</label>
-                <Input
-                  value={formData.videoUrl}
-                  onChange={(e) => setFormData({ ...formData, videoUrl: e.target.value })}
-                  placeholder="Enter video URL"
-                  className="bg-slate-700 border-purple-500 text-white"
-                  required
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-purple-200 mb-2">Caption</label>
-                <textarea
-                  value={formData.caption}
-                  onChange={(e) => setFormData({ ...formData, caption: e.target.value })}
-                  placeholder="Enter caption"
-                  className="w-full bg-slate-700 border border-purple-500 text-white rounded p-2"
-                  rows={3}
-                />
-              </div>
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-sm font-medium text-purple-200 mb-2">Thumbnail URL</label>
-                  <Input
-                    value={formData.thumbnail}
-                    onChange={(e) => setFormData({ ...formData, thumbnail: e.target.value })}
-                    placeholder="Enter thumbnail URL"
-                    className="bg-slate-700 border-purple-500 text-white"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-purple-200 mb-2">Duration (seconds)</label>
-                  <Input
-                    type="number"
-                    value={formData.duration}
-                    onChange={(e) => setFormData({ ...formData, duration: parseInt(e.target.value) })}
-                    placeholder="0"
-                    className="bg-slate-700 border-purple-500 text-white"
-                  />
-                </div>
-              </div>
-              <Button
-                type="submit"
-                className="w-full bg-gradient-to-r from-purple-600 to-pink-600"
-                disabled={createReelMutation.isPending}
-              >
-                {createReelMutation.isPending ? "Creating..." : "Create Short"}
-              </Button>
-            </form>
-          </Card>
-        )}
+        {user && <Button onClick={() => setLocation("/creator-dashboard")} className="mb-6 rounded-full bg-white font-semibold text-black hover:bg-[#e5e5e5]">+ Upload Reel</Button>}
 
         {/* Trending Reels */}
         <div>
-          <h2 className="text-2xl font-bold text-white mb-4">Trending Shorts</h2>
+          <h2 className="text-2xl font-bold text-white mb-4">Trending Reels</h2>
           {loadingReels ? (
             <VideoFeedSkeleton variant="short" />
           ) : reelsError ? (
-            <Card className="border-rose-300/30 bg-rose-500/10 p-6 text-rose-100"><p className="font-semibold">Shorts are temporarily unavailable.</p><p className="mt-1 text-sm text-rose-100/70">Refresh the page and try again shortly.</p><Button onClick={() => void refetchReels()} variant="outline" className="mt-4 border-white/20 bg-transparent text-white">Retry</Button></Card>
+            <Card className="border-rose-300/30 bg-rose-500/10 p-6 text-rose-100"><p className="font-semibold">Reels are temporarily unavailable.</p><p className="mt-1 text-sm text-rose-100/70">Refresh the page and try again shortly.</p><Button onClick={() => void refetchReels()} variant="outline" className="mt-4 border-white/20 bg-transparent text-white">Retry</Button></Card>
           ) : trendingReels && trendingReels.length > 0 ? (
             <div className="mx-auto max-w-2xl space-y-6">
               {trendingReels.map((reel) => (
                 <Card
                   key={reel.id}
-                  className="relative overflow-hidden rounded-2xl border border-purple-500 bg-slate-800 p-4 shadow-2xl shadow-purple-950/30 transition-colors hover:border-pink-500" onDoubleClick={() => handleDoubleTapReel(reel.id)}
+                  className="relative overflow-hidden rounded-2xl border border-[#272727] bg-[#0f0f0f] p-4 shadow-2xl  transition-colors hover:border-[#3d3d3d]" onDoubleClick={() => handleDoubleTapReel(reel.id)}
                 >
                   {heartBurstId === reel.id && <div className="pointer-events-none absolute inset-0 z-10 grid place-items-center" aria-hidden="true"><Heart className="h-24 w-24 animate-ping text-rose-400 drop-shadow-[0_0_20px_rgba(251,113,133,0.8)]" /></div>}
                   <video src={reel.videoUrl} poster={reel.thumbnail || undefined} controls playsInline onPlay={() => recordReelPlayback(reel.id)} className="aspect-[9/16] max-h-[72vh] w-full rounded-xl mb-3 bg-black object-cover" aria-label={reel.caption || "Short video"} />
-                  <p className="text-purple-200 text-sm mb-3 line-clamp-2">{reel.caption}</p>
-                  <div className="flex justify-between items-center text-xs text-purple-300 mb-3">
+                  <p className="text-[#f1f1f1] text-sm mb-3 line-clamp-2">{reel.caption}</p>
+                  <div className="flex justify-between items-center text-xs text-[#aaaaaa] mb-3">
                     <span>👁️ {reel.views} views</span>
                     <span>❤️ {reel.likes} likes</span>
                     <span>💬 {reel.comments} comments</span>
@@ -176,7 +110,7 @@ export function ReelsPage() {
               ))}
             </div>
           ) : (
-            <Card className="border-white/10 bg-white/5 p-8 text-center"><p className="text-purple-200">No Shorts are available yet.</p><p className="mt-2 text-sm text-slate-400">Be the first creator to publish a short vertical video.</p>{user && <Button className="mt-5" onClick={() => setShowCreateForm(true)}>Create a Short</Button>}</Card>
+            <Card className="border-white/10 bg-white/5 p-8 text-center"><p className="text-[#f1f1f1]">No Reels yet.</p><p className="mt-2 text-sm text-slate-400">Be the first creator to publish a Reel.</p>{user && <Button className="mt-5 rounded-full bg-white font-semibold text-black hover:bg-[#e5e5e5]" onClick={() => setLocation("/creator-dashboard")}>Upload a Reel</Button>}</Card>
           )}
         </div>
       </div>
