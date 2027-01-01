@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { useLocation } from "wouter";
@@ -34,10 +34,36 @@ export default function Explore() {
   const searchError = postsError || videosError || hashtagsError;
   const searched = searchQuery.trim().length > 0;
   const [followedIds, setFollowedIds] = useState<Set<number>>(new Set());
+  const touchedFollowIds = useRef<Set<number>>(new Set());
+  // Seed from server isFollowing, without overwriting optimistic toggles.
+  useEffect(() => {
+    if (!usersData) return;
+    setFollowedIds((prev) => {
+      const next = new Set(prev);
+      for (const user of usersData as any[]) {
+        if (touchedFollowIds.current.has(user.id)) continue;
+        if (user.isFollowing) next.add(user.id); else next.delete(user.id);
+      }
+      return next;
+    });
+  }, [usersData]);
+  const revertFollow = (targetUserId: number, wasFollowing: boolean) => {
+    setFollowedIds((prev) => { const next = new Set(prev); if (wasFollowing) next.add(targetUserId); else next.delete(targetUserId); return next; });
+  };
   const followMutation = trpc.dualMode.followUser.useMutation({
-    onSuccess: (_data, vars) => { setFollowedIds((prev) => new Set(prev).add(vars.targetUserId)); toast.success("Following"); },
-    onError: (e) => toast.error(e.message || "Could not follow"),
+    onError: (e, vars) => { revertFollow(vars.targetUserId, false); toast.error(e.message || "Could not follow"); },
   });
+  const unfollowMutation = trpc.dualMode.unfollowUser.useMutation({
+    onError: (e, vars) => { revertFollow(vars.targetUserId, true); toast.error(e.message || "Could not unfollow"); },
+  });
+  const toggleFollow = (targetUserId: number) => {
+    const wasFollowing = followedIds.has(targetUserId);
+    touchedFollowIds.current.add(targetUserId);
+    // Instant UI like Facebook — server confirms in the background.
+    revertFollow(targetUserId, !wasFollowing);
+    if (wasFollowing) unfollowMutation.mutate({ targetUserId });
+    else followMutation.mutate({ targetUserId });
+  };
 
   if (!isAuthenticated) {
     return (
@@ -132,13 +158,13 @@ export default function Explore() {
             ) : (
               (usersData || []).map((user: any) => (
                 <div key={user.id} className="suggested-item">
-                  <div className="user-avatar">{user.avatar || "👤"}</div>
+                  <div className="user-avatar">{user.profileImage ? <img src={user.profileImage} alt="" className="h-full w-full rounded-full object-cover" /> : <span className="grid h-full w-full place-items-center rounded-full bg-[#0866ff] font-bold text-white">{(user.name?.[0] ?? "?").toUpperCase()}</span>}</div>
                   <div className="user-info">
                     <p className="user-name">{user.name}</p>
-                    <p className="user-username">@{user.id}</p>
+                    {user.handle && <p className="user-username">@{user.handle}</p>}
                     <p className="user-followers">{user.followers || 0} followers</p>
                   </div>
-                  <button className="follow-btn" disabled={followMutation.isPending || followedIds.has(user.id)} onClick={() => followMutation.mutate({ targetUserId: user.id })}>{followedIds.has(user.id) ? "Following" : "Follow"}</button>
+                  <button type="button" aria-pressed={followedIds.has(user.id)} className={`follow-btn ${followedIds.has(user.id) ? "following" : ""}`} onClick={() => toggleFollow(user.id)}>{followedIds.has(user.id) ? "Following" : "Follow"}</button>
                 </div>
               ))
             )}

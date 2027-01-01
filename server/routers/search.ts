@@ -17,8 +17,8 @@ export const searchRouter = router({
         limit: z.number().min(1).max(100).default(20),
       })
     )
-    .query(async ({ input }) => {
-      return await searchUsers(input.query, input.limit);
+    .query(async ({ input, ctx }) => {
+      return await searchUsers(input.query, input.limit, ctx.user?.id ?? null);
     }),
 
   // Search posts

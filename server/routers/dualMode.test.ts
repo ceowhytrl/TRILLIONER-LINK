@@ -75,9 +75,9 @@ describe("Dual mode read contracts and validation", () => {
     const db = {
       select: vi.fn()
         .mockReturnValueOnce({ from: () => ({ innerJoin: () => ({ where: () => ({ limit: () => ({ offset: () => Promise.resolve(followerRows) }) }) }) }) })
-        .mockReturnValueOnce({ from: () => ({ where: () => Promise.resolve([{ id: 1 }]) }) })
+        .mockReturnValueOnce({ from: () => ({ where: () => Promise.resolve([{ value: 1 }]) }) })
         .mockReturnValueOnce({ from: () => ({ innerJoin: () => ({ where: () => ({ limit: () => ({ offset: () => Promise.resolve(subscriberRows) }) }) }) }) })
-        .mockReturnValueOnce({ from: () => ({ where: () => Promise.resolve([{ id: 2 }]) }) }),
+        .mockReturnValueOnce({ from: () => ({ where: () => Promise.resolve([{ value: 1 }]) }) }),
     };
     vi.mocked(dbModule.getRequiredDb).mockResolvedValue(db as never);
     const caller = dualModeRouter.createCaller({ user: { id: 42 } } as any);
@@ -94,6 +94,7 @@ describe("Dual mode read contracts and validation", () => {
   it("returns the current subscription relationship and rejects missing follow targets", async () => {
     const db = {
       select: vi.fn()
+        .mockReturnValueOnce({ from: () => ({ where: () => ({ limit: () => Promise.resolve([]) }) }) })
         .mockReturnValueOnce({ from: () => ({ where: () => ({ limit: () => Promise.resolve([]) }) }) })
         .mockReturnValueOnce({ from: () => ({ where: () => ({ limit: () => Promise.resolve([]) }) }) }),
     };
@@ -113,8 +114,8 @@ describe("Dual mode relationship lifecycle", () => {
         .mockReturnValueOnce({ from: () => ({ where: () => ({ limit: () => Promise.resolve([]) }) }) })
         .mockReturnValueOnce({ from: () => ({ where: () => Promise.resolve([]) }) })
         .mockReturnValueOnce({ from: () => ({ where: () => Promise.resolve([]) }) })
-        .mockReturnValueOnce({ from: () => ({ where: () => Promise.resolve([{ id: 1 }]) }) })
-        .mockReturnValueOnce({ from: () => ({ where: () => Promise.resolve([{ id: 2 }]) }) }),
+        .mockReturnValueOnce({ from: () => ({ where: () => Promise.resolve([{ value: 1 }]) }) })
+        .mockReturnValueOnce({ from: () => ({ where: () => Promise.resolve([{ value: 2 }]) }) }),
       insert: vi.fn(() => ({ values: vi.fn().mockResolvedValue({}) })),
       update: vi.fn(() => ({ set: vi.fn(() => ({ where: vi.fn().mockResolvedValue({}) })) })),
     };
@@ -131,7 +132,7 @@ describe("Dual mode relationship lifecycle", () => {
       select: vi.fn()
         .mockReturnValueOnce({ from: () => ({ where: () => ({ limit: () => Promise.resolve([{ tier: "premium" }]) }) }) })
         .mockReturnValueOnce({ from: () => ({ innerJoin: () => ({ where: () => ({ limit: () => ({ offset: () => Promise.resolve(subscriptions) }) }) }) }) })
-        .mockReturnValueOnce({ from: () => ({ where: () => Promise.resolve([{ id: 1 }]) }) }),
+        .mockReturnValueOnce({ from: () => ({ where: () => Promise.resolve([{ value: 1 }]) }) }),
     };
     vi.mocked(dbModule.getRequiredDb).mockResolvedValue(db as never);
     const caller = dualModeRouter.createCaller({ user: { id: 42 } } as any);
@@ -143,7 +144,7 @@ describe("Dual mode relationship lifecycle", () => {
     const db = {
       delete: vi.fn(() => ({ where: vi.fn().mockResolvedValue({}) })),
       select: vi.fn()
-        .mockReturnValueOnce({ from: () => ({ where: () => Promise.resolve([]) }) })
+        .mockReturnValueOnce({ from: () => ({ where: () => Promise.resolve([{ value: 0 }]) }) })
         .mockReturnValueOnce({ from: () => ({ where: () => Promise.resolve([]) }) }),
       update: vi.fn(() => ({ set: vi.fn(() => ({ where: vi.fn().mockResolvedValue({}) })) })),
     };
@@ -184,7 +185,7 @@ describe("Dual mode following lifecycle", () => {
     const db = {
       select: vi.fn()
         .mockReturnValueOnce({ from: () => ({ innerJoin: () => ({ where: () => ({ limit: () => ({ offset: () => Promise.resolve(following) }) }) }) }) })
-        .mockReturnValueOnce({ from: () => ({ where: () => Promise.resolve([{ id: 1 }]) }) }),
+        .mockReturnValueOnce({ from: () => ({ where: () => Promise.resolve([{ value: 1 }]) }) }),
     };
     vi.mocked(dbModule.getRequiredDb).mockResolvedValue(db as never);
     expect(await dualModeRouter.createCaller({ user: { id: 42 } } as any).getFollowing({ userId: 42, limit: 5, offset: 0 })).toMatchObject({ following, total: 1 });
@@ -194,8 +195,9 @@ describe("Dual mode following lifecycle", () => {
     const db = {
       delete: vi.fn(() => ({ where: vi.fn().mockResolvedValue({}) })),
       select: vi.fn()
-        .mockReturnValueOnce({ from: () => ({ where: () => Promise.resolve([{ id: 1 }]) }) })
-        .mockReturnValueOnce({ from: () => ({ where: () => Promise.resolve([]) }) }),
+        .mockReturnValueOnce({ from: () => ({ where: () => Promise.resolve([{ value: 1 }]) }) })
+        .mockReturnValueOnce({ from: () => ({ where: () => Promise.resolve([{ value: 0 }]) }) })
+        .mockReturnValueOnce({ from: () => ({ where: () => ({ limit: () => Promise.resolve([]) }) }) }),
       update: vi.fn(() => ({ set: vi.fn(() => ({ where: vi.fn().mockResolvedValue({}) })) })),
     };
     vi.mocked(dbModule.getRequiredDb).mockResolvedValue(db as never);
@@ -215,7 +217,7 @@ describe("Dual mode subscription creation", () => {
         .mockReturnValueOnce({ from: () => ({ where: () => ({ limit: () => Promise.resolve([{ id: 7 }]) }) }) })
         .mockReturnValueOnce({ from: () => ({ where: () => ({ limit: () => Promise.resolve([]) }) }) })
         .mockReturnValueOnce({ from: () => ({ where: () => Promise.resolve([]) }) })
-        .mockReturnValueOnce({ from: () => ({ where: () => Promise.resolve([{ id: 1 }]) }) }),
+        .mockReturnValueOnce({ from: () => ({ where: () => Promise.resolve([{ value: 1 }]) }) }),
       insert: vi.fn(() => ({ values })),
       update: vi.fn(() => ({ set: vi.fn(() => ({ where: vi.fn().mockResolvedValue({}) })) })),
     };

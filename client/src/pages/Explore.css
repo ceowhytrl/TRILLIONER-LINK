@@ -43,7 +43,7 @@
 }
 
 .search-btn {
-  background: linear-gradient(135deg, #3ea6ff 0%, #0866ff 100%);
+  background: #0866ff;
   border: none;
   color: #fff;
   width: 44px;
@@ -255,6 +255,11 @@
   cursor: pointer;
   transition: all 0.3s ease;
   white-space: nowrap;
+}
+
+.follow-btn.following {
+  background: var(--secondary);
+  color: var(--foreground);
 }
 
 .follow-btn:hover {

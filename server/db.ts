@@ -1,4 +1,4 @@
-import { eq, and, desc, sql, gte, lte } from "drizzle-orm";
+import { eq, and, desc, sql, gte, lte, count, inArray } from "drizzle-orm";
 import { drizzle, type MySql2Database } from "drizzle-orm/mysql2";
 import mysql from "mysql2/promise";
 import { 
@@ -690,14 +690,30 @@ export async function getUserConversations(userId: number): Promise<Conversation
 }
 
 // ============ SEARCH QUERIES ============
-export async function searchUsers(query: string, limit: number = 20): Promise<typeof users.$inferSelect[]> {
+export async function searchUsers(query: string, limit: number = 20, viewerId?: number | null) {
   const db = await getDb();
   if (!db) return [];
 
   const pattern = `%${query}%`;
-  return db.select().from(users)
-    .where(sql`${users.name} LIKE ${pattern} OR ${users.email} LIKE ${pattern}`)
+  const rows = await db.select({
+    id: users.id, name: users.name, handle: users.handle,
+    profileImage: users.profileImage, bio: users.bio, accountMode: users.accountMode,
+  }).from(users)
+    .where(sql`${users.name} LIKE ${pattern} OR ${users.handle} LIKE ${pattern} OR ${users.email} LIKE ${pattern}`)
     .limit(limit);
+  if (rows.length === 0) return [];
+  const ids = rows.map((row) => row.id);
+  const [followerCounts, viewerFollows] = await Promise.all([
+    db.select({ userId: follows.followingId, value: count() }).from(follows)
+      .where(inArray(follows.followingId, ids)).groupBy(follows.followingId),
+    viewerId
+      ? db.select({ userId: follows.followingId }).from(follows)
+          .where(and(eq(follows.followerId, viewerId), inArray(follows.followingId, ids)))
+      : Promise.resolve([] as { userId: number }[]),
+  ]);
+  const counts = new Map(followerCounts.map((row) => [row.userId, Number(row.value ?? 0)]));
+  const following = new Set(viewerFollows.map((row) => row.userId));
+  return rows.map((row) => ({ ...row, followers: counts.get(row.id) ?? 0, isFollowing: following.has(row.id) }));
 }
 
 export async function searchPosts(query: string, limit: number = 20): Promise<Post[]> {

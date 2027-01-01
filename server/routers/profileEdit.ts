@@ -4,7 +4,7 @@ import { getDb } from "../db.js";
 import { comments, follows, posts, socialLinkClicks, subscriptions, users, videos } from "../../drizzle/schema.js";
 import { eq } from "drizzle-orm";
 import { buildHandleCandidates, handleSchema, normalizeHandle, validateHandle } from "../handleUtils.js";
-import { count, inArray, sum } from "drizzle-orm";
+import { count, inArray, sql, sum } from "drizzle-orm";
 
 const socialProviders = ["facebook", "instagram", "twitter", "youtube", "tiktok"] as const;
 const allowedSocialHosts: Record<(typeof socialProviders)[number], string[]> = { facebook: ["facebook.com", "www.facebook.com"], instagram: ["instagram.com", "www.instagram.com"], twitter: ["twitter.com", "www.twitter.com", "x.com", "www.x.com"], youtube: ["youtube.com", "www.youtube.com", "youtu.be"], tiktok: ["tiktok.com", "www.tiktok.com"] };
@@ -29,15 +29,20 @@ async function getProfileMetrics(db: any, userId: number) {
 }
 
 export const profileEditRouter = router({
-  getByHandle: publicProcedure.input(z.object({ handle: z.string().trim().min(1).max(64) })).query(async ({ input }) => {
+  getByHandle: publicProcedure.input(z.object({ handle: z.string().trim().min(1).max(64) })).query(async ({ input, ctx }) => {
     const validation = validateHandle(input.handle);
     if (!validation.valid) return null;
     const db = await getDb();
     if (!db) throw new Error("Database not available");
     const [user] = await db.select({ id: users.id, name: users.name, handle: users.handle, profileImage: users.profileImage, bio: users.bio, accountMode: users.accountMode, activeProfileBadge: users.activeProfileBadge, activeProfileTheme: users.activeProfileTheme, linkedAccounts: users.linkedAccounts, createdAt: users.createdAt }).from(users).where(eq(users.handleNormalized, validation.normalized)).limit(1);
     if (!user) return null;
-    const metrics = await getProfileMetrics(db, user.id);
-    return { id: user.id, name: user.name, handle: user.handle, profileImage: user.profileImage, bio: user.bio, accountMode: user.accountMode, activeProfileBadge: user.activeProfileBadge, activeProfileTheme: user.activeProfileTheme, createdAt: user.createdAt, ...metrics, socialLinks: readPublicSocialLinks(user.linkedAccounts), customLinks: readPublicCustomLinks(user.linkedAccounts) };
+    const viewerId = ctx.user?.id;
+    const [metrics, viewerFollow, viewerSubscription] = await Promise.all([
+      getProfileMetrics(db, user.id),
+      viewerId && viewerId !== user.id ? db.select({ id: follows.id }).from(follows).where(sql`${follows.followerId} = ${viewerId} AND ${follows.followingId} = ${user.id}`).limit(1) : Promise.resolve([]),
+      viewerId && viewerId !== user.id ? db.select({ id: subscriptions.id }).from(subscriptions).where(sql`${subscriptions.subscriberId} = ${viewerId} AND ${subscriptions.creatorId} = ${user.id}`).limit(1) : Promise.resolve([]),
+    ]);
+    return { id: user.id, name: user.name, handle: user.handle, profileImage: user.profileImage, bio: user.bio, accountMode: user.accountMode, activeProfileBadge: user.activeProfileBadge, activeProfileTheme: user.activeProfileTheme, createdAt: user.createdAt, ...metrics, socialLinks: readPublicSocialLinks(user.linkedAccounts), customLinks: readPublicCustomLinks(user.linkedAccounts), isFollowing: viewerFollow.length > 0, isSubscribed: viewerSubscription.length > 0 };
   }),
 
   trackSocialLinkClick: publicProcedure.input(z.object({ handle: z.string().trim().min(1).max(64), provider: z.enum(socialProviders) })).mutation(async ({ input, ctx }: any) => {

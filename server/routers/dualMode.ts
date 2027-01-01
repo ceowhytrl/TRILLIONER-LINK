@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { TRPCError } from "@trpc/server";
-import { and, eq } from "drizzle-orm";
+import { and, count, eq } from "drizzle-orm";
 import { protectedProcedure, router } from "../_core/trpc.js";
 import { getRequiredDb } from "../db.js";
 import { follows, notifications, subscriptions, userLevels, userModePreferences, users } from "../../drizzle/schema.js";
@@ -38,11 +38,13 @@ async function ensureModePreferences(db: Awaited<ReturnType<typeof getRequiredDb
     .from(userModePreferences)
     .where(eq(userModePreferences.userId, userId));
   const existingModes = new Set(existing.map((row) => row.mode));
-  for (const mode of ["social", "creator"] as const) {
-    if (!existingModes.has(mode)) {
-      await db.insert(userModePreferences).values({ userId, mode });
-    }
-  }
+  const missing = (["social", "creator"] as const).filter((mode) => !existingModes.has(mode));
+  await Promise.all(missing.map((mode) => db.insert(userModePreferences).values({ userId, mode })));
+}
+
+async function countRows(db: Awaited<ReturnType<typeof getRequiredDb>>, table: typeof follows | typeof subscriptions, where: ReturnType<typeof eq>) {
+  const [row] = await db.select({ value: count() }).from(table).where(where);
+  return Number(row?.value ?? 0);
 }
 
 export const dualModeRouter = router({
@@ -90,24 +92,30 @@ export const dualModeRouter = router({
     .mutation(async ({ ctx, input }) => {
       if (ctx.user.id === input.targetUserId) throw new TRPCError({ code: "BAD_REQUEST", message: "You cannot follow yourself." });
       const db = await getRequiredDb();
-      const [target] = await db.select({ id: users.id }).from(users).where(eq(users.id, input.targetUserId)).limit(1);
+      const [[target], [existing]] = await Promise.all([
+        db.select({ id: users.id }).from(users).where(eq(users.id, input.targetUserId)).limit(1),
+        db.select({ id: follows.id }).from(follows).where(and(
+          eq(follows.followerId, ctx.user.id), eq(follows.followingId, input.targetUserId)
+        )).limit(1),
+      ]);
       if (!target) throw new TRPCError({ code: "NOT_FOUND", message: "User not found." });
-      const [existing] = await db.select({ id: follows.id }).from(follows).where(and(
-        eq(follows.followerId, ctx.user.id), eq(follows.followingId, input.targetUserId)
-      )).limit(1);
       if (existing) throw new TRPCError({ code: "CONFLICT", message: "Already following this user." });
       await db.insert(follows).values({ followerId: ctx.user.id, followingId: input.targetUserId });
-      await ensureModePreferences(db, ctx.user.id);
-      await ensureModePreferences(db, input.targetUserId);
-      const following = await db.select({ id: follows.id }).from(follows).where(eq(follows.followerId, ctx.user.id));
-      const followers = await db.select({ id: follows.id }).from(follows).where(eq(follows.followingId, input.targetUserId));
-      await db.update(userModePreferences).set({ following: following.length, updatedAt: new Date() }).where(and(
-        eq(userModePreferences.userId, ctx.user.id), eq(userModePreferences.mode, "social")
-      ));
-      await db.update(userModePreferences).set({ followers: followers.length, updatedAt: new Date() }).where(and(
-        eq(userModePreferences.userId, input.targetUserId), eq(userModePreferences.mode, "social")
-      ));
-      await syncLevelForAudience(db, input.targetUserId, followers.length);
+      const [, , followingCount, followersCount] = await Promise.all([
+        ensureModePreferences(db, ctx.user.id),
+        ensureModePreferences(db, input.targetUserId),
+        countRows(db, follows, eq(follows.followerId, ctx.user.id)),
+        countRows(db, follows, eq(follows.followingId, input.targetUserId)),
+      ]);
+      await Promise.all([
+        db.update(userModePreferences).set({ following: followingCount, updatedAt: new Date() }).where(and(
+          eq(userModePreferences.userId, ctx.user.id), eq(userModePreferences.mode, "social")
+        )),
+        db.update(userModePreferences).set({ followers: followersCount, updatedAt: new Date() }).where(and(
+          eq(userModePreferences.userId, input.targetUserId), eq(userModePreferences.mode, "social")
+        )),
+      ]);
+      await syncLevelForAudience(db, input.targetUserId, followersCount);
       return { success: true, message: "Successfully followed user." };
     }),
 
@@ -116,15 +124,19 @@ export const dualModeRouter = router({
     .mutation(async ({ ctx, input }) => {
       const db = await getRequiredDb();
       await db.delete(follows).where(and(eq(follows.followerId, ctx.user.id), eq(follows.followingId, input.targetUserId)));
-      const following = await db.select({ id: follows.id }).from(follows).where(eq(follows.followerId, ctx.user.id));
-      const followers = await db.select({ id: follows.id }).from(follows).where(eq(follows.followingId, input.targetUserId));
-      await db.update(userModePreferences).set({ following: following.length, updatedAt: new Date() }).where(and(
-        eq(userModePreferences.userId, ctx.user.id), eq(userModePreferences.mode, "social")
-      ));
-      await db.update(userModePreferences).set({ followers: followers.length, updatedAt: new Date() }).where(and(
-        eq(userModePreferences.userId, input.targetUserId), eq(userModePreferences.mode, "social")
-      ));
-      await syncLevelForAudience(db, input.targetUserId, followers.length);
+      const [followingCount, followersCount] = await Promise.all([
+        countRows(db, follows, eq(follows.followerId, ctx.user.id)),
+        countRows(db, follows, eq(follows.followingId, input.targetUserId)),
+      ]);
+      await Promise.all([
+        db.update(userModePreferences).set({ following: followingCount, updatedAt: new Date() }).where(and(
+          eq(userModePreferences.userId, ctx.user.id), eq(userModePreferences.mode, "social")
+        )),
+        db.update(userModePreferences).set({ followers: followersCount, updatedAt: new Date() }).where(and(
+          eq(userModePreferences.userId, input.targetUserId), eq(userModePreferences.mode, "social")
+        )),
+      ]);
+      await syncLevelForAudience(db, input.targetUserId, followersCount);
       return { success: true, message: "Successfully unfollowed user." };
     }),
 
@@ -132,22 +144,26 @@ export const dualModeRouter = router({
     .input(z.object({ userId: idSchema }).merge(pageSchema))
     .query(async ({ input }) => {
       const db = await getRequiredDb();
-      const followers = await db.select({ id: users.id, name: users.name, profileImage: users.profileImage, bio: users.bio })
-        .from(follows).innerJoin(users, eq(follows.followerId, users.id))
-        .where(eq(follows.followingId, input.userId)).limit(input.limit).offset(input.offset);
-      const total = await db.select({ id: follows.id }).from(follows).where(eq(follows.followingId, input.userId));
-      return { followers, total: total.length, limit: input.limit, offset: input.offset };
+      const [followers, total] = await Promise.all([
+        db.select({ id: users.id, name: users.name, profileImage: users.profileImage, bio: users.bio })
+          .from(follows).innerJoin(users, eq(follows.followerId, users.id))
+          .where(eq(follows.followingId, input.userId)).limit(input.limit).offset(input.offset),
+        countRows(db, follows, eq(follows.followingId, input.userId)),
+      ]);
+      return { followers, total, limit: input.limit, offset: input.offset };
     }),
 
   getFollowing: protectedProcedure
     .input(z.object({ userId: idSchema }).merge(pageSchema))
     .query(async ({ input }) => {
       const db = await getRequiredDb();
-      const following = await db.select({ id: users.id, name: users.name, profileImage: users.profileImage, bio: users.bio })
-        .from(follows).innerJoin(users, eq(follows.followingId, users.id))
-        .where(eq(follows.followerId, input.userId)).limit(input.limit).offset(input.offset);
-      const total = await db.select({ id: follows.id }).from(follows).where(eq(follows.followerId, input.userId));
-      return { following, total: total.length, limit: input.limit, offset: input.offset };
+      const [following, total] = await Promise.all([
+        db.select({ id: users.id, name: users.name, profileImage: users.profileImage, bio: users.bio })
+          .from(follows).innerJoin(users, eq(follows.followingId, users.id))
+          .where(eq(follows.followerId, input.userId)).limit(input.limit).offset(input.offset),
+        countRows(db, follows, eq(follows.followerId, input.userId)),
+      ]);
+      return { following, total, limit: input.limit, offset: input.offset };
     }),
 
   isFollowing: protectedProcedure
@@ -165,19 +181,23 @@ export const dualModeRouter = router({
     .mutation(async ({ ctx, input }) => {
       if (ctx.user.id === input.creatorId) throw new TRPCError({ code: "BAD_REQUEST", message: "You cannot subscribe to yourself." });
       const db = await getRequiredDb();
-      const [creator] = await db.select({ id: users.id }).from(users).where(eq(users.id, input.creatorId)).limit(1);
+      const [[creator], [existing]] = await Promise.all([
+        db.select({ id: users.id }).from(users).where(eq(users.id, input.creatorId)).limit(1),
+        db.select({ id: subscriptions.id }).from(subscriptions).where(and(
+          eq(subscriptions.subscriberId, ctx.user.id), eq(subscriptions.creatorId, input.creatorId)
+        )).limit(1),
+      ]);
       if (!creator) throw new TRPCError({ code: "NOT_FOUND", message: "Creator not found." });
-      const [existing] = await db.select({ id: subscriptions.id }).from(subscriptions).where(and(
-        eq(subscriptions.subscriberId, ctx.user.id), eq(subscriptions.creatorId, input.creatorId)
-      )).limit(1);
       if (existing) throw new TRPCError({ code: "CONFLICT", message: "Already subscribed to this creator." });
       await db.insert(subscriptions).values({ subscriberId: ctx.user.id, creatorId: input.creatorId, subscriptionTier: input.tier });
-      await ensureModePreferences(db, input.creatorId);
-      const count = await db.select({ id: subscriptions.id }).from(subscriptions).where(eq(subscriptions.creatorId, input.creatorId));
-      await db.update(userModePreferences).set({ subscribers: count.length, updatedAt: new Date() }).where(and(
+      const [, subscriberCount] = await Promise.all([
+        ensureModePreferences(db, input.creatorId),
+        countRows(db, subscriptions, eq(subscriptions.creatorId, input.creatorId)),
+      ]);
+      await db.update(userModePreferences).set({ subscribers: subscriberCount, updatedAt: new Date() }).where(and(
         eq(userModePreferences.userId, input.creatorId), eq(userModePreferences.mode, "creator")
       ));
-      await syncLevelForAudience(db, input.creatorId, count.length);
+      await syncLevelForAudience(db, input.creatorId, subscriberCount);
       await db.insert(notifications).values({
         userId: input.creatorId,
         fromUserId: ctx.user.id,
@@ -195,11 +215,11 @@ export const dualModeRouter = router({
       await db.delete(subscriptions).where(and(
         eq(subscriptions.subscriberId, ctx.user.id), eq(subscriptions.creatorId, input.creatorId)
       ));
-      const count = await db.select({ id: subscriptions.id }).from(subscriptions).where(eq(subscriptions.creatorId, input.creatorId));
-      await db.update(userModePreferences).set({ subscribers: count.length, updatedAt: new Date() }).where(and(
+      const subscriberCount = await countRows(db, subscriptions, eq(subscriptions.creatorId, input.creatorId));
+      await db.update(userModePreferences).set({ subscribers: subscriberCount, updatedAt: new Date() }).where(and(
         eq(userModePreferences.userId, input.creatorId), eq(userModePreferences.mode, "creator")
       ));
-      await syncLevelForAudience(db, input.creatorId, count.length);
+      await syncLevelForAudience(db, input.creatorId, subscriberCount);
       return { success: true, message: "Successfully unsubscribed from creator." };
     }),
 
@@ -207,12 +227,14 @@ export const dualModeRouter = router({
     .input(z.object({ creatorId: idSchema }).merge(pageSchema))
     .query(async ({ input }) => {
       const db = await getRequiredDb();
-      const subscribers = await db.select({
-        id: users.id, name: users.name, profileImage: users.profileImage, bio: users.bio, tier: subscriptions.subscriptionTier,
-      }).from(subscriptions).innerJoin(users, eq(subscriptions.subscriberId, users.id))
-        .where(eq(subscriptions.creatorId, input.creatorId)).limit(input.limit).offset(input.offset);
-      const total = await db.select({ id: subscriptions.id }).from(subscriptions).where(eq(subscriptions.creatorId, input.creatorId));
-      return { subscribers, total: total.length, limit: input.limit, offset: input.offset };
+      const [subscribers, total] = await Promise.all([
+        db.select({
+          id: users.id, name: users.name, profileImage: users.profileImage, bio: users.bio, tier: subscriptions.subscriptionTier,
+        }).from(subscriptions).innerJoin(users, eq(subscriptions.subscriberId, users.id))
+          .where(eq(subscriptions.creatorId, input.creatorId)).limit(input.limit).offset(input.offset),
+        countRows(db, subscriptions, eq(subscriptions.creatorId, input.creatorId)),
+      ]);
+      return { subscribers, total, limit: input.limit, offset: input.offset };
     }),
 
   isSubscribed: protectedProcedure
@@ -229,11 +251,13 @@ export const dualModeRouter = router({
     .input(z.object({ userId: idSchema }).merge(pageSchema))
     .query(async ({ input }) => {
       const db = await getRequiredDb();
-      const subscriptionsList = await db.select({
-        id: users.id, name: users.name, profileImage: users.profileImage, bio: users.bio, tier: subscriptions.subscriptionTier,
-      }).from(subscriptions).innerJoin(users, eq(subscriptions.creatorId, users.id))
-        .where(eq(subscriptions.subscriberId, input.userId)).limit(input.limit).offset(input.offset);
-      const total = await db.select({ id: subscriptions.id }).from(subscriptions).where(eq(subscriptions.subscriberId, input.userId));
-      return { subscriptions: subscriptionsList, total: total.length, limit: input.limit, offset: input.offset };
+      const [subscriptionsList, total] = await Promise.all([
+        db.select({
+          id: users.id, name: users.name, profileImage: users.profileImage, bio: users.bio, tier: subscriptions.subscriptionTier,
+        }).from(subscriptions).innerJoin(users, eq(subscriptions.creatorId, users.id))
+          .where(eq(subscriptions.subscriberId, input.userId)).limit(input.limit).offset(input.offset),
+        countRows(db, subscriptions, eq(subscriptions.subscriberId, input.userId)),
+      ]);
+      return { subscriptions: subscriptionsList, total, limit: input.limit, offset: input.offset };
     }),
 });

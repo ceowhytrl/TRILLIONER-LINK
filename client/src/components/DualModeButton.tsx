@@ -1,7 +1,8 @@
-import React, { useState } from "react";
+import React from "react";
 import { Button } from "@/components/ui/button";
 import { UserPlus, UserCheck, Bell, BellOff } from "lucide-react";
 import { trpc } from "@/lib/trpc";
+import { toast } from "sonner";
 
 interface DualModeButtonProps {
   targetUserId: number;
@@ -19,7 +20,6 @@ export const DualModeButton: React.FC<DualModeButtonProps> = ({
   currentMode,
   onActionComplete,
 }) => {
-  const [isLoading, setIsLoading] = useState(false);
   const utils = trpc.useUtils();
 
   // Social Mode queries/mutations
@@ -85,39 +85,17 @@ export const DualModeButton: React.FC<DualModeButtonProps> = ({
   const isFollowing = isFollowingData?.isFollowing || false;
   const isSubscribed = isSubscribedData?.isSubscribed || false;
 
-  const handleFollowClick = async () => {
-    setIsLoading(true);
-    try {
-      if (isFollowing) {
-        await unfollowMutation.mutateAsync({ targetUserId });
-      } else {
-        await followMutation.mutateAsync({ targetUserId });
-      }
-      onActionComplete?.();
-    } catch (error) {
-      console.error("Error toggling follow:", error);
-    } finally {
-      setIsLoading(false);
-    }
+  const handleFollowClick = () => {
+    // Optimistic cache update in onMutate flips the label instantly.
+    if (isFollowing) unfollowMutation.mutate({ targetUserId }, { onError: () => toast.error("Could not unfollow. Please try again.") });
+    else followMutation.mutate({ targetUserId }, { onError: () => toast.error("Could not follow. Please try again.") });
+    onActionComplete?.();
   };
 
-  const handleSubscribeClick = async () => {
-    setIsLoading(true);
-    try {
-      if (isSubscribed) {
-        await unsubscribeMutation.mutateAsync({ creatorId: targetUserId });
-      } else {
-        await subscribeMutation.mutateAsync({
-          creatorId: targetUserId,
-          tier: "free",
-        });
-      }
-      onActionComplete?.();
-    } catch (error) {
-      console.error("Error toggling subscription:", error);
-    } finally {
-      setIsLoading(false);
-    }
+  const handleSubscribeClick = () => {
+    if (isSubscribed) unsubscribeMutation.mutate({ creatorId: targetUserId }, { onError: () => toast.error("Could not unsubscribe. Please try again.") });
+    else subscribeMutation.mutate({ creatorId: targetUserId, tier: "free" }, { onError: () => toast.error("Could not subscribe. Please try again.") });
+    onActionComplete?.();
   };
 
   // Social Mode Button
@@ -125,7 +103,6 @@ export const DualModeButton: React.FC<DualModeButtonProps> = ({
     return (
       <Button
         onClick={handleFollowClick}
-        disabled={isLoading}
         variant={isFollowing ? "outline" : "default"}
         className={`gap-2 transition-all ${
           isFollowing
@@ -152,7 +129,6 @@ export const DualModeButton: React.FC<DualModeButtonProps> = ({
   return (
     <Button
       onClick={handleSubscribeClick}
-      disabled={isLoading}
       variant={isSubscribed ? "outline" : "default"}
       className={`gap-2 transition-all ${
         isSubscribed

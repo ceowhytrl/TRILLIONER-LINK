@@ -36,10 +36,19 @@ export default function LiveStreaming() {
     onSuccess: () => { setMyStream(null); setStreamTitle(""); utils.liveStream.getActiveLiveStreams.invalidate(); },
     onError: (e) => toast.error(e.message || "Could not end stream"),
   });
+  const [followedCreators, setFollowedCreators] = useState<Set<number>>(new Set());
+  const setCreatorFollowed = (id: number, value: boolean) => setFollowedCreators((prev) => { const next = new Set(prev); if (value) next.add(id); else next.delete(id); return next; });
   const followMutation = trpc.dualMode.followUser.useMutation({
-    onSuccess: () => toast.success("Following creator"),
-    onError: (e) => toast.error(e.message || "Could not follow"),
+    onError: (e, vars) => { setCreatorFollowed(vars.targetUserId, false); toast.error(e.message || "Could not follow"); },
   });
+  const unfollowMutation = trpc.dualMode.unfollowUser.useMutation({
+    onError: (e, vars) => { setCreatorFollowed(vars.targetUserId, true); toast.error(e.message || "Could not unfollow"); },
+  });
+  const toggleFollowCreator = (targetUserId: number) => {
+    const was = followedCreators.has(targetUserId);
+    setCreatorFollowed(targetUserId, !was);
+    if (was) unfollowMutation.mutate({ targetUserId }); else followMutation.mutate({ targetUserId });
+  };
 
   const handleStartStream = () => {
     if (!streamTitle.trim()) { toast.error("Please enter a stream title"); return; }
@@ -130,7 +139,7 @@ export default function LiveStreaming() {
                   </div>
                 </div>
                 {isAuthenticated && selectedStream.userId !== user?.id && (
-                  <Button className="follow-btn" onClick={() => followMutation.mutate({ targetUserId: selectedStream.userId })} disabled={followMutation.isPending}>Follow</Button>
+                  <Button className="follow-btn" aria-pressed={followedCreators.has(selectedStream.userId)} onClick={() => toggleFollowCreator(selectedStream.userId)}>{followedCreators.has(selectedStream.userId) ? "Following" : "Follow"}</Button>
                 )}
               </div>
               <h2>{selectedStream.title}</h2>
