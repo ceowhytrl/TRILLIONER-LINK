@@ -83,6 +83,7 @@ export const profileEditRouter = router({
         socialLinks: socialLinksSchema.optional(),
         socialLinkOrder: socialLinkOrderSchema.optional(),
         socialLinkVisibility: socialLinkVisibilitySchema.optional(),
+        customLinks: z.array(z.object({ title: z.string().trim().min(1).max(60), url: z.string().trim().url().max(500).refine((u) => /^https?:\/\//i.test(u), "Link must start with http:// or https://") })).max(14).optional(),
       })
     )
     .mutation(async ({ input, ctx }: any) => {
@@ -100,7 +101,7 @@ export const profileEditRouter = router({
           const [current] = await db.select({ linkedAccounts: users.linkedAccounts }).from(users).where(eq(users.id, ctx.user.id)).limit(1);
           const existingLinks = current?.linkedAccounts && typeof current.linkedAccounts === "object" ? (current.linkedAccounts as Record<string, unknown>) : {};
           const normalizedLinks = normalizeSocialLinks(input.socialLinks);
-          updateData.linkedAccounts = { ...existingLinks, socialLinks: normalizedLinks, socialLinkOrder: normalizeSocialLinkOrder(input.socialLinkOrder, normalizedLinks), socialLinkVisibility: input.socialLinkVisibility ?? existingLinks.socialLinkVisibility ?? {} };
+          updateData.linkedAccounts = { ...existingLinks, socialLinks: normalizedLinks, socialLinkOrder: normalizeSocialLinkOrder(input.socialLinkOrder, normalizedLinks), socialLinkVisibility: input.socialLinkVisibility ?? existingLinks.socialLinkVisibility ?? {}, customLinks: input.customLinks ?? existingLinks.customLinks ?? [] };
         }
 
         updateData.updatedAt = new Date();

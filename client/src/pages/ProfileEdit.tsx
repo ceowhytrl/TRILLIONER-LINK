@@ -8,6 +8,7 @@ import "./ProfileEdit.css";
 const socialProviders = ["facebook", "instagram", "twitter", "youtube", "tiktok"] as const;
 function readSocialValue(value: unknown, provider: string) { const root = value && typeof value === "object" ? (value as Record<string, unknown>) : {}; const links = root.socialLinks && typeof root.socialLinks === "object" ? (root.socialLinks as Record<string, unknown>) : {}; return typeof links[provider] === "string" ? links[provider] : ""; }
 function readSocialOrder(value: unknown): Array<(typeof socialProviders)[number]> { const root = value && typeof value === "object" ? (value as Record<string, unknown>) : {}; const requested = Array.isArray(root.socialLinkOrder) ? root.socialLinkOrder.filter((item): item is (typeof socialProviders)[number] => typeof item === "string" && socialProviders.includes(item as (typeof socialProviders)[number])) : []; return Array.from(new Set([...requested, ...socialProviders])) as Array<(typeof socialProviders)[number]>; }
+function readCustomLinks(value: unknown): Array<{ title: string; url: string }> { const root = value && typeof value === "object" ? (value as Record<string, unknown>) : {}; return Array.isArray(root.customLinks) ? root.customLinks.filter((l): l is { title: string; url: string } => !!l && typeof l === "object" && typeof (l as {title?:unknown}).title === "string" && typeof (l as {url?:unknown}).url === "string") : []; }
 function readSocialVisibility(value: unknown): Record<(typeof socialProviders)[number], boolean> { const root = value && typeof value === "object" ? (value as Record<string, unknown>) : {}; const raw = root.socialLinkVisibility && typeof root.socialLinkVisibility === "object" ? (root.socialLinkVisibility as Record<string, unknown>) : {}; return Object.fromEntries(socialProviders.map((provider) => [provider, raw[provider] !== false])) as Record<(typeof socialProviders)[number], boolean>; }
 
 export default function ProfileEdit() {
@@ -32,6 +33,7 @@ export default function ProfileEdit() {
   const [success, setSuccess] = useState("");
   const [profileImage, setProfileImage] = useState<string | null>(null);
   const [coverImage, setCoverImage] = useState<string | null>(null);
+  const [customLinks, setCustomLinks] = useState<Array<{ title: string; url: string }>>([]);
   const handleAvailability = trpc.profileEdit.checkHandleAvailability.useQuery({ handle: formData.handle }, { enabled: isAuthenticated && formData.handle.replace(/^@+/, "").trim().length > 0, retry: false, staleTime: 5_000 });
   const handleSuggestions = trpc.profileEdit.suggestHandles.useQuery({ handle: formData.handle, limit: 6 }, { enabled: isAuthenticated && handleAvailability.data?.available === false, retry: false, staleTime: 5_000 });
   const claimHandleMutation = trpc.profileEdit.claimHandle.useMutation({ onSuccess: () => { setSuccess("Handle saved successfully!"); setSaving(false); }, onError: (error) => { setError(error.message || "Could not save handle"); setSaving(false); } });
@@ -75,6 +77,7 @@ export default function ProfileEdit() {
         socialLinkOrder: readSocialOrder(profile.linkedAccounts),
         socialLinkVisibility: readSocialVisibility(profile.linkedAccounts),
       });
+      setCustomLinks(readCustomLinks(profile.linkedAccounts));
       if (profile.profileImage) {
         setProfileImage(profile.profileImage);
       }
@@ -130,6 +133,7 @@ export default function ProfileEdit() {
         socialLinks: { facebook: formData.facebook || undefined, instagram: formData.instagram || undefined, twitter: formData.twitter || undefined, youtube: formData.youtube || undefined, tiktok: formData.tiktok || undefined },
         socialLinkOrder: formData.socialLinkOrder,
         socialLinkVisibility: formData.socialLinkVisibility,
+        customLinks: customLinks.filter((l) => l.title.trim() && l.url.trim()).map((l) => ({ title: l.title.trim(), url: /^https?:\/\//i.test(l.url.trim()) ? l.url.trim() : `https://${l.url.trim()}` })),
       });
       if (formData.handle.trim()) await claimHandleMutation.mutateAsync({ handle: formData.handle });
     } catch (err) {
@@ -288,6 +292,26 @@ export default function ProfileEdit() {
             <div className="grid gap-3">
               <p className="text-xs text-slate-500">Drag a row to choose the order visitors see on your public profile.</p>
               {formData.socialLinkOrder.map((provider) => <div key={provider} draggable onDragOver={(event) => event.preventDefault()} onDrop={(event) => { event.preventDefault(); const source = event.dataTransfer.getData("text/social-provider"); moveSocialLink(source as (typeof socialProviders)[number], provider); }} onDragStart={(event) => event.dataTransfer.setData("text/social-provider", provider)} className="flex items-center gap-2 rounded-xl border border-white/10 bg-black/10 p-2"><GripVertical className="h-4 w-4 shrink-0 cursor-grab text-slate-500" aria-hidden="true" /><input type="url" name={provider} value={formData[provider]} onChange={handleInputChange} placeholder={`https://${provider === "twitter" ? "x.com" : provider}.com/your-profile`} aria-label={`${provider} profile URL`} className="min-w-0 flex-1" /><button type="button" onClick={() => setFormData((previous) => ({ ...previous, socialLinkVisibility: { ...previous.socialLinkVisibility, [provider]: !previous.socialLinkVisibility[provider] } }))} className={`rounded-lg px-2 py-1 text-[10px] font-semibold uppercase tracking-wider ${formData.socialLinkVisibility[provider] ? "bg-cyan-400/10 text-cyan-200" : "bg-white/10 text-slate-500"}`} aria-pressed={formData.socialLinkVisibility[provider]}>{formData.socialLinkVisibility[provider] ? "Visible" : "Hidden"}</button></div>)}
+            </div>
+          </div>
+
+          {/* Custom Links (YouTube-style, multiple accounts) */}
+          <div className="form-group">
+            <label>Links</label>
+            <p className="hint">Add up to 14 links like YouTube — other accounts, channels, websites. Each link needs a title and a URL.</p>
+            <div className="grid gap-3">
+              {customLinks.map((link, index) => (
+                <div key={index} className="grid gap-2 rounded-xl border border-white/10 bg-black/10 p-3">
+                  <input type="text" value={link.title} maxLength={60} placeholder="Link title (e.g. My YouTube channel)" aria-label="Link title" onChange={(e) => setCustomLinks((prev) => prev.map((l, i) => i === index ? { ...l, title: e.target.value } : l))} />
+                  <div className="flex items-center gap-2">
+                    <input type="url" value={link.url} placeholder="https://example.com/your-account" aria-label="Link URL" className="min-w-0 flex-1" onChange={(e) => setCustomLinks((prev) => prev.map((l, i) => i === index ? { ...l, url: e.target.value } : l))} />
+                    <button type="button" aria-label="Remove link" onClick={() => setCustomLinks((prev) => prev.filter((_, i) => i !== index))} className="rounded-lg bg-red-500/10 px-3 py-2 text-sm font-semibold text-red-300">Remove</button>
+                  </div>
+                </div>
+              ))}
+              {customLinks.length < 14 && (
+                <button type="button" onClick={() => setCustomLinks((prev) => [...prev, { title: "", url: "" }])} className="rounded-xl border border-dashed border-cyan-400/40 px-4 py-3 text-sm font-semibold text-cyan-300">+ Add link</button>
+              )}
             </div>
           </div>
 
