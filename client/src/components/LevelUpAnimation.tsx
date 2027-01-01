@@ -91,7 +91,7 @@ export const LevelUpAnimation: React.FC<LevelUpAnimationProps> = ({
       {showConfetti && renderConfetti()}
 
       <Dialog open={isOpen} onOpenChange={onClose}>
-        <DialogContent className="sm:max-w-md bg-gradient-to-br from-[#f2f2f2] to-[#f2f2f2] border-2 border-[#3f3f3f]">
+        <DialogContent className="sm:max-w-md bg-card text-card-foreground border-2 border-border">
           <div className="text-center space-y-6 py-8">
             {/* Trophy Icon */}
             <div className="flex justify-center">
@@ -103,15 +103,15 @@ export const LevelUpAnimation: React.FC<LevelUpAnimationProps> = ({
 
             {/* Congratulations Message */}
             <div className="space-y-2">
-              <h2 className="text-3xl font-bold text-gray-900">
+              <h2 className="text-3xl font-bold text-foreground">
                 🎉 Congratulations! 🎉
               </h2>
-              <p className="text-gray-600">You've reached a new milestone!</p>
+              <p className="text-muted-foreground">You've reached a new milestone!</p>
             </div>
 
             {/* Level Display */}
             <div className="space-y-2">
-              <div className="text-lg text-gray-700">
+              <div className="text-lg text-muted-foreground">
                 You've advanced from <span className="font-bold">Level {previousLevel}</span> to
               </div>
               <div className="text-5xl font-bold text-transparent bg-gradient-to-r from-[#0866ff] to-[#0866ff] bg-clip-text">
@@ -123,8 +123,8 @@ export const LevelUpAnimation: React.FC<LevelUpAnimationProps> = ({
             </div>
 
             {/* Achievement Description */}
-            <div className="bg-white rounded-lg p-4 border border-[#3f3f3f]">
-              <p className="text-sm text-gray-700">
+            <div className="bg-secondary rounded-lg p-4 border border-border">
+              <p className="text-sm text-muted-foreground">
                 {getAchievementMessage(newLevel)}
               </p>
             </div>

@@ -21,7 +21,7 @@
 }
 
 .settings-header p {
-  color: #aaa;
+  color: var(--muted-foreground);
   margin: 0;
   font-size: 14px;
 }
@@ -30,7 +30,7 @@
 .account-overview {
   max-width: 800px;
   margin: 0 auto 40px;
-  background: rgba(26, 26, 46, 0.6);
+  background: var(--card);
   backdrop-filter: blur(10px);
   border: 1px solid rgba(62,166,255, 0.1);
   border-radius: 12px;
@@ -66,7 +66,7 @@
 
 .account-info p {
   font-size: 12px;
-  color: #aaa;
+  color: var(--muted-foreground);
   margin: 0;
 }
 
@@ -91,7 +91,7 @@
 .settings-section {
   max-width: 800px;
   margin: 0 auto 30px;
-  background: rgba(26, 26, 46, 0.6);
+  background: var(--card);
   backdrop-filter: blur(10px);
   border: 1px solid rgba(62,166,255, 0.1);
   border-radius: 12px;
@@ -141,7 +141,7 @@
 
 .setting-info p {
   font-size: 12px;
-  color: #aaa;
+  color: var(--muted-foreground);
   margin: 0;
 }
 
@@ -196,7 +196,7 @@ input:checked + .toggle-slider:before {
 /* Language Select */
 .language-select {
   padding: 8px 12px;
-  background: rgba(15, 15, 30, 0.8);
+  background: var(--secondary);
   border: 1px solid rgba(62,166,255, 0.2);
   color: var(--foreground);
   border-radius: 6px;
@@ -236,7 +236,7 @@ input:checked + .toggle-slider:before {
 }
 
 .setting-link svg {
-  color: #aaa;
+  color: var(--muted-foreground);
   transition: all 0.3s ease;
 }
 
@@ -332,7 +332,7 @@ input:checked + .toggle-slider:before {
   padding: 10px 14px;
   border: 1px solid rgba(62,166,255, 0.14);
   border-radius: 9px;
-  background: rgba(15, 15, 30, 0.48);
+  background: var(--secondary);
   color: var(--foreground);
   cursor: pointer;
   font-size: 14px;

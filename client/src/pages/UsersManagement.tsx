@@ -293,8 +293,8 @@ export function UsersManagement() {
                         <span
                           className={`px-3 py-1 rounded-full text-xs font-semibold ${
                             user.role === "admin"
-                              ? "bg-red-500/20 text-red-300"
-                              : "bg-blue-500/20 text-blue-300"
+                              ? "bg-red-500/20 text-red-600 dark:text-red-300"
+                              : "bg-blue-500/20 text-blue-600 dark:text-blue-300"
                           }`}
                         >
                           {user.role.charAt(0).toUpperCase() + user.role.slice(1)}
@@ -304,8 +304,8 @@ export function UsersManagement() {
                         <span
                           className={`px-3 py-1 rounded-full text-xs font-semibold ${
                             user.isVerified
-                              ? "bg-green-500/20 text-green-300"
-                              : "bg-yellow-500/20 text-yellow-300"
+                              ? "bg-green-500/20 text-green-600 dark:text-green-300"
+                              : "bg-yellow-500/20 text-yellow-600 dark:text-yellow-300"
                           }`}
                         >
                           {user.isVerified ? "✓ Yes" : "✗ No"}
@@ -319,7 +319,7 @@ export function UsersManagement() {
                           <Button
                             size="sm"
                             variant="outline"
-                            className="bg-blue-600/20 border-blue-500 hover:bg-blue-600/40 text-blue-300"
+                            className="bg-blue-600/20 border-blue-500 hover:bg-blue-600/40 text-blue-600 dark:text-blue-300"
                             onClick={() => handleChangeRole(user)}
                           >
                             <Edit2 className="w-3 h-3 mr-1" />
@@ -328,7 +328,7 @@ export function UsersManagement() {
                           <Button
                             size="sm"
                             variant="outline"
-                            className="bg-yellow-600/20 border-yellow-500 hover:bg-yellow-600/40 text-yellow-300"
+                            className="bg-yellow-600/20 border-yellow-500 hover:bg-yellow-600/40 text-yellow-600 dark:text-yellow-300"
                             onClick={() => handleSuspendUser(user)}
                           >
                             <Ban className="w-3 h-3 mr-1" />
@@ -337,7 +337,7 @@ export function UsersManagement() {
                           <Button
                             size="sm"
                             variant="outline"
-                            className="bg-red-600/20 border-red-500 hover:bg-red-600/40 text-red-300"
+                            className="bg-red-600/20 border-red-500 hover:bg-red-600/40 text-red-600 dark:text-red-300"
                             onClick={() => handleDeleteUser(user)}
                           >
                             <Trash2 className="w-3 h-3 mr-1" />
@@ -419,7 +419,7 @@ export function UsersManagement() {
                 </p>
               )}
               {dialogType === "delete" && (
-                <p className="text-red-300">
+                <p className="text-red-600 dark:text-red-300">
                   This action is permanent and cannot be undone. All data associated with{" "}
                   {selectedUser?.name || selectedUser?.email} will be deleted.
                 </p>

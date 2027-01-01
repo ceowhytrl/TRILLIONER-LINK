@@ -15,7 +15,7 @@ const categories = [
 ] as const;
 type Category = (typeof categories)[number]["value"];
 
-function iconFor(type: string) { if (type === "subscribe") return <UserPlus className="h-5 w-5 text-foreground" />; if (type === "appeal_result") return <Sparkles className="h-5 w-5 text-amber-300" />; if (type === "comment") return <MessageCircle className="h-5 w-5 text-[#3ea6ff]" />; return <Bell className="h-5 w-5 text-foreground" />; }
+function iconFor(type: string) { if (type === "subscribe") return <UserPlus className="h-5 w-5 text-foreground" />; if (type === "appeal_result") return <Sparkles className="h-5 w-5 text-amber-600 dark:text-amber-300" />; if (type === "comment") return <MessageCircle className="h-5 w-5 text-[#3ea6ff]" />; return <Bell className="h-5 w-5 text-foreground" />; }
 function timeAgo(value: Date | string) { const minutes = Math.floor((Date.now() - new Date(value).getTime()) / 60000); if (minutes < 1) return "now"; if (minutes < 60) return `${minutes}m ago`; if (minutes < 1440) return `${Math.floor(minutes / 60)}h ago`; return `${Math.floor(minutes / 1440)}d ago`; }
 
 export default function Notifications() {

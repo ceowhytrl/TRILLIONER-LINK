@@ -49,10 +49,10 @@ export const ModeSelector: React.FC<ModeSelectorProps> = ({
     <div className="space-y-6">
       {isInitialSetup && (
         <div className="text-center mb-8">
-          <h2 className="text-3xl font-bold text-gray-900 mb-2">
+          <h2 className="text-3xl font-bold text-foreground mb-2">
             Choose Your Platform Mode
           </h2>
-          <p className="text-gray-600">
+          <p className="text-muted-foreground">
             Select the experience that best fits your needs. You can change this anytime in settings.
           </p>
         </div>
@@ -83,19 +83,19 @@ export const ModeSelector: React.FC<ModeSelectorProps> = ({
             <div className="bg-card rounded-lg p-4 mb-6 text-left space-y-2">
               <div className="flex items-center gap-2">
                 <span className="text-[#3ea6ff] font-bold">•</span>
-                <span className="text-sm text-gray-700">Follow & Followers</span>
+                <span className="text-sm text-muted-foreground">Follow & Followers</span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-[#3ea6ff] font-bold">•</span>
-                <span className="text-sm text-gray-700">Share Posts & Photos</span>
+                <span className="text-sm text-muted-foreground">Share Posts & Photos</span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-[#3ea6ff] font-bold">•</span>
-                <span className="text-sm text-gray-700">Stories & Reels</span>
+                <span className="text-sm text-muted-foreground">Stories & Reels</span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-[#3ea6ff] font-bold">•</span>
-                <span className="text-sm text-gray-700">Like & Comment</span>
+                <span className="text-sm text-muted-foreground">Like & Comment</span>
               </div>
             </div>
 
@@ -108,7 +108,7 @@ export const ModeSelector: React.FC<ModeSelectorProps> = ({
               className={`w-full ${
                 selectedMode === "social"
                   ? "bg-[#0866ff] hover:bg-[#0866ff]"
-                  : "bg-gray-200 text-gray-700 hover:bg-gray-300"
+                  : "bg-secondary text-muted-foreground hover:bg-secondary"
               }`}
             >
               {selectedMode === "social" && isLoading ? "Setting up..." : "Choose Social Mode"}
@@ -140,19 +140,19 @@ export const ModeSelector: React.FC<ModeSelectorProps> = ({
             <div className="bg-card rounded-lg p-4 mb-6 text-left space-y-2">
               <div className="flex items-center gap-2">
                 <span className="text-red-500 font-bold">•</span>
-                <span className="text-sm text-gray-700">Subscribe & Subscribers</span>
+                <span className="text-sm text-muted-foreground">Subscribe & Subscribers</span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-red-500 font-bold">•</span>
-                <span className="text-sm text-gray-700">Upload Videos</span>
+                <span className="text-sm text-muted-foreground">Upload Videos</span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-red-500 font-bold">•</span>
-                <span className="text-sm text-gray-700">View Analytics</span>
+                <span className="text-sm text-muted-foreground">View Analytics</span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-red-500 font-bold">•</span>
-                <span className="text-sm text-gray-700">Monetization Options</span>
+                <span className="text-sm text-muted-foreground">Monetization Options</span>
               </div>
             </div>
 
@@ -165,7 +165,7 @@ export const ModeSelector: React.FC<ModeSelectorProps> = ({
               className={`w-full ${
                 selectedMode === "creator"
                   ? "bg-red-600 hover:bg-red-700"
-                  : "bg-gray-200 text-gray-700 hover:bg-gray-300"
+                  : "bg-secondary text-muted-foreground hover:bg-secondary"
               }`}
             >
               {selectedMode === "creator" && isLoading ? "Setting up..." : "Choose Creator Mode"}

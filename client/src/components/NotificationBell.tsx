@@ -21,7 +21,7 @@ function relativeTime(value: Date | string, nowLabel: string) {
 function NotificationIcon({ type }: { type: string }) {
   if (type === "verification_reminder") return <ShieldCheck className="h-4 w-4 text-[#3ea6ff]" />;
   if (type === "subscribe") return <UserPlus className="h-4 w-4 text-foreground" />;
-  if (type === "appeal_result") return <Sparkles className="h-4 w-4 text-amber-300" />;
+  if (type === "appeal_result") return <Sparkles className="h-4 w-4 text-amber-600 dark:text-amber-300" />;
   if (type === "comment") return <MessageCircle className="h-4 w-4 text-[#3ea6ff]" />;
   return <Bell className="h-4 w-4 text-foreground" />;
 }

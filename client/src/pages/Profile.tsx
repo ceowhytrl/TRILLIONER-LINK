@@ -80,7 +80,7 @@ export default function Profile() {
             
             <div className="mb-2 flex flex-wrap items-center gap-2">
               {currentMode && <ModeIndicator mode={currentMode.currentMode} size="md" />}
-              {livenessStatus?.isVerified && <span className="inline-flex items-center gap-1 rounded-full border border-emerald-300/30 bg-emerald-400/10 px-2.5 py-1 text-xs font-semibold text-emerald-200" title="Human presence verified"><ShieldCheck size={14} /> Human verified</span>}
+              {livenessStatus?.isVerified && <span className="inline-flex items-center gap-1 rounded-full border border-emerald-300/30 bg-emerald-400/10 px-2.5 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-200" title="Human presence verified"><ShieldCheck size={14} /> Human verified</span>}
             </div>
             
             <p className="profile-bio">{user.bio}</p>
@@ -141,7 +141,7 @@ export default function Profile() {
             </div>
 
             {currentMode?.currentMode === "social" && <div className="mt-4 rounded-xl border border-border bg-secondary p-3"><p className="text-xs font-semibold uppercase tracking-wider text-[#3ea6ff]">Followers</p><div className="mt-2 flex flex-wrap gap-2">{followersPreview?.followers.map((person) => <span key={person.id} className="rounded-full bg-secondary px-2.5 py-1 text-xs text-foreground">{person.name || "Community member"}</span>)}{followersPreview?.followers.length === 0 && <span className="text-xs text-muted-foreground">Your follower list will appear here.</span>}</div></div>}
-            {currentMode?.currentMode === "creator" && <div className="mt-4 rounded-xl border border-rose-300/20 bg-rose-500/5 p-3"><p className="text-xs font-semibold uppercase tracking-wider text-rose-200">Subscribers</p><div className="mt-2 flex flex-wrap gap-2">{subscribersPreview?.subscribers.map((person) => <span key={person.id} className="rounded-full bg-secondary px-2.5 py-1 text-xs text-foreground">{person.name || "Subscriber"}</span>)}{subscribersPreview?.subscribers.length === 0 && <span className="text-xs text-muted-foreground">Your subscriber list will appear here.</span>}</div></div>}
+            {currentMode?.currentMode === "creator" && <div className="mt-4 rounded-xl border border-rose-300/20 bg-rose-500/5 p-3"><p className="text-xs font-semibold uppercase tracking-wider text-rose-700 dark:text-rose-200">Subscribers</p><div className="mt-2 flex flex-wrap gap-2">{subscribersPreview?.subscribers.map((person) => <span key={person.id} className="rounded-full bg-secondary px-2.5 py-1 text-xs text-foreground">{person.name || "Subscriber"}</span>)}{subscribersPreview?.subscribers.length === 0 && <span className="text-xs text-muted-foreground">Your subscriber list will appear here.</span>}</div></div>}
 
           </div>
         </div>

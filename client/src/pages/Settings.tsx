@@ -144,7 +144,7 @@ export default function Settings() {
       {/* Account Tab */}
       {activeTab === "account" && (
         <>
-          <div className="settings-section"><div className="section-header"><MailPlus size={20} /><div><h2>Invite your circle</h2><p>Share a secure, expiring link with friends.</p></div></div><Button onClick={() => setLocation("/invitations")} className="w-full justify-between bg-[#0866ff] text-white hover:bg-[#0866ff]">Open invitation center<ChevronRight size={18} /></Button><Button onClick={() => setLocation("/profile-rewards")} variant="outline" className="mt-3 w-full justify-between border-border bg-secondary text-[#3ea6ff] hover:bg-secondary">Open profile cosmetics<ChevronRight size={18} /></Button><Button onClick={() => setLocation("/level")} variant="outline" className="mt-3 w-full justify-between border-border bg-secondary text-[#3ea6ff] hover:bg-secondary"><span className="inline-flex items-center gap-2"><Trophy size={18} />Level &amp; rewards</span><ChevronRight size={18} /></Button><Button onClick={() => setLocation("/subscription-topics")} variant="outline" className="mt-3 w-full justify-between border-emerald-300/25 bg-emerald-500/10 text-emerald-100 hover:bg-emerald-500/20">Organize subscriptions<ChevronRight size={18} /></Button>{user?.accountMode === "creator" && <Button onClick={() => setLocation("/creator-playlists")} variant="outline" className="mt-3 w-full justify-between border-border bg-secondary text-[#3ea6ff] hover:bg-secondary">Manage creator playlists<ChevronRight size={18} /></Button>}</div>
+          <div className="settings-section"><div className="section-header"><MailPlus size={20} /><div><h2>Invite your circle</h2><p>Share a secure, expiring link with friends.</p></div></div><Button onClick={() => setLocation("/invitations")} className="w-full justify-between bg-[#0866ff] text-white hover:bg-[#0866ff]">Open invitation center<ChevronRight size={18} /></Button><Button onClick={() => setLocation("/profile-rewards")} variant="outline" className="mt-3 w-full justify-between border-border bg-secondary text-[#3ea6ff] hover:bg-secondary">Open profile cosmetics<ChevronRight size={18} /></Button><Button onClick={() => setLocation("/level")} variant="outline" className="mt-3 w-full justify-between border-border bg-secondary text-[#3ea6ff] hover:bg-secondary"><span className="inline-flex items-center gap-2"><Trophy size={18} />Level &amp; rewards</span><ChevronRight size={18} /></Button><Button onClick={() => setLocation("/subscription-topics")} variant="outline" className="mt-3 w-full justify-between border-emerald-300/25 bg-emerald-500/10 text-emerald-700 dark:text-emerald-100 hover:bg-emerald-500/20">Organize subscriptions<ChevronRight size={18} /></Button>{user?.accountMode === "creator" && <Button onClick={() => setLocation("/creator-playlists")} variant="outline" className="mt-3 w-full justify-between border-border bg-secondary text-[#3ea6ff] hover:bg-secondary">Manage creator playlists<ChevronRight size={18} /></Button>}</div>
 
           {/* Notification Settings */}
           <div className="settings-section">
@@ -263,7 +263,7 @@ export default function Settings() {
             <Lock size={20} />
             <div>
               <h2>Security & Verification</h2>
-              <p className="text-sm text-gray-500">Human verification protects accounts; KYC is only needed for monetization.</p>
+              <p className="text-sm text-muted-foreground">Human verification protects accounts; KYC is only needed for monetization.</p>
             </div>
           </div>
           <div className="mb-6"><VerificationStatusTracker /></div>
@@ -274,9 +274,9 @@ export default function Settings() {
           </div>
           {verificationSection === "human" && (
             <div className="space-y-4">
-              <Card className="p-5 border-blue-200 bg-blue-50/60">
-                <h3 className="font-semibold text-blue-950">Human verification, not identity verification</h3>
-                <p className="text-sm text-blue-900/80 mt-1">You may be asked to move your head or blink so the system can distinguish a real person from an automated account. This does not verify your name or government identity.</p>
+              <Card className="p-5 border-border bg-secondary">
+                <h3 className="font-semibold text-foreground">Human verification, not identity verification</h3>
+                <p className="text-sm text-muted-foreground mt-1">You may be asked to move your head or blink so the system can distinguish a real person from an automated account. This does not verify your name or government identity.</p>
               </Card>
               <LivenessVerification />
             </div>

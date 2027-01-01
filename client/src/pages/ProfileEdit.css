@@ -8,7 +8,7 @@
 .profile-edit-wrapper {
   max-width: 600px;
   margin: 0 auto;
-  background: rgba(26, 26, 46, 0.6);
+  background: var(--card);
   backdrop-filter: blur(10px);
   border: 1px solid rgba(62,166,255, 0.2);
   border-radius: 16px;
@@ -32,7 +32,7 @@
 
 .profile-edit-header p {
   font-size: 14px;
-  color: #aaa;
+  color: var(--muted-foreground);
   margin: 0;
 }
 
@@ -132,7 +132,7 @@
 
 .form-group input:disabled {
   background: var(--muted);
-  color: #666;
+  color: var(--muted-foreground);
   cursor: not-allowed;
 }
 
@@ -143,13 +143,13 @@
 
 .char-count {
   font-size: 12px;
-  color: #666;
+  color: var(--muted-foreground);
   text-align: right;
 }
 
 .hint {
   font-size: 12px;
-  color: #666;
+  color: var(--muted-foreground);
 }
 
 /* Alerts */
@@ -210,7 +210,7 @@
 
 .stat-label {
   font-size: 12px;
-  color: #aaa;
+  color: var(--muted-foreground);
 }
 
 /* Form Actions */
@@ -280,7 +280,7 @@
 
 .danger-zone p {
   font-size: 12px;
-  color: #666;
+  color: var(--muted-foreground);
   margin: 0 0 16px;
 }
 
@@ -310,7 +310,7 @@
   justify-content: center;
   min-height: 400px;
   gap: 16px;
-  color: #aaa;
+  color: var(--muted-foreground);
 }
 
 .auth-required svg {
@@ -323,7 +323,7 @@
   align-items: center;
   justify-content: center;
   min-height: 400px;
-  color: #aaa;
+  color: var(--muted-foreground);
   font-size: 16px;
 }
 

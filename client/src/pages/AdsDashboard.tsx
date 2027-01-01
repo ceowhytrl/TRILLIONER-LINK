@@ -170,7 +170,7 @@ export function AdsDashboard() {
             {loadingAds ? (
               <Card className="p-6 bg-secondary border-border text-foreground">Loading campaigns…</Card>
             ) : adsError ? (
-              <Card className="p-6 bg-secondary border-red-400/40 text-red-200">Could not load campaigns. Please refresh and try again.</Card>
+              <Card className="p-6 bg-secondary border-red-400/40 text-red-700 dark:text-red-200">Could not load campaigns. Please refresh and try again.</Card>
             ) : userAds && userAds.length > 0 ? (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {userAds.map((ad) => (

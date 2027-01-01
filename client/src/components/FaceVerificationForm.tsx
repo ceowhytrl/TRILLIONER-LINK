@@ -150,9 +150,9 @@ export function FaceVerificationForm({ onSuccess, onError }: FaceVerificationFor
                 </div>
               ) : (
                 <div className="space-y-3">
-                  <div className="bg-gray-100 rounded-lg p-8 text-center">
-                    <Camera className="h-12 w-12 mx-auto text-gray-400 mb-3" />
-                    <p className="text-sm text-gray-600 mb-3">
+                  <div className="bg-muted rounded-lg p-8 text-center">
+                    <Camera className="h-12 w-12 mx-auto text-muted-foreground mb-3" />
+                    <p className="text-sm text-muted-foreground mb-3">
                       Take a clear photo of your face
                     </p>
                   </div>
@@ -163,10 +163,10 @@ export function FaceVerificationForm({ onSuccess, onError }: FaceVerificationFor
 
                   <div className="relative">
                     <div className="absolute inset-0 flex items-center">
-                      <div className="w-full border-t border-gray-300"></div>
+                      <div className="w-full border-t border-border"></div>
                     </div>
                     <div className="relative flex justify-center text-sm">
-                      <span className="px-2 bg-card text-gray-500">or</span>
+                      <span className="px-2 bg-card text-muted-foreground">or</span>
                     </div>
                   </div>
 

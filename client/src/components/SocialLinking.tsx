@@ -113,7 +113,7 @@ export function SocialLinking() {
       youtube: "bg-red-50 border-red-200",
       facebook: "bg-blue-50 border-blue-200",
       instagram: "bg-secondary border-border",
-      tiktok: "bg-black/5 border-gray-200",
+      tiktok: "bg-black/5 border-border",
     };
     return colors[provider];
   };
@@ -154,7 +154,7 @@ export function SocialLinking() {
                       <span className="text-2xl">{getProviderIcon(account.provider)}</span>
                       <div>
                         <p className="font-medium capitalize">{account.provider}</p>
-                        <p className="text-sm text-gray-600">{account.providerUsername || "Linked account"}</p>
+                        <p className="text-sm text-muted-foreground">{account.providerUsername || "Linked account"}</p>
                         {account.isVerified && (
                           <div className="flex items-center gap-1 mt-1">
                             <CheckCircle2 className="h-4 w-4 text-green-600" />
@@ -245,7 +245,7 @@ export function SocialLinking() {
                   className="flex items-center justify-between text-sm"
                 >
                   <span className="capitalize">{account.provider}</span>
-                  <span className="text-gray-600">
+                  <span className="text-muted-foreground">
                     {account.createdAt
                       ? new Date(account.createdAt).toLocaleDateString()
                       : "Never"}

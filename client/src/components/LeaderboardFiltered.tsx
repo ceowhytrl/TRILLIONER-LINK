@@ -70,7 +70,7 @@ export const LeaderboardFiltered: React.FC<LeaderboardFilteredProps> = ({ limit 
       <Card className="p-6">
         <div className="space-y-3 animate-pulse">
           {[...Array(5)].map((_, i) => (
-            <div key={i} className="h-12 bg-gray-200 rounded-lg" />
+            <div key={i} className="h-12 bg-secondary rounded-lg" />
           ))}
         </div>
       </Card>
@@ -80,7 +80,7 @@ export const LeaderboardFiltered: React.FC<LeaderboardFilteredProps> = ({ limit 
   if (!leaderboard || leaderboard.users.length === 0) {
     return (
       <Card className="p-6 text-center">
-        <p className="text-gray-600">No users on the leaderboard yet.</p>
+        <p className="text-muted-foreground">No users on the leaderboard yet.</p>
       </Card>
     );
   }
@@ -92,15 +92,15 @@ export const LeaderboardFiltered: React.FC<LeaderboardFilteredProps> = ({ limit 
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center gap-2">
             <Trophy className="w-6 h-6 text-yellow-500" />
-            <h2 className="text-2xl font-bold text-gray-900">Leaderboard</h2>
+            <h2 className="text-2xl font-bold text-foreground">Leaderboard</h2>
           </div>
-          <span className="text-sm text-gray-600">
+          <span className="text-sm text-muted-foreground">
             Top {leaderboard.total} creators
           </span>
         </div>
 
         {/* Filters */}
-        <div className="flex flex-wrap gap-3 pb-4 border-b border-gray-200">
+        <div className="flex flex-wrap gap-3 pb-4 border-b border-border">
           {/* Mode Filter */}
           <div className="flex gap-2">
             <Button
@@ -155,7 +155,7 @@ export const LeaderboardFiltered: React.FC<LeaderboardFilteredProps> = ({ limit 
               className={`flex items-center gap-4 p-4 rounded-lg border transition-all ${
                 index < 3
                   ? "bg-gradient-to-r from-yellow-50 to-amber-50 border-yellow-200"
-                  : "bg-gray-50 border-gray-200 hover:border-gray-300"
+                  : "bg-muted border-border hover:border-border"
               }`}
             >
               {/* Rank */}
@@ -164,27 +164,27 @@ export const LeaderboardFiltered: React.FC<LeaderboardFilteredProps> = ({ limit 
                 {index === 1 && <span className="text-2xl">🥈</span>}
                 {index === 2 && <span className="text-2xl">🥉</span>}
                 {index >= 3 && (
-                  <span className="font-bold text-gray-600 text-lg">#{index + 1}</span>
+                  <span className="font-bold text-muted-foreground text-lg">#{index + 1}</span>
                 )}
               </div>
 
               {/* User Info */}
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="font-semibold text-gray-900">User #{user.userId}</span>
+                  <span className="font-semibold text-foreground">User #{user.userId}</span>
                   <LevelBadge level={user.currentLevel} size="sm" />
                 </div>
-                <div className="text-sm text-gray-600">
+                <div className="text-sm text-muted-foreground">
                   {formatFollowers(user.totalFollowers)} followers
                 </div>
               </div>
 
               {/* Stats */}
               <div className="flex-shrink-0 text-right">
-                <div className="text-sm font-semibold text-gray-900">
+                <div className="text-sm font-semibold text-foreground">
                   Level {user.currentLevel}
                 </div>
-                <div className="text-xs text-gray-600">
+                <div className="text-xs text-muted-foreground">
                   {user.levelUpCount} level ups
                 </div>
               </div>
@@ -205,7 +205,7 @@ export const LeaderboardFiltered: React.FC<LeaderboardFilteredProps> = ({ limit 
         )}
 
         {/* Footer Info */}
-        <div className="text-xs text-gray-600 text-center mt-4 pt-4 border-t">
+        <div className="text-xs text-muted-foreground text-center mt-4 pt-4 border-t">
           Showing {leaderboard.offset + 1} - {Math.min(leaderboard.offset + limit, leaderboard.total)} of{" "}
           {leaderboard.total} users
         </div>

@@ -21,7 +21,7 @@ export default function ModeSelection() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-secondary via-secondary to-blue-50 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-gradient-to-br from-secondary via-secondary to-background flex items-center justify-center p-4">
       {/* Background animations */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-0 right-0 w-96 h-96 bg-accent rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
@@ -33,39 +33,39 @@ export default function ModeSelection() {
           <h1 className="text-5xl font-bold bg-gradient-to-r from-[#0866ff] via-[#0866ff] to-blue-600 bg-clip-text text-transparent mb-4">
             Choose Creator Mode
           </h1>
-          <p className="text-xl text-gray-600">
+          <p className="text-xl text-muted-foreground">
             Select how you want to use TRILLIONER LINK
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {/* Creator Mode */}
-          <Card className="p-8 shadow-2xl border-0 bg-white/95 backdrop-blur hover:shadow-3xl transition transform hover:scale-105 cursor-pointer">
+          <Card className="p-8 shadow-2xl border-0 bg-card backdrop-blur hover:shadow-3xl transition transform hover:scale-105 cursor-pointer">
             <div className="text-center">
-              <div className="inline-block p-4 bg-red-100 rounded-full mb-6">
+              <div className="inline-block p-4 bg-red-500/15 rounded-full mb-6">
                 <Play className="w-12 h-12 text-red-600" />
               </div>
-              <h2 className="text-3xl font-bold text-gray-900 mb-4">Creator Mode</h2>
-              <p className="text-gray-600 mb-6">
+              <h2 className="text-3xl font-bold text-foreground mb-4">Creator Mode</h2>
+              <p className="text-muted-foreground mb-6">
                 Create channels, upload videos, and gain subscribers
               </p>
 
               <div className="space-y-3 mb-8 text-left">
                 <div className="flex items-center space-x-3">
                   <Zap className="w-5 h-5 text-yellow-500 flex-shrink-0" />
-                  <span className="text-gray-700">Video uploads & streaming</span>
+                  <span className="text-muted-foreground">Video uploads & streaming</span>
                 </div>
                 <div className="flex items-center space-x-3">
                   <Users className="w-5 h-5 text-blue-500 flex-shrink-0" />
-                  <span className="text-gray-700">Subscribers system</span>
+                  <span className="text-muted-foreground">Subscribers system</span>
                 </div>
                 <div className="flex items-center space-x-3">
                   <Zap className="w-5 h-5 text-green-500 flex-shrink-0" />
-                  <span className="text-gray-700">Channel analytics</span>
+                  <span className="text-muted-foreground">Channel analytics</span>
                 </div>
                 <div className="flex items-center space-x-3">
                   <Zap className="w-5 h-5 text-[#3ea6ff] flex-shrink-0" />
-                  <span className="text-gray-700">Monetization options</span>
+                  <span className="text-muted-foreground">Monetization options</span>
                 </div>
               </div>
 
@@ -80,32 +80,32 @@ export default function ModeSelection() {
           </Card>
 
           {/* Social Mode */}
-          <Card className="p-8 shadow-2xl border-0 bg-white/95 backdrop-blur hover:shadow-3xl transition transform hover:scale-105 cursor-pointer">
+          <Card className="p-8 shadow-2xl border-0 bg-card backdrop-blur hover:shadow-3xl transition transform hover:scale-105 cursor-pointer">
             <div className="text-center">
-              <div className="inline-block p-4 bg-blue-100 rounded-full mb-6">
+              <div className="inline-block p-4 bg-blue-500/15 rounded-full mb-6">
                 <Share2 className="w-12 h-12 text-blue-600" />
               </div>
-              <h2 className="text-3xl font-bold text-gray-900 mb-4">Social Mode</h2>
-              <p className="text-gray-600 mb-6">
+              <h2 className="text-3xl font-bold text-foreground mb-4">Social Mode</h2>
+              <p className="text-muted-foreground mb-6">
                 Share posts, stories, and connect with friends and followers
               </p>
 
               <div className="space-y-3 mb-8 text-left">
                 <div className="flex items-center space-x-3">
                   <Share2 className="w-5 h-5 text-[#3ea6ff] flex-shrink-0" />
-                  <span className="text-gray-700">Posts, stories & reels</span>
+                  <span className="text-muted-foreground">Posts, stories & reels</span>
                 </div>
                 <div className="flex items-center space-x-3">
                   <Users className="w-5 h-5 text-[#3ea6ff] flex-shrink-0" />
-                  <span className="text-gray-700">Followers & friends</span>
+                  <span className="text-muted-foreground">Followers & friends</span>
                 </div>
                 <div className="flex items-center space-x-3">
                   <Zap className="w-5 h-5 text-green-500 flex-shrink-0" />
-                  <span className="text-gray-700">Direct messaging</span>
+                  <span className="text-muted-foreground">Direct messaging</span>
                 </div>
                 <div className="flex items-center space-x-3">
                   <Zap className="w-5 h-5 text-orange-500 flex-shrink-0" />
-                  <span className="text-gray-700">Live streaming</span>
+                  <span className="text-muted-foreground">Live streaming</span>
                 </div>
               </div>
 
@@ -121,7 +121,7 @@ export default function ModeSelection() {
         </div>
 
         <div className="mt-12 text-center">
-          <p className="text-gray-600 mb-4">
+          <p className="text-muted-foreground mb-4">
             You can change your mode anytime in settings
           </p>
           <Button

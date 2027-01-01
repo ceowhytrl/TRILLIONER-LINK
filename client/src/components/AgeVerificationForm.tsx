@@ -86,10 +86,10 @@ export function AgeVerificationForm({ onSuccess, onError }: AgeVerificationFormP
               onChange={(e) => setDateOfBirth(e.target.value)}
               min={minDateString}
               max={maxDate}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full px-3 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
               required
             />
-            <p className="text-xs text-gray-500">
+            <p className="text-xs text-muted-foreground">
               You must be at least 13 years old. After age confirmation, every new account completes human liveness verification.
             </p>
           </div>
@@ -99,7 +99,7 @@ export function AgeVerificationForm({ onSuccess, onError }: AgeVerificationFormP
             <select
               value={verificationMethod}
               onChange={(e) => setVerificationMethod(e.target.value as any)}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full px-3 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
               <option value="manual_dob">Date of Birth</option>
               <option value="id_document">ID Document</option>

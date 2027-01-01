@@ -44,7 +44,7 @@ const Toast = ({ toast, onClose }: { toast: Toast; onClose: () => void }) => {
       <p className={`${textColor} text-sm font-medium`}>{toast.message}</p>
       <button
         onClick={onClose}
-        className="ml-2 text-gray-400 hover:text-gray-300 transition"
+        className="ml-2 text-muted-foreground hover:text-muted-foreground transition"
       >
         <X className="w-4 h-4" />
       </button>
@@ -116,7 +116,7 @@ const calculatePasswordStrength = (password: string) => {
   let feedback = [];
 
   if (!password) {
-    return { strength: 0, label: "", feedback: [], color: "bg-gray-400" };
+    return { strength: 0, label: "", feedback: [], color: "bg-accent" };
   }
 
   // Length check
@@ -204,7 +204,7 @@ const ForgotPasswordModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: ()
           </div>
           <button
             onClick={onClose}
-            className="text-gray-400 hover:text-gray-300 transition"
+            className="text-muted-foreground hover:text-muted-foreground transition"
             aria-label="Close modal"
           >
             <X className="w-5 h-5" />
@@ -221,18 +221,18 @@ const ForgotPasswordModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: ()
               </div>
               <div>
                 <h4 className="text-lg font-semibold text-foreground mb-2">Check your email</h4>
-                <p className="text-gray-400 text-sm">
+                <p className="text-muted-foreground text-sm">
                   We've sent a password reset link to <span className="font-medium text-foreground">{resetEmail}</span>
                 </p>
               </div>
-              <p className="text-xs text-gray-500">
+              <p className="text-xs text-muted-foreground">
                 If you don't see the email, check your spam folder.
               </p>
             </div>
           ) : (
             // Form State
             <form onSubmit={handleSubmit} className="space-y-4">
-              <p className="text-gray-400 text-sm">
+              <p className="text-muted-foreground text-sm">
                 Enter your email address and we'll send you a link to reset your password.
               </p>
 
@@ -243,7 +243,7 @@ const ForgotPasswordModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: ()
               )}
 
               <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">
+                <label className="block text-sm font-medium text-muted-foreground mb-2">
                   Email Address
                 </label>
                 <Input
@@ -253,7 +253,7 @@ const ForgotPasswordModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: ()
                   onChange={(e) => setResetEmail(e.target.value)}
                   required
                   disabled={isSubmitting}
-                  className="w-full px-4 py-3 bg-secondary/50 border border-border rounded-lg text-foreground placeholder-gray-500 focus:ring-2 focus:ring-[#3ea6ff] focus:border-transparent transition disabled:opacity-50"
+                  className="w-full px-4 py-3 bg-secondary/50 border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:ring-2 focus:ring-[#3ea6ff] focus:border-transparent transition disabled:opacity-50"
                 />
               </div>
 
@@ -444,7 +444,7 @@ export default function Login() {
             >
               <div className="text-center mb-8">
                 <h2 className="text-2xl font-bold text-foreground mb-2">Welcome Back</h2>
-                <p className="text-gray-400 text-sm">Sign in to your account</p>
+                <p className="text-muted-foreground text-sm">Sign in to your account</p>
               </div>
 
               <form onSubmit={handleLogin} className="space-y-4">
@@ -455,7 +455,7 @@ export default function Login() {
                 )}
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-2">
+                  <label className="block text-sm font-medium text-muted-foreground mb-2">
                     Email Address
                   </label>
                   <div className="relative">
@@ -465,7 +465,7 @@ export default function Login() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       required
-                      className={`w-full px-4 py-3 pr-10 bg-secondary/50 rounded-lg text-foreground placeholder-gray-500 focus:ring-2 focus:border-transparent transition ${
+                      className={`w-full px-4 py-3 pr-10 bg-secondary/50 rounded-lg text-foreground placeholder:text-muted-foreground focus:ring-2 focus:border-transparent transition ${
                         email && emailValidation.isValid
                           ? "border border-green-500/50 focus:ring-green-500"
                           : email && !emailValidation.isValid
@@ -498,7 +498,7 @@ export default function Login() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-2">
+                  <label className="block text-sm font-medium text-muted-foreground mb-2">
                     Password
                   </label>
                   <div className="relative">
@@ -508,12 +508,12 @@ export default function Login() {
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       required
-                      className="w-full px-4 py-3 pr-12 bg-secondary/50 border border-border rounded-lg text-foreground placeholder-gray-500 focus:ring-2 focus:ring-[#3ea6ff] focus:border-transparent transition"
+                      className="w-full px-4 py-3 pr-12 bg-secondary/50 border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:ring-2 focus:ring-[#3ea6ff] focus:border-transparent transition"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-300 transition focus:outline-none"
+                      className="absolute right-3 top-1/2 transform -translate-y-1/2 text-muted-foreground hover:text-muted-foreground transition focus:outline-none"
                       aria-label={showPassword ? "Hide password" : "Show password"}
                     >
                       {showPassword ? (
@@ -548,10 +548,10 @@ export default function Login() {
 
                       {/* Feedback */}
                       {passwordStrength.feedback.length > 0 && (
-                        <div className="text-xs text-gray-400 space-y-1">
+                        <div className="text-xs text-muted-foreground space-y-1">
                           {passwordStrength.feedback.map((tip, index) => (
                             <div key={index} className="flex items-center gap-1">
-                              <span className="text-gray-500">•</span>
+                              <span className="text-muted-foreground">•</span>
                               <span>{tip}</span>
                             </div>
                           ))}
@@ -577,7 +577,7 @@ export default function Login() {
                         onChange={(e) => setRememberMe(e.target.checked)}
                         className="w-4 h-4 rounded border border-border bg-secondary/50 text-[#3ea6ff] focus:ring-2 focus:ring-[#3ea6ff] cursor-pointer accent-[#0866ff]"
                       />
-                      <span className="text-sm text-gray-300 select-none">Remember me</span>
+                      <span className="text-sm text-muted-foreground select-none">Remember me</span>
                     </label>
                     <button
                       type="button"
@@ -632,7 +632,7 @@ export default function Login() {
 
               {/* Sign up link */}
               <div className="mt-8 text-center">
-                <p className="text-gray-400">
+                <p className="text-muted-foreground">
                   Don't have an account?{" "}
                   <button
                     onClick={() => setIsSignUpMode(true)}
@@ -652,7 +652,7 @@ export default function Login() {
             >
               <div className="text-center mb-8">
                 <h2 className="text-2xl font-bold text-foreground mb-2">Create Account</h2>
-                <p className="text-gray-400 text-sm">Join TRILLIONER LINK today</p>
+                <p className="text-muted-foreground text-sm">Join TRILLIONER LINK today</p>
               </div>
 
               <form onSubmit={handleSignUp} className="space-y-4">
@@ -663,7 +663,7 @@ export default function Login() {
                 )}
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-2">
+                  <label className="block text-sm font-medium text-muted-foreground mb-2">
                     Email Address
                   </label>
                   <div className="relative">
@@ -673,7 +673,7 @@ export default function Login() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       required
-                      className={`w-full px-4 py-3 pr-10 bg-secondary/50 rounded-lg text-foreground placeholder-gray-500 focus:ring-2 focus:border-transparent transition ${
+                      className={`w-full px-4 py-3 pr-10 bg-secondary/50 rounded-lg text-foreground placeholder:text-muted-foreground focus:ring-2 focus:border-transparent transition ${
                         email && emailValidation.isValid
                           ? "border border-green-500/50 focus:ring-green-500"
                           : email && !emailValidation.isValid
@@ -706,7 +706,7 @@ export default function Login() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-2">
+                  <label className="block text-sm font-medium text-muted-foreground mb-2">
                     Password
                   </label>
                   <div className="relative">
@@ -716,12 +716,12 @@ export default function Login() {
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       required
-                      className="w-full px-4 py-3 pr-12 bg-secondary/50 border border-border rounded-lg text-foreground placeholder-gray-500 focus:ring-2 focus:ring-[#3ea6ff] focus:border-transparent transition"
+                      className="w-full px-4 py-3 pr-12 bg-secondary/50 border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:ring-2 focus:ring-[#3ea6ff] focus:border-transparent transition"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-300 transition focus:outline-none"
+                      className="absolute right-3 top-1/2 transform -translate-y-1/2 text-muted-foreground hover:text-muted-foreground transition focus:outline-none"
                       aria-label={showPassword ? "Hide password" : "Show password"}
                     >
                       {showPassword ? (
@@ -754,10 +754,10 @@ export default function Login() {
                       </div>
 
                       {passwordStrength.feedback.length > 0 && (
-                        <div className="text-xs text-gray-400 space-y-1">
+                        <div className="text-xs text-muted-foreground space-y-1">
                           {passwordStrength.feedback.map((tip, index) => (
                             <div key={index} className="flex items-center gap-1">
-                              <span className="text-gray-500">•</span>
+                              <span className="text-muted-foreground">•</span>
                               <span>{tip}</span>
                             </div>
                           ))}
@@ -775,7 +775,7 @@ export default function Login() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-2">
+                  <label className="block text-sm font-medium text-muted-foreground mb-2">
                     Confirm Password
                   </label>
                   <div className="relative">
@@ -785,7 +785,7 @@ export default function Login() {
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
                       required
-                      className={`w-full px-4 py-3 pr-10 bg-secondary/50 rounded-lg text-foreground placeholder-gray-500 focus:ring-2 focus:border-transparent transition ${
+                      className={`w-full px-4 py-3 pr-10 bg-secondary/50 rounded-lg text-foreground placeholder:text-muted-foreground focus:ring-2 focus:border-transparent transition ${
                         confirmPassword && confirmPasswordValidation.isValid
                           ? "border border-green-500/50 focus:ring-green-500"
                           : confirmPassword && !confirmPasswordValidation.isValid
@@ -805,7 +805,7 @@ export default function Login() {
                     <button
                       type="button"
                       onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                      className="absolute right-10 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-300 transition focus:outline-none"
+                      className="absolute right-10 top-1/2 transform -translate-y-1/2 text-muted-foreground hover:text-muted-foreground transition focus:outline-none"
                       aria-label={showConfirmPassword ? "Hide password" : "Show password"}
                     >
                       {showConfirmPassword ? (
@@ -836,7 +836,7 @@ export default function Login() {
                     required
                     className="w-4 h-4 rounded border border-border bg-secondary/50 text-[#3ea6ff] focus:ring-2 focus:ring-[#3ea6ff] cursor-pointer accent-[#0866ff]"
                   />
-                  <label htmlFor="terms" className="text-sm text-gray-300 cursor-pointer">
+                  <label htmlFor="terms" className="text-sm text-muted-foreground cursor-pointer">
                     I agree to the{" "}
                     <a href="/terms" className="text-[#3ea6ff] hover:text-foreground">
                       Terms of Service
@@ -890,7 +890,7 @@ export default function Login() {
 
               {/* Back to login link */}
               <div className="mt-8 text-center">
-                <p className="text-gray-400">
+                <p className="text-muted-foreground">
                   Already have an account?{" "}
                   <button
                     onClick={() => setIsSignUpMode(false)}

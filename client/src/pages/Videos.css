@@ -31,7 +31,7 @@
   padding: 8px 16px;
   background: transparent;
   border: none;
-  color: #aaa;
+  color: var(--muted-foreground);
   cursor: pointer;
   font-size: 14px;
   font-weight: 500;
@@ -60,7 +60,7 @@
 .video-player-section {
   max-width: 1400px;
   margin: 0 auto 40px;
-  background: rgba(26, 26, 46, 0.8);
+  background: var(--card);
   backdrop-filter: blur(10px);
   border: 1px solid rgba(62,166,255, 0.2);
   border-radius: 16px;
@@ -111,7 +111,7 @@
 }
 
 .video-description {
-  color: #aaa;
+  color: var(--muted-foreground);
   font-size: 14px;
   line-height: 1.6;
 }
@@ -187,7 +187,7 @@
 }
 
 .video-card {
-  background: rgba(26, 26, 46, 0.6);
+  background: var(--card);
   backdrop-filter: blur(10px);
   border: 1px solid rgba(62,166,255, 0.1);
   border-radius: 12px;
@@ -270,7 +270,7 @@
 
 .video-meta {
   font-size: 12px;
-  color: #aaa;
+  color: var(--muted-foreground);
   margin-bottom: 8px;
 }
 

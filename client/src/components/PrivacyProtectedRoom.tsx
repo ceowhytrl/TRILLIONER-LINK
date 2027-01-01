@@ -9,7 +9,7 @@ export function PrivacyProtectedRoom({ children }: { children: ReactNode }) {
     return () => document.removeEventListener("visibilitychange", onVisibilityChange);
   }, []);
   return <div className="select-none" onContextMenu={(event) => event.preventDefault()} onDragStart={(event) => event.preventDefault()}>
-    {pageHidden && <div className="fixed inset-0 z-[100] grid place-items-center bg-background p-6 text-center text-foreground"><div><ShieldAlert className="mx-auto h-10 w-10 text-amber-300" /><p className="mt-3 font-semibold">Private meeting shield active</p><p className="mt-2 max-w-sm text-sm text-foreground">The meeting is hidden while this page is not visible. Please return to the meeting to continue.</p></div></div>}
+    {pageHidden && <div className="fixed inset-0 z-[100] grid place-items-center bg-background p-6 text-center text-foreground"><div><ShieldAlert className="mx-auto h-10 w-10 text-amber-600 dark:text-amber-300" /><p className="mt-3 font-semibold">Private meeting shield active</p><p className="mt-2 max-w-sm text-sm text-foreground">The meeting is hidden while this page is not visible. Please return to the meeting to continue.</p></div></div>}
     <div className={pageHidden ? "pointer-events-none opacity-0" : ""}>{children}</div>
   </div>;
 }

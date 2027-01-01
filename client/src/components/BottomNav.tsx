@@ -27,7 +27,7 @@ export default function BottomNav() {
       aria-label={label}
       onClick={() => go(path)}
       className={`flex flex-1 flex-col items-center gap-0.5 py-2.5 text-xs font-medium ${
-        location === path ? "text-[#0866ff]" : "text-muted-foreground dark:text-foreground"
+        location === path ? "text-[#0866ff]" : "text-muted-foreground"
       }`}
     >
       <Icon className="h-7 w-7" />
@@ -41,12 +41,12 @@ export default function BottomNav() {
       {sheetOpen && (
         <div className="fixed inset-0 z-[70] bg-black/50" onClick={() => setSheetOpen(false)}>
           <div
-            className="absolute inset-x-0 bottom-0 mx-auto max-w-md rounded-t-3xl bg-white p-4 pb-8 text-foreground shadow-2xl dark:bg-background dark:text-white"
+            className="absolute inset-x-0 bottom-0 mx-auto max-w-md rounded-t-3xl bg-card p-4 pb-8 text-card-foreground shadow-2xl"
             onClick={(event) => event.stopPropagation()}
           >
             <div className="mb-2 flex items-center justify-between">
               <h2 className="text-lg font-bold">Create</h2>
-              <button type="button" aria-label="Close create menu" onClick={() => setSheetOpen(false)} className="grid h-9 w-9 place-items-center rounded-full bg-secondary dark:bg-white/10">
+              <button type="button" aria-label="Close create menu" onClick={() => setSheetOpen(false)} className="grid h-9 w-9 place-items-center rounded-full bg-secondary">
                 <X className="h-5 w-5" />
               </button>
             </div>
@@ -57,20 +57,20 @@ export default function BottomNav() {
               { label: "Add story", detail: "Share a moment for 24 hours", path: "/stories", Icon: Sparkles },
               { label: "Go live", detail: "Start a live stream", path: "/live", Icon: Radio },
             ].map(({ label, detail, path, Icon }) => (
-              <button key={label} type="button" onClick={() => go(path)} className="flex w-full items-center gap-3 rounded-2xl px-3 py-3 text-left hover:bg-secondary dark:hover:bg-white/10">
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-secondary text-foreground dark:bg-white/10 dark:text-white">
+              <button key={label} type="button" onClick={() => go(path)} className="flex w-full items-center gap-3 rounded-2xl px-3 py-3 text-left hover:bg-accent">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-secondary text-foreground">
                   <Icon className="h-5 w-5" />
                 </span>
                 <span>
                   <span className="block font-semibold">{label}</span>
-                  <span className="block text-sm text-muted-foreground dark:text-muted-foreground">{detail}</span>
+                  <span className="block text-sm text-muted-foreground">{detail}</span>
                 </span>
               </button>
             ))}
           </div>
         </div>
       )}
-      <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-[60] border-t border-border bg-white/95 backdrop-blur dark:border-border dark:bg-black/95">
+      <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-[60] border-t border-border bg-background/95 backdrop-blur">
         <div className="mx-auto flex max-w-md items-end px-2">
           {item("/feed", "Home", Home)}
           {item("/shorts", "Reels", Clapperboard)}
@@ -90,7 +90,7 @@ export default function BottomNav() {
             aria-label="Profile"
             onClick={() => go("/profile")}
             className={`flex flex-1 flex-col items-center gap-0.5 py-2.5 text-xs font-medium ${
-              location === "/profile" ? "text-[#0866ff]" : "text-muted-foreground dark:text-foreground"
+              location === "/profile" ? "text-[#0866ff]" : "text-muted-foreground"
             }`}
           >
             <span className="grid h-7 w-7 place-items-center rounded-full bg-[#0866ff] text-xs font-bold text-white">

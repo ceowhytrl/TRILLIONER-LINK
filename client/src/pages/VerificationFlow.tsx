@@ -60,7 +60,7 @@ export function VerificationFlow() {
 
   if (step === "complete") {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-green-50 to-blue-50 p-4">
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-background to-background p-4">
         <Card className="w-full max-w-md">
           <CardHeader className="text-center">
             <div className="flex justify-center mb-4">
@@ -91,7 +91,7 @@ export function VerificationFlow() {
 
   if (step === "pending") {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-secondary p-4">
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-background to-secondary p-4">
         <Card className="w-full max-w-md">
           <CardHeader className="text-center">
             <div className="flex justify-center mb-4">
@@ -121,7 +121,7 @@ export function VerificationFlow() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-secondary p-4">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-background to-secondary p-4">
       <div className="w-full max-w-md">
         {/* Progress indicator */}
         <div className="mb-8">
@@ -129,17 +129,17 @@ export function VerificationFlow() {
             <div className={`flex items-center justify-center h-10 w-10 rounded-full ${step === "age" ? "bg-blue-600 text-white" : "bg-green-600 text-white"}`}>
               {step === "age" ? "1" : "✓"}
             </div>
-            <div className={`flex-1 h-1 mx-2 ${step === "face" ? "bg-blue-600" : "bg-gray-300"}`}></div>
-            <div className={`flex items-center justify-center h-10 w-10 rounded-full ${step === "face" ? "bg-blue-600 text-white" : faceVerificationRequired ? "bg-gray-300 text-gray-600" : "bg-green-600 text-white"}`}>
+            <div className={`flex-1 h-1 mx-2 ${step === "face" ? "bg-blue-600" : "bg-secondary"}`}></div>
+            <div className={`flex items-center justify-center h-10 w-10 rounded-full ${step === "face" ? "bg-blue-600 text-white" : faceVerificationRequired ? "bg-secondary text-muted-foreground" : "bg-green-600 text-white"}`}>
               {step === "face" ? "2" : faceVerificationRequired ? "2" : "✓"}
             </div>
           </div>
           <div className="flex justify-between text-sm">
-            <span className={step === "age" ? "font-semibold text-blue-600" : "text-gray-600"}>
+            <span className={step === "age" ? "font-semibold text-blue-600" : "text-muted-foreground"}>
               Age Verification
             </span>
             {faceVerificationRequired && (
-              <span className={step === "face" ? "font-semibold text-blue-600" : "text-gray-600"}>
+              <span className={step === "face" ? "font-semibold text-blue-600" : "text-muted-foreground"}>
                 Face Verification
               </span>
             )}

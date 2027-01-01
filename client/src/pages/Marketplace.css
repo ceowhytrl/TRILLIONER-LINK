@@ -95,9 +95,9 @@
 .category-btn {
   flex-shrink: 0;
   padding: 10px 20px;
-  background: rgba(26, 26, 46, 0.6);
+  background: var(--card);
   border: 1px solid rgba(62,166,255, 0.1);
-  color: #aaa;
+  color: var(--muted-foreground);
   border-radius: 8px;
   cursor: pointer;
   font-size: 14px;
@@ -133,7 +133,7 @@
 }
 
 .product-card {
-  background: rgba(26, 26, 46, 0.6);
+  background: var(--card);
   backdrop-filter: blur(10px);
   border: 1px solid rgba(62,166,255, 0.1);
   border-radius: 12px;
@@ -205,7 +205,7 @@
 
 .seller-name {
   font-size: 12px;
-  color: #aaa;
+  color: var(--muted-foreground);
   margin: 0 0 8px;
 }
 
@@ -218,7 +218,7 @@
 }
 
 .reviews {
-  color: #aaa;
+  color: var(--muted-foreground);
 }
 
 .price-section {
@@ -281,7 +281,7 @@
   top: 0;
   width: 350px;
   height: 100vh;
-  background: rgba(15, 15, 30, 0.95);
+  background: var(--popover);
   backdrop-filter: blur(10px);
   border-left: 1px solid rgba(62,166,255, 0.2);
   display: flex;
@@ -316,7 +316,7 @@
 .close-cart {
   background: none;
   border: none;
-  color: #aaa;
+  color: var(--muted-foreground);
   cursor: pointer;
   font-size: 24px;
   transition: color 0.3s ease;

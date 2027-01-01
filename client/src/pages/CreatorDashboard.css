@@ -25,7 +25,7 @@
 }
 
 .dashboard-header p {
-  color: #aaa;
+  color: var(--muted-foreground);
   margin: 0;
 }
 
@@ -36,9 +36,9 @@
 
 .range-btn {
   padding: 8px 16px;
-  background: rgba(26, 26, 46, 0.6);
+  background: var(--card);
   border: 1px solid rgba(62,166,255, 0.1);
-  color: #aaa;
+  color: var(--muted-foreground);
   border-radius: 6px;
   cursor: pointer;
   font-size: 12px;
@@ -67,7 +67,7 @@
 }
 
 .stat-card {
-  background: rgba(26, 26, 46, 0.6);
+  background: var(--card);
   backdrop-filter: blur(10px);
   border: 1px solid rgba(62,166,255, 0.1);
   border-radius: 12px;
@@ -118,7 +118,7 @@
 
 .stat-label {
   font-size: 12px;
-  color: #aaa;
+  color: var(--muted-foreground);
   margin: 0 0 8px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -150,7 +150,7 @@
 
 /* Chart Section */
 .chart-section {
-  background: rgba(26, 26, 46, 0.6);
+  background: var(--card);
   backdrop-filter: blur(10px);
   border: 1px solid rgba(62,166,255, 0.1);
   border-radius: 12px;
@@ -198,7 +198,7 @@
 
 .bar-label {
   font-size: 12px;
-  color: #aaa;
+  color: var(--muted-foreground);
   margin: 0;
 }
 
@@ -211,7 +211,7 @@
 
 /* Top Posts Section */
 .top-posts-section {
-  background: rgba(26, 26, 46, 0.6);
+  background: var(--card);
   backdrop-filter: blur(10px);
   border: 1px solid rgba(62,166,255, 0.1);
   border-radius: 12px;
@@ -237,7 +237,7 @@
   border-bottom: 1px solid rgba(62,166,255, 0.1);
   font-size: 12px;
   font-weight: 700;
-  color: #aaa;
+  color: var(--muted-foreground);
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
@@ -267,11 +267,11 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  color: #aaa;
+  color: var(--muted-foreground);
 }
 
 .col-date {
-  color: #aaa;
+  color: var(--muted-foreground);
   font-size: 12px;
 }
 
@@ -294,7 +294,7 @@
 }
 
 .fund-card {
-  background: rgba(26, 26, 46, 0.6);
+  background: var(--card);
   backdrop-filter: blur(10px);
   border: 1px solid rgba(62,166,255, 0.1);
   border-radius: 12px;
@@ -310,7 +310,7 @@
 
 .fund-card h3 {
   font-size: 14px;
-  color: #aaa;
+  color: var(--muted-foreground);
   margin: 0 0 12px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -328,7 +328,7 @@
 
 .fund-subtitle {
   font-size: 12px;
-  color: #aaa;
+  color: var(--muted-foreground);
   margin: 0;
 }
 
@@ -354,7 +354,7 @@
 .monetization-section {
   max-width: 1400px;
   margin: 0 auto;
-  background: rgba(26, 26, 46, 0.6);
+  background: var(--card);
   backdrop-filter: blur(10px);
   border: 1px solid rgba(62,166,255, 0.1);
   border-radius: 12px;
@@ -395,7 +395,7 @@
 
 .setting-info p {
   font-size: 12px;
-  color: #aaa;
+  color: var(--muted-foreground);
   margin: 0;
 }
 
@@ -468,26 +468,4 @@ input:checked + .toggle-slider:before {
   .dashboard-container {
     padding: 20px 12px;
   }
-}
-
-.creator-analytics-shell[data-analytics-theme="light"] [class~="border-white/10"],
-.creator-analytics-shell[data-analytics-theme="light"] [class~="border-white/15"] {
-  border-color: rgb(226 232 240 / 1);
-}
-
-.creator-analytics-shell[data-analytics-theme="light"] [class~="bg-white/[0.045]"],
-.creator-analytics-shell[data-analytics-theme="light"] [class~="bg-white/5"] {
-  background-color: rgb(255 255 255 / 1);
-}
-
-.creator-analytics-shell[data-analytics-theme="light"] [class~="text-[#f1f1f1]"] {
-  color: rgb(71 85 105 / 1);
-}
-
-.creator-analytics-shell[data-analytics-theme="light"] [class~="text-[#aaaaaa]"] {
-  color: rgb(100 116 139 / 1);
-}
-
-.creator-analytics-shell[data-analytics-theme="light"] [class~="text-white"] {
-  color: rgb(15 23 42 / 1);
 }

@@ -179,14 +179,14 @@ export const LevelUpAnimationAdvanced: React.FC<LevelUpAnimationAdvancedProps> =
             {/* Level Display */}
             <div className="flex items-center justify-between">
               <div className="text-center flex-1">
-                <div className="text-sm text-gray-600 mb-2">Previous</div>
+                <div className="text-sm text-muted-foreground mb-2">Previous</div>
                 <LevelBadge level={previousLevel} size="md" />
               </div>
 
-              <div className="text-2xl text-gray-400 mx-4">→</div>
+              <div className="text-2xl text-muted-foreground mx-4">→</div>
 
               <div className="text-center flex-1">
-                <div className="text-sm text-gray-600 mb-2">New Level</div>
+                <div className="text-sm text-muted-foreground mb-2">New Level</div>
                 <LevelBadge level={newLevel} size="md" />
               </div>
             </div>
@@ -204,20 +204,20 @@ export const LevelUpAnimationAdvanced: React.FC<LevelUpAnimationAdvancedProps> =
 
             {/* Stats */}
             <div className="grid grid-cols-2 gap-4">
-              <div className="text-center p-3 bg-gray-50 rounded-lg">
-                <div className="text-2xl font-bold text-gray-900">{newLevel}</div>
-                <div className="text-xs text-gray-600">Current Level</div>
+              <div className="text-center p-3 bg-muted rounded-lg">
+                <div className="text-2xl font-bold text-foreground">{newLevel}</div>
+                <div className="text-xs text-muted-foreground">Current Level</div>
               </div>
-              <div className="text-center p-3 bg-gray-50 rounded-lg">
-                <div className="text-2xl font-bold text-gray-900">
+              <div className="text-center p-3 bg-muted rounded-lg">
+                <div className="text-2xl font-bold text-foreground">
                   {followers.toLocaleString()}
                 </div>
-                <div className="text-xs text-gray-600">Followers</div>
+                <div className="text-xs text-muted-foreground">Followers</div>
               </div>
             </div>
 
             {/* Message */}
-            <div className="text-center text-sm text-gray-600">
+            <div className="text-center text-sm text-muted-foreground">
               <p>You've unlocked new features and special privileges!</p>
             </div>
 
@@ -243,7 +243,7 @@ export const LevelUpAnimationAdvanced: React.FC<LevelUpAnimationAdvancedProps> =
           {/* Close Button */}
           <button
             onClick={onClose}
-            className="absolute top-4 right-4 text-gray-500 hover:text-gray-700 z-20"
+            className="absolute top-4 right-4 text-muted-foreground hover:text-muted-foreground z-20"
           >
             <X className="w-5 h-5" />
           </button>

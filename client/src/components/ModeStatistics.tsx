@@ -25,7 +25,7 @@ export const ModeStatistics: React.FC<ModeStatisticsProps> = ({
     return (
       <div className="grid grid-cols-3 gap-4 animate-pulse">
         {[...Array(3)].map((_, i) => (
-          <div key={i} className="h-20 bg-gray-200 rounded-lg" />
+          <div key={i} className="h-20 bg-secondary rounded-lg" />
         ))}
       </div>
     );
@@ -48,8 +48,8 @@ export const ModeStatistics: React.FC<ModeStatisticsProps> = ({
           <div className="flex justify-center mb-2">
             <Users className="w-6 h-6 text-[#3ea6ff]" />
           </div>
-          <div className="text-2xl font-bold text-gray-900">{stats.followers}</div>
-          <div className="text-sm text-gray-600">Followers</div>
+          <div className="text-2xl font-bold text-foreground">{stats.followers}</div>
+          <div className="text-sm text-muted-foreground">Followers</div>
         </Card>
 
         {/* Following */}
@@ -57,8 +57,8 @@ export const ModeStatistics: React.FC<ModeStatisticsProps> = ({
           <div className="flex justify-center mb-2">
             <Users className="w-6 h-6 text-blue-500" />
           </div>
-          <div className="text-2xl font-bold text-gray-900">{stats.following}</div>
-          <div className="text-sm text-gray-600">Following</div>
+          <div className="text-2xl font-bold text-foreground">{stats.following}</div>
+          <div className="text-sm text-muted-foreground">Following</div>
         </Card>
 
         {/* Posts */}
@@ -66,8 +66,8 @@ export const ModeStatistics: React.FC<ModeStatisticsProps> = ({
           <div className="flex justify-center mb-2">
             <Video className="w-6 h-6 text-[#3ea6ff]" />
           </div>
-          <div className="text-2xl font-bold text-gray-900">{stats.totalPosts}</div>
-          <div className="text-sm text-gray-600">Posts</div>
+          <div className="text-2xl font-bold text-foreground">{stats.totalPosts}</div>
+          <div className="text-sm text-muted-foreground">Posts</div>
         </Card>
       </div>
     );
@@ -81,8 +81,8 @@ export const ModeStatistics: React.FC<ModeStatisticsProps> = ({
         <div className="flex justify-center mb-2">
           <Users className="w-6 h-6 text-red-500" />
         </div>
-        <div className="text-2xl font-bold text-gray-900">{stats.subscribers}</div>
-        <div className="text-sm text-gray-600">Subscribers</div>
+        <div className="text-2xl font-bold text-foreground">{stats.subscribers}</div>
+        <div className="text-sm text-muted-foreground">Subscribers</div>
       </Card>
 
       {/* Videos */}
@@ -90,8 +90,8 @@ export const ModeStatistics: React.FC<ModeStatisticsProps> = ({
         <div className="flex justify-center mb-2">
           <Video className="w-6 h-6 text-orange-500" />
         </div>
-        <div className="text-2xl font-bold text-gray-900">{stats.totalVideos}</div>
-        <div className="text-sm text-gray-600">Videos</div>
+        <div className="text-2xl font-bold text-foreground">{stats.totalVideos}</div>
+        <div className="text-sm text-muted-foreground">Videos</div>
       </Card>
 
       {/* Views */}
@@ -99,8 +99,8 @@ export const ModeStatistics: React.FC<ModeStatisticsProps> = ({
         <div className="flex justify-center mb-2">
           <Eye className="w-6 h-6 text-green-500" />
         </div>
-        <div className="text-2xl font-bold text-gray-900">{stats.totalViews}</div>
-        <div className="text-sm text-gray-600">Views</div>
+        <div className="text-2xl font-bold text-foreground">{stats.totalViews}</div>
+        <div className="text-sm text-muted-foreground">Views</div>
       </Card>
     </div>
   );
