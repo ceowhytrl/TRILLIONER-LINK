@@ -111,9 +111,7 @@ export const videosRouter = router({
   uploadMedia: protectedProcedure
     .input(z.object({ fileName: z.string().trim().min(1).max(160), contentType: z.enum(["video/mp4", "video/webm", "video/quicktime", "image/jpeg", "image/png", "image/webp", "audio/mpeg", "audio/wav", "audio/mp4"]), data: z.string().min(1), kind: z.enum(["video", "thumbnail", "music"]) }))
     .mutation(async ({ input, ctx }) => {
-      const maxBytes = input.kind === "video" ? 60 * 1024 * 1024 : input.kind === "music" ? 12 * 1024 * 1024 : 5 * 1024 * 1024;
       const bytes = Buffer.from(input.data, "base64");
-      if (bytes.byteLength > maxBytes) throw new Error(`The ${input.kind} file is too large.`);
       const safeName = input.fileName.replace(/[^a-zA-Z0-9._-]/g, "-");
       const uploaded = await storagePut(`creator/${ctx.user.id}/${input.kind}/${Date.now()}-${safeName}`, bytes, input.contentType);
       return { url: uploaded.url, key: uploaded.key };
