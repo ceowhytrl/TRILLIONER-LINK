@@ -1,8 +1,8 @@
 .livestream-container {
   min-height: 100vh;
-  background: linear-gradient(135deg, #0f0f0f 0%, #212121 100%);
+  background: var(--background);
   padding: 20px;
-  color: #fff;
+  color: var(--foreground);
 }
 
 .livestream-header {
@@ -84,10 +84,10 @@
 .form-group input {
   width: 100%;
   padding: 10px 12px;
-  background: rgba(0, 0, 0, 0.3);
+  background: var(--secondary);
   border: 1px solid rgba(62,166,255, 0.2);
   border-radius: 6px;
-  color: #fff;
+  color: var(--foreground);
   font-size: 14px;
 }
 
@@ -368,10 +368,10 @@
 
 .chat-input-form input {
   flex: 1;
-  background: rgba(0, 0, 0, 0.3);
+  background: var(--secondary);
   border: 1px solid rgba(62,166,255, 0.2);
   border-radius: 6px;
-  color: #fff;
+  color: var(--foreground);
   padding: 8px 12px;
   font-size: 12px;
 }

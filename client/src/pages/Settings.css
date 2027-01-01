@@ -1,8 +1,8 @@
 .settings-container {
   min-height: 100vh;
-  background: linear-gradient(135deg, #0f0f0f 0%, #212121 100%);
+  background: var(--background);
   padding: 30px 20px;
-  color: #fff;
+  color: var(--foreground);
 }
 
 .settings-header {
@@ -179,7 +179,7 @@
   width: 22px;
   left: 2px;
   bottom: 2px;
-  background-color: #fff;
+  background-color: var(--foreground);
   transition: 0.3s;
   border-radius: 50%;
 }
@@ -198,7 +198,7 @@ input:checked + .toggle-slider:before {
   padding: 8px 12px;
   background: rgba(15, 15, 30, 0.8);
   border: 1px solid rgba(62,166,255, 0.2);
-  color: #fff;
+  color: var(--foreground);
   border-radius: 6px;
   cursor: pointer;
   font-size: 14px;
@@ -223,7 +223,7 @@ input:checked + .toggle-slider:before {
   background: rgba(62,166,255, 0.05);
   border: none;
   border-radius: 8px;
-  color: #fff;
+  color: var(--foreground);
   cursor: pointer;
   font-size: 14px;
   font-weight: 500;
@@ -333,7 +333,7 @@ input:checked + .toggle-slider:before {
   border: 1px solid rgba(62,166,255, 0.14);
   border-radius: 9px;
   background: rgba(15, 15, 30, 0.48);
-  color: #f1f1f1;
+  color: var(--foreground);
   cursor: pointer;
   font-size: 14px;
   font-weight: 600;
@@ -343,14 +343,14 @@ input:checked + .toggle-slider:before {
 .tab-button:hover,
 .tab-button:focus-visible {
   border-color: rgba(62,166,255, 0.5);
-  color: #fff;
+  color: var(--foreground);
   outline: none;
 }
 
 .tab-button.active {
   border-color: rgba(62,166,255, 0.7);
   background: linear-gradient(135deg, #3ea6ff, #0866ff);
-  color: #0f0f0f;
+  color: #fff;
 }
 
 @media (max-width: 520px) {

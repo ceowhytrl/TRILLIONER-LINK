@@ -170,13 +170,13 @@ export default function ProfileEdit() {
         </div>
 
         {/* Cover Photo Section */}
-        <div className="relative mb-4 overflow-hidden rounded-2xl border border-white/10">
+        <div className="relative mb-4 overflow-hidden rounded-2xl border border-border">
           {coverImage ? (
             <img src={coverImage} alt="Cover" className="h-40 w-full object-cover" />
           ) : (
-            <div className="grid h-40 w-full place-items-center bg-gradient-to-r from-[#0f0f0f] via-[#0f0f0f] to-[#0f0f0f] text-sm text-[#f1f1f1]">Cover photo</div>
+            <div className="grid h-40 w-full place-items-center bg-gradient-to-r from-background via-background to-background text-sm text-foreground">Cover photo</div>
           )}
-          <label className="absolute bottom-3 right-3 flex cursor-pointer items-center gap-2 rounded-full bg-black/60 px-4 py-2 text-sm font-semibold text-white backdrop-blur hover:bg-black/80">
+          <label className="absolute bottom-3 right-3 flex cursor-pointer items-center gap-2 rounded-full bg-black/60 px-4 py-2 text-sm font-semibold text-foreground backdrop-blur hover:bg-black/80">
             <Camera size={16} />
             {coverImage ? "Change cover photo" : "Add cover photo"}
             <input type="file" accept="image/*" onChange={handleCoverUpload} hidden />
@@ -237,9 +237,9 @@ export default function ProfileEdit() {
           {/* Handle Field */}
           <div className="form-group">
             <label htmlFor="handle">Unique handle</label>
-            <div className="relative"><span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#aaaaaa]">@</span><input type="text" id="handle" name="handle" value={formData.handle.replace(/^@+/, "")} onChange={handleInputChange} placeholder="your-unique-handle" maxLength={30} autoCapitalize="none" autoCorrect="off" spellCheck={false} style={{ paddingLeft: "2.25rem" }} /></div>
+            <div className="relative"><span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">@</span><input type="text" id="handle" name="handle" value={formData.handle.replace(/^@+/, "")} onChange={handleInputChange} placeholder="your-unique-handle" maxLength={30} autoCapitalize="none" autoCorrect="off" spellCheck={false} style={{ paddingLeft: "2.25rem" }} /></div>
             <span className={`hint ${handleAvailability.data?.available ? "text-emerald-600" : handleAvailability.data ? "text-rose-600" : ""}`}>{handleAvailability.isFetching ? "Checking availability…" : handleAvailability.data?.message ?? "3–30 lowercase letters, numbers, dots, underscores, or hyphens."}</span>
-            {handleAvailability.data?.available === false && <div className="mt-2 rounded-xl border border-amber-200/30 bg-amber-50/10 p-3"><p className="text-xs font-semibold text-amber-700">Try an available variation</p><div className="mt-2 flex flex-wrap gap-2">{handleSuggestions.isFetching ? <span className="text-xs text-[#aaaaaa]">Finding available handles…</span> : handleSuggestions.data?.map((suggestion) => <button type="button" key={suggestion} onClick={() => setFormData((prev) => ({ ...prev, handle: suggestion }))} className="rounded-full border border-white/10 px-3 py-1 text-xs font-medium text-[#0866ff] transition hover:bg-white">@{suggestion}</button>)}</div></div>}
+            {handleAvailability.data?.available === false && <div className="mt-2 rounded-xl border border-amber-200/30 bg-amber-50/10 p-3"><p className="text-xs font-semibold text-amber-700">Try an available variation</p><div className="mt-2 flex flex-wrap gap-2">{handleSuggestions.isFetching ? <span className="text-xs text-muted-foreground">Finding available handles…</span> : handleSuggestions.data?.map((suggestion) => <button type="button" key={suggestion} onClick={() => setFormData((prev) => ({ ...prev, handle: suggestion }))} className="rounded-full border border-border px-3 py-1 text-xs font-medium text-[#0866ff] transition hover:bg-card">@{suggestion}</button>)}</div></div>}
           </div>
 
           {/* Email Field */}
@@ -290,8 +290,8 @@ export default function ProfileEdit() {
             <label>Social links</label>
             <p className="hint">Add official profile URLs. They appear as a compact link rail on your public profile.</p>
             <div className="grid gap-3">
-              <p className="text-xs text-[#aaaaaa]">Drag a row to choose the order visitors see on your public profile.</p>
-              {formData.socialLinkOrder.map((provider) => <div key={provider} draggable onDragOver={(event) => event.preventDefault()} onDrop={(event) => { event.preventDefault(); const source = event.dataTransfer.getData("text/social-provider"); moveSocialLink(source as (typeof socialProviders)[number], provider); }} onDragStart={(event) => event.dataTransfer.setData("text/social-provider", provider)} className="flex items-center gap-2 rounded-xl border border-white/10 bg-black/10 p-2"><GripVertical className="h-4 w-4 shrink-0 cursor-grab text-[#aaaaaa]" aria-hidden="true" /><input type="url" name={provider} value={formData[provider]} onChange={handleInputChange} placeholder={`https://${provider === "twitter" ? "x.com" : provider}.com/your-profile`} aria-label={`${provider} profile URL`} className="min-w-0 flex-1" /><button type="button" onClick={() => setFormData((previous) => ({ ...previous, socialLinkVisibility: { ...previous.socialLinkVisibility, [provider]: !previous.socialLinkVisibility[provider] } }))} className={`rounded-lg px-2 py-1 text-[10px] font-semibold uppercase tracking-wider ${formData.socialLinkVisibility[provider] ? "bg-[#272727] text-[#3ea6ff]" : "bg-white/10 text-[#aaaaaa]"}`} aria-pressed={formData.socialLinkVisibility[provider]}>{formData.socialLinkVisibility[provider] ? "Visible" : "Hidden"}</button></div>)}
+              <p className="text-xs text-muted-foreground">Drag a row to choose the order visitors see on your public profile.</p>
+              {formData.socialLinkOrder.map((provider) => <div key={provider} draggable onDragOver={(event) => event.preventDefault()} onDrop={(event) => { event.preventDefault(); const source = event.dataTransfer.getData("text/social-provider"); moveSocialLink(source as (typeof socialProviders)[number], provider); }} onDragStart={(event) => event.dataTransfer.setData("text/social-provider", provider)} className="flex items-center gap-2 rounded-xl border border-border bg-muted p-2"><GripVertical className="h-4 w-4 shrink-0 cursor-grab text-muted-foreground" aria-hidden="true" /><input type="url" name={provider} value={formData[provider]} onChange={handleInputChange} placeholder={`https://${provider === "twitter" ? "x.com" : provider}.com/your-profile`} aria-label={`${provider} profile URL`} className="min-w-0 flex-1" /><button type="button" onClick={() => setFormData((previous) => ({ ...previous, socialLinkVisibility: { ...previous.socialLinkVisibility, [provider]: !previous.socialLinkVisibility[provider] } }))} className={`rounded-lg px-2 py-1 text-[10px] font-semibold uppercase tracking-wider ${formData.socialLinkVisibility[provider] ? "bg-secondary text-[#3ea6ff]" : "bg-secondary text-muted-foreground"}`} aria-pressed={formData.socialLinkVisibility[provider]}>{formData.socialLinkVisibility[provider] ? "Visible" : "Hidden"}</button></div>)}
             </div>
           </div>
 
@@ -301,7 +301,7 @@ export default function ProfileEdit() {
             <p className="hint">Add up to 14 links like YouTube — other accounts, channels, websites. Each link needs a title and a URL.</p>
             <div className="grid gap-3">
               {customLinks.map((link, index) => (
-                <div key={index} className="grid gap-2 rounded-xl border border-white/10 bg-black/10 p-3">
+                <div key={index} className="grid gap-2 rounded-xl border border-border bg-muted p-3">
                   <input type="text" value={link.title} maxLength={60} placeholder="Link title (e.g. My YouTube channel)" aria-label="Link title" onChange={(e) => setCustomLinks((prev) => prev.map((l, i) => i === index ? { ...l, title: e.target.value } : l))} />
                   <div className="flex items-center gap-2">
                     <input type="url" value={link.url} placeholder="https://example.com/your-account" aria-label="Link URL" className="min-w-0 flex-1" onChange={(e) => setCustomLinks((prev) => prev.map((l, i) => i === index ? { ...l, url: e.target.value } : l))} />
@@ -310,7 +310,7 @@ export default function ProfileEdit() {
                 </div>
               ))}
               {customLinks.length < 14 && (
-                <button type="button" onClick={() => setCustomLinks((prev) => [...prev, { title: "", url: "" }])} className="rounded-xl border border-dashed border-white/10 px-4 py-3 text-sm font-semibold text-[#3ea6ff]">+ Add link</button>
+                <button type="button" onClick={() => setCustomLinks((prev) => [...prev, { title: "", url: "" }])} className="rounded-xl border border-dashed border-border px-4 py-3 text-sm font-semibold text-[#3ea6ff]">+ Add link</button>
               )}
             </div>
           </div>

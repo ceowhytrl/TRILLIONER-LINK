@@ -301,7 +301,7 @@ export default function Feed() {
               </div>
 
               {/* Post Actions */}
-              {userCollections && userCollections.length > 0 && <label className="mb-2 flex items-center gap-2 text-xs text-[#aaaaaa]">Save to <select value={activeCollectionId ?? ""} onChange={(event) => setSelectedCollectionId(Number(event.target.value))} className="rounded border border-white/10 bg-[#0f0f0f] px-2 py-1 text-xs text-[#f1f1f1]"><option value="" disabled>Select collection</option>{userCollections.map((collection) => <option key={collection.id} value={collection.id}>{collection.name}</option>)}</select></label>}
+              {userCollections && userCollections.length > 0 && <label className="mb-2 flex items-center gap-2 text-xs text-muted-foreground">Save to <select value={activeCollectionId ?? ""} onChange={(event) => setSelectedCollectionId(Number(event.target.value))} className="rounded border border-border bg-background px-2 py-1 text-xs text-foreground"><option value="" disabled>Select collection</option>{userCollections.map((collection) => <option key={collection.id} value={collection.id}>{collection.name}</option>)}</select></label>}
               <div className="post-actions-bar">
                 <button
                   className={`action-btn ${post.likes > 0 ? "liked" : ""}`}

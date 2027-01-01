@@ -9,11 +9,11 @@ export default function SignUp() {
   const handleSignUp = () => setLocation("/login?returnTo=/verify");
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#f2f2f2] via-[#f2f2f2] to-blue-50 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-gradient-to-br from-secondary via-secondary to-blue-50 flex items-center justify-center p-4">
       {/* Animated background elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-[#e5e5e5] rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-[#e5e5e5] rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000"></div>
+        <div className="absolute top-0 right-0 w-96 h-96 bg-accent rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
+        <div className="absolute bottom-0 left-0 w-96 h-96 bg-accent rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000"></div>
         <div className="absolute top-1/2 left-1/2 w-96 h-96 bg-blue-200 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-4000"></div>
       </div>
 
@@ -32,7 +32,7 @@ export default function SignUp() {
 
             {/* Benefits cards */}
             <div className="space-y-4">
-              <div className="flex items-center space-x-4 p-4 bg-white rounded-lg shadow-md hover:shadow-lg transition transform hover:scale-105">
+              <div className="flex items-center space-x-4 p-4 bg-card rounded-lg shadow-md hover:shadow-lg transition transform hover:scale-105">
                 <Users className="w-8 h-8 text-[#3ea6ff] flex-shrink-0" />
                 <div>
                   <h3 className="font-semibold text-gray-900">Connect Globally</h3>
@@ -40,7 +40,7 @@ export default function SignUp() {
                 </div>
               </div>
 
-              <div className="flex items-center space-x-4 p-4 bg-white rounded-lg shadow-md hover:shadow-lg transition transform hover:scale-105">
+              <div className="flex items-center space-x-4 p-4 bg-card rounded-lg shadow-md hover:shadow-lg transition transform hover:scale-105">
                 <Sparkles className="w-8 h-8 text-[#3ea6ff] flex-shrink-0" />
                 <div>
                   <h3 className="font-semibold text-gray-900">Express Yourself</h3>
@@ -48,7 +48,7 @@ export default function SignUp() {
                 </div>
               </div>
 
-              <div className="flex items-center space-x-4 p-4 bg-white rounded-lg shadow-md hover:shadow-lg transition transform hover:scale-105">
+              <div className="flex items-center space-x-4 p-4 bg-card rounded-lg shadow-md hover:shadow-lg transition transform hover:scale-105">
                 <Shield className="w-8 h-8 text-blue-500 flex-shrink-0" />
                 <div>
                   <h3 className="font-semibold text-gray-900">Stay Safe</h3>
@@ -56,7 +56,7 @@ export default function SignUp() {
                 </div>
               </div>
 
-              <div className="flex items-center space-x-4 p-4 bg-white rounded-lg shadow-md hover:shadow-lg transition transform hover:scale-105">
+              <div className="flex items-center space-x-4 p-4 bg-card rounded-lg shadow-md hover:shadow-lg transition transform hover:scale-105">
                 <Zap className="w-8 h-8 text-yellow-500 flex-shrink-0" />
                 <div>
                   <h3 className="font-semibold text-gray-900">Earn Money</h3>
@@ -86,7 +86,7 @@ export default function SignUp() {
                   <div className="w-full border-t border-gray-300"></div>
                 </div>
                 <div className="relative flex justify-center text-sm">
-                  <span className="px-2 bg-white text-gray-500">Or sign up with</span>
+                  <span className="px-2 bg-card text-gray-500">Or sign up with</span>
                 </div>
               </div>
 

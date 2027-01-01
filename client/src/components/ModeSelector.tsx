@@ -63,7 +63,7 @@ export const ModeSelector: React.FC<ModeSelectorProps> = ({
         <Card
           className={`p-8 cursor-pointer transition-all transform hover:scale-105 ${
             selectedMode === "social"
-              ? "ring-2 ring-[#3ea6ff] bg-[#f2f2f2]"
+              ? "ring-2 ring-[#3ea6ff] bg-secondary"
               : "hover:shadow-lg"
           }`}
           onClick={() => handleModeSelect("social")}
@@ -75,12 +75,12 @@ export const ModeSelector: React.FC<ModeSelectorProps> = ({
               </div>
             )}
             <Users className="w-16 h-16 text-[#3ea6ff] mx-auto mb-4" />
-            <h3 className="text-2xl font-bold text-white mb-2">Social Mode</h3>
-            <p className="text-[#f1f1f1] mb-4">
+            <h3 className="text-2xl font-bold text-foreground mb-2">Social Mode</h3>
+            <p className="text-foreground mb-4">
               Connect with friends and communities
             </p>
 
-            <div className="bg-white rounded-lg p-4 mb-6 text-left space-y-2">
+            <div className="bg-card rounded-lg p-4 mb-6 text-left space-y-2">
               <div className="flex items-center gap-2">
                 <span className="text-[#3ea6ff] font-bold">•</span>
                 <span className="text-sm text-gray-700">Follow & Followers</span>
@@ -132,12 +132,12 @@ export const ModeSelector: React.FC<ModeSelectorProps> = ({
               </div>
             )}
             <Video className="w-16 h-16 text-red-500 mx-auto mb-4" />
-            <h3 className="text-2xl font-bold text-white mb-2">Creator Mode</h3>
-            <p className="text-[#f1f1f1] mb-4">
+            <h3 className="text-2xl font-bold text-foreground mb-2">Creator Mode</h3>
+            <p className="text-foreground mb-4">
               Publish videos and build your audience
             </p>
 
-            <div className="bg-white rounded-lg p-4 mb-6 text-left space-y-2">
+            <div className="bg-card rounded-lg p-4 mb-6 text-left space-y-2">
               <div className="flex items-center gap-2">
                 <span className="text-red-500 font-bold">•</span>
                 <span className="text-sm text-gray-700">Subscribe & Subscribers</span>

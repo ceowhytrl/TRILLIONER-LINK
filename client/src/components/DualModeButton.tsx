@@ -129,8 +129,8 @@ export const DualModeButton: React.FC<DualModeButtonProps> = ({
         variant={isFollowing ? "outline" : "default"}
         className={`gap-2 transition-all ${
           isFollowing
-            ? "rounded-full border-0 bg-[#272727] text-white hover:bg-[#3d3d3d]"
-            : "rounded-full bg-white text-black hover:bg-[#e5e5e5]"
+            ? "rounded-full border-0 bg-secondary text-foreground hover:bg-accent"
+            : "rounded-full bg-foreground text-background hover:opacity-90"
         }`}
       >
         {isFollowing ? (
@@ -156,8 +156,8 @@ export const DualModeButton: React.FC<DualModeButtonProps> = ({
       variant={isSubscribed ? "outline" : "default"}
       className={`gap-2 transition-all ${
         isSubscribed
-          ? "rounded-full border-0 bg-[#272727] text-white hover:bg-[#3d3d3d]"
-          : "rounded-full bg-white text-black hover:bg-[#e5e5e5]"
+          ? "rounded-full border-0 bg-secondary text-foreground hover:bg-accent"
+          : "rounded-full bg-foreground text-background hover:opacity-90"
       }`}
     >
       {isSubscribed ? (

@@ -176,20 +176,20 @@ export function UsersManagement() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#0f0f0f] via-[#0f0f0f] to-[#0f0f0f] p-4">
+    <div className="min-h-screen bg-gradient-to-br from-background via-background to-background p-4">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-4xl font-bold text-white mb-2">Users Management</h1>
-          <p className="text-[#f1f1f1]">Search, filter, and manage all users in TRILLIONER LINK</p>
+          <h1 className="text-4xl font-bold text-foreground mb-2">Users Management</h1>
+          <p className="text-foreground">Search, filter, and manage all users in TRILLIONER LINK</p>
         </div>
 
         {/* Search and Filters */}
-        <Card className="mb-6 p-6 bg-[#272727] border-[#3f3f3f]">
+        <Card className="mb-6 p-6 bg-secondary border-border">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
             {/* Search Bar */}
             <div className="md:col-span-2">
-              <label className="block text-sm font-medium text-[#f1f1f1] mb-2">
+              <label className="block text-sm font-medium text-foreground mb-2">
                 <Search className="inline w-4 h-4 mr-2" />
                 Search Users
               </label>
@@ -197,21 +197,21 @@ export function UsersManagement() {
                 placeholder="Search by email or username..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="bg-[#272727] border-[#3f3f3f] text-white placeholder:text-[#aaaaaa]"
+                className="bg-secondary border-border text-foreground placeholder:text-muted-foreground"
               />
             </div>
 
             {/* Role Filter */}
             <div>
-              <label className="block text-sm font-medium text-[#f1f1f1] mb-2">
+              <label className="block text-sm font-medium text-foreground mb-2">
                 <Filter className="inline w-4 h-4 mr-2" />
                 Role
               </label>
               <Select value={roleFilter} onValueChange={(value: any) => setRoleFilter(value)}>
-                <SelectTrigger className="bg-[#272727] border-[#3f3f3f] text-white">
+                <SelectTrigger className="bg-secondary border-border text-foreground">
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent className="bg-[#272727] border-[#3f3f3f]">
+                <SelectContent className="bg-secondary border-border">
                   <SelectItem value="all">All Roles</SelectItem>
                   <SelectItem value="admin">Admin</SelectItem>
                   <SelectItem value="user">User</SelectItem>
@@ -221,17 +221,17 @@ export function UsersManagement() {
 
             {/* Verification Filter */}
             <div>
-              <label className="block text-sm font-medium text-[#f1f1f1] mb-2">
+              <label className="block text-sm font-medium text-foreground mb-2">
                 Verification Status
               </label>
               <Select
                 value={verificationFilter}
                 onValueChange={(value: any) => setVerificationFilter(value)}
               >
-                <SelectTrigger className="bg-[#272727] border-[#3f3f3f] text-white">
+                <SelectTrigger className="bg-secondary border-border text-foreground">
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent className="bg-[#272727] border-[#3f3f3f]">
+                <SelectContent className="bg-secondary border-border">
                   <SelectItem value="all">All Users</SelectItem>
                   <SelectItem value="verified">Verified</SelectItem>
                   <SelectItem value="unverified">Unverified</SelectItem>
@@ -253,40 +253,40 @@ export function UsersManagement() {
         </Card>
 
         {/* Results Summary */}
-        <Card className="mb-6 p-4 bg-[#272727] border-[#3f3f3f]">
-          <p className="text-[#f1f1f1]">
-            Showing <span className="font-bold text-white">{filteredUsers.length}</span> of{" "}
-            <span className="font-bold text-white">{users.length}</span> users
+        <Card className="mb-6 p-4 bg-secondary border-border">
+          <p className="text-foreground">
+            Showing <span className="font-bold text-foreground">{filteredUsers.length}</span> of{" "}
+            <span className="font-bold text-foreground">{users.length}</span> users
           </p>
         </Card>
 
         {/* Users Table */}
-        <Card className="bg-[#272727] border-[#3f3f3f] overflow-hidden">
+        <Card className="bg-secondary border-border overflow-hidden">
           {isLoading ? (
-            <div className="p-8 text-center text-[#f1f1f1]">Loading users...</div>
+            <div className="p-8 text-center text-foreground">Loading users...</div>
           ) : filteredUsers.length > 0 ? (
             <div className="overflow-x-auto">
               <Table>
-                <TableHeader className="bg-[#272727]/50">
-                  <TableRow className="border-white/10 hover:bg-transparent">
-                    <TableHead className="text-[#f1f1f1]">ID</TableHead>
-                    <TableHead className="text-[#f1f1f1]">Email</TableHead>
-                    <TableHead className="text-[#f1f1f1]">Username</TableHead>
-                    <TableHead className="text-[#f1f1f1]">Role</TableHead>
-                    <TableHead className="text-[#f1f1f1]">Verified</TableHead>
-                    <TableHead className="text-[#f1f1f1]">Joined</TableHead>
-                    <TableHead className="text-[#f1f1f1]">Actions</TableHead>
+                <TableHeader className="bg-secondary/50">
+                  <TableRow className="border-border hover:bg-transparent">
+                    <TableHead className="text-foreground">ID</TableHead>
+                    <TableHead className="text-foreground">Email</TableHead>
+                    <TableHead className="text-foreground">Username</TableHead>
+                    <TableHead className="text-foreground">Role</TableHead>
+                    <TableHead className="text-foreground">Verified</TableHead>
+                    <TableHead className="text-foreground">Joined</TableHead>
+                    <TableHead className="text-foreground">Actions</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {filteredUsers.map((user: User) => (
                     <TableRow
                       key={user.id}
-                      className="border-white/10 hover:bg-[#272727]/50 transition-colors"
+                      className="border-border hover:bg-secondary/50 transition-colors"
                     >
-                      <TableCell className="text-[#f1f1f1]">{user.id}</TableCell>
-                      <TableCell className="text-[#f1f1f1]">{user.email || "N/A"}</TableCell>
-                      <TableCell className="text-[#f1f1f1]">
+                      <TableCell className="text-foreground">{user.id}</TableCell>
+                      <TableCell className="text-foreground">{user.email || "N/A"}</TableCell>
+                      <TableCell className="text-foreground">
                         {user.name || "N/A"}
                       </TableCell>
                       <TableCell>
@@ -311,7 +311,7 @@ export function UsersManagement() {
                           {user.isVerified ? "✓ Yes" : "✗ No"}
                         </span>
                       </TableCell>
-                      <TableCell className="text-[#f1f1f1]">
+                      <TableCell className="text-foreground">
                         {new Date(user.createdAt).toLocaleDateString()}
                       </TableCell>
                       <TableCell>
@@ -351,7 +351,7 @@ export function UsersManagement() {
               </Table>
             </div>
           ) : (
-            <div className="p-8 text-center text-[#f1f1f1]">
+            <div className="p-8 text-center text-foreground">
               No users found matching your filters
             </div>
           )}
@@ -359,23 +359,23 @@ export function UsersManagement() {
 
         {/* Statistics */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-8">
-          <Card className="p-6 bg-[#272727] border-[#3f3f3f]">
+          <Card className="p-6 bg-secondary border-border">
             <div className="text-center">
-              <p className="text-[#f1f1f1] text-sm mb-2">Total Users</p>
-              <p className="text-4xl font-bold text-white">{users.length}</p>
+              <p className="text-foreground text-sm mb-2">Total Users</p>
+              <p className="text-4xl font-bold text-foreground">{users.length}</p>
             </div>
           </Card>
-          <Card className="p-6 bg-[#272727] border-[#3f3f3f]">
+          <Card className="p-6 bg-secondary border-border">
             <div className="text-center">
-              <p className="text-[#f1f1f1] text-sm mb-2">Admins</p>
+              <p className="text-foreground text-sm mb-2">Admins</p>
               <p className="text-4xl font-bold text-red-400">
                 {users.filter((u: User) => u.role === "admin").length}
               </p>
             </div>
           </Card>
-          <Card className="p-6 bg-[#272727] border-[#3f3f3f]">
+          <Card className="p-6 bg-secondary border-border">
             <div className="text-center">
-              <p className="text-[#f1f1f1] text-sm mb-2">Verified Users</p>
+              <p className="text-foreground text-sm mb-2">Verified Users</p>
               <p className="text-4xl font-bold text-green-400">
                 {users.filter((u: User) => u.isVerified).length}
               </p>
@@ -386,14 +386,14 @@ export function UsersManagement() {
 
       {/* Alert Dialogs */}
       <AlertDialog open={dialogType !== null} onOpenChange={() => setDialogType(null)}>
-        <AlertDialogContent className="bg-[#272727] border-[#3f3f3f]">
+        <AlertDialogContent className="bg-secondary border-border">
           <AlertDialogHeader>
-            <AlertDialogTitle className="text-white">
+            <AlertDialogTitle className="text-foreground">
               {dialogType === "role" && "Change User Role"}
               {dialogType === "suspend" && "Suspend User Account"}
               {dialogType === "delete" && "Delete User Account"}
             </AlertDialogTitle>
-            <AlertDialogDescription className="text-[#f1f1f1]">
+            <AlertDialogDescription className="text-foreground">
               {dialogType === "role" && (
                 <div className="space-y-4">
                   <p>
@@ -402,10 +402,10 @@ export function UsersManagement() {
                     <span className="font-bold">{newRole}</span>?
                   </p>
                   <Select value={newRole} onValueChange={(value: any) => setNewRole(value)}>
-                    <SelectTrigger className="bg-[#272727] border-[#3f3f3f] text-white">
+                    <SelectTrigger className="bg-secondary border-border text-foreground">
                       <SelectValue />
                     </SelectTrigger>
-                    <SelectContent className="bg-[#272727] border-[#3f3f3f]">
+                    <SelectContent className="bg-secondary border-border">
                       <SelectItem value="admin">Admin</SelectItem>
                       <SelectItem value="user">User</SelectItem>
                     </SelectContent>
@@ -427,7 +427,7 @@ export function UsersManagement() {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <div className="flex gap-3 justify-end">
-            <AlertDialogCancel className="bg-[#272727] border-[#3f3f3f] text-white hover:bg-[#3f3f3f]">
+            <AlertDialogCancel className="bg-secondary border-border text-foreground hover:bg-accent">
               Cancel
             </AlertDialogCancel>
             <AlertDialogAction

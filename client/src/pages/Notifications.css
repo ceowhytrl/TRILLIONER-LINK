@@ -1,8 +1,8 @@
 .notifications-container {
   min-height: 100vh;
-  background: linear-gradient(135deg, #0f0f0f 0%, #212121 100%);
+  background: var(--background);
   padding: 20px;
-  color: #fff;
+  color: var(--foreground);
 }
 
 .notifications-header {
@@ -136,7 +136,7 @@
 .notification-avatar {
   width: 48px;
   height: 48px;
-  background: linear-gradient(135deg, #212121 0%, #212121 100%);
+  background: var(--card);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -210,7 +210,7 @@
 .notification-preview {
   width: 48px;
   height: 48px;
-  background: linear-gradient(135deg, #212121 0%, #212121 100%);
+  background: var(--card);
   border-radius: 8px;
   display: flex;
   align-items: center;

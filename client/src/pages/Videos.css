@@ -1,8 +1,8 @@
 .videos-container {
   min-height: 100vh;
-  background: linear-gradient(135deg, #0f0f0f 0%, #212121 100%);
+  background: var(--background);
   padding: 20px;
-  color: #fff;
+  color: var(--foreground);
 }
 
 .videos-header {
@@ -86,7 +86,7 @@
   align-items: center;
   justify-content: center;
   flex-direction: column;
-  background: linear-gradient(135deg, #212121 0%, #212121 100%);
+  background: var(--card);
   font-size: 48px;
   gap: 10px;
 }
@@ -206,7 +206,7 @@
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  background: linear-gradient(135deg, #212121 0%, #212121 100%);
+  background: var(--card);
   overflow: hidden;
 }
 

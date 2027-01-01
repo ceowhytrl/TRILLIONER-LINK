@@ -1,8 +1,8 @@
 .profile-edit-container {
   min-height: 100vh;
-  background: linear-gradient(135deg, #0f0f0f 0%, #212121 100%);
+  background: var(--background);
   padding: 40px 20px;
-  color: #fff;
+  color: var(--foreground);
 }
 
 .profile-edit-wrapper {
@@ -107,15 +107,15 @@
 .form-group label {
   font-weight: 600;
   font-size: 14px;
-  color: #fff;
+  color: var(--foreground);
 }
 
 .form-group input,
 .form-group textarea {
-  background: rgba(0, 0, 0, 0.3);
+  background: var(--secondary);
   border: 1px solid rgba(62,166,255, 0.2);
   border-radius: 8px;
-  color: #fff;
+  color: var(--foreground);
   padding: 12px;
   font-size: 14px;
   font-family: inherit;
@@ -126,12 +126,12 @@
 .form-group textarea:focus {
   outline: none;
   border-color: rgba(62,166,255, 0.5);
-  background: rgba(0, 0, 0, 0.5);
+  background: var(--secondary);
   box-shadow: 0 0 12px rgba(62,166,255, 0.2);
 }
 
 .form-group input:disabled {
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--muted);
   color: #666;
   cursor: not-allowed;
 }

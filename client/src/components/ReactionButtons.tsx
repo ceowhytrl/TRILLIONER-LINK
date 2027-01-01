@@ -56,7 +56,7 @@ export function ReactionButtons({ postId, onReactionChange }: ReactionButtonsPro
       </Button>
 
       {showReactions && (
-        <div className="absolute bottom-full left-0 mb-2 bg-white border border-gray-200 rounded-lg shadow-2xl p-3 z-50 animate-in fade-in slide-in-from-bottom-2 max-w-xs">
+        <div className="absolute bottom-full left-0 mb-2 bg-card border border-gray-200 rounded-lg shadow-2xl p-3 z-50 animate-in fade-in slide-in-from-bottom-2 max-w-xs">
           <div className="grid grid-cols-9 gap-1">
             {REACTIONS.map((emoji) => (
               <button

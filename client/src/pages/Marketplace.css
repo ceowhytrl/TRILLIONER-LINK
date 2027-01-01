@@ -1,8 +1,8 @@
 .marketplace-container {
   min-height: 100vh;
-  background: linear-gradient(135deg, #0f0f0f 0%, #212121 100%);
+  background: var(--background);
   padding: 20px;
-  color: #fff;
+  color: var(--foreground);
 }
 
 .marketplace-header {
@@ -53,7 +53,7 @@
   top: -8px;
   right: -8px;
   background: linear-gradient(135deg, #ff6b6b, #ff5252);
-  color: #fff;
+  color: var(--foreground);
   width: 24px;
   height: 24px;
   border-radius: 50%;
@@ -154,7 +154,7 @@
 .product-image {
   width: 100%;
   aspect-ratio: 1;
-  background: linear-gradient(135deg, #212121 0%, #212121 100%);
+  background: var(--card);
   border-radius: 8px;
   display: flex;
   align-items: center;
@@ -169,7 +169,7 @@
   right: 12px;
   background: rgba(0, 0, 0, 0.5);
   border: none;
-  color: #fff;
+  color: var(--foreground);
   width: 36px;
   height: 36px;
   border-radius: 50%;

@@ -1,7 +1,7 @@
 .messages-container {
-  background: linear-gradient(135deg, #0f0f0f 0%, #212121 100%);
+  background: var(--background);
   min-height: 100vh;
-  color: #fff;
+  color: var(--foreground);
   padding-bottom: 100px;
 }
 
@@ -59,15 +59,15 @@
 .chat-search input {
   width: 100%;
   padding: 10px;
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--secondary);
   border: 1px solid rgba(62,166,255, 0.2);
   border-radius: 20px;
-  color: #fff;
+  color: var(--foreground);
   font-size: 13px;
 }
 
 .chat-search input::placeholder {
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--muted-foreground);
 }
 
 .chats {
@@ -115,13 +115,13 @@
   margin: 0;
   font-size: 14px;
   font-weight: 600;
-  color: #fff;
+  color: var(--foreground);
 }
 
 .chat-preview {
   margin: 4px 0 0 0;
   font-size: 12px;
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--muted-foreground);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -138,7 +138,7 @@
 .chat-time {
   margin: 0;
   font-size: 11px;
-  color: rgba(255, 255, 255, 0.4);
+  color: var(--muted-foreground);
 }
 
 .unread-badge {
@@ -157,7 +157,7 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  background: linear-gradient(135deg, #0f0f0f 0%, #212121 100%);
+  background: var(--background);
 }
 
 .loading {
@@ -175,7 +175,7 @@
   align-items: center;
   justify-content: center;
   height: 100%;
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--muted-foreground);
   font-size: 16px;
 }
 
@@ -204,13 +204,13 @@
   margin: 0;
   font-size: 14px;
   font-weight: 600;
-  color: #fff;
+  color: var(--foreground);
 }
 
 .chat-status {
   margin: 4px 0 0 0 !important;
   font-size: 12px;
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--muted-foreground);
 }
 
 .chat-header-actions {
@@ -273,7 +273,7 @@
 
 .message.other .message-bubble {
   background: rgba(62,166,255, 0.1);
-  color: #fff;
+  color: var(--foreground);
   border: 1px solid rgba(62,166,255, 0.2);
   border-radius: 4px 12px 12px 12px;
 }
@@ -319,23 +319,23 @@
 .message-input {
   flex: 1;
   padding: 10px 16px;
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--secondary);
   border: 1px solid rgba(62,166,255, 0.2);
   border-radius: 20px;
-  color: #fff;
+  color: var(--foreground);
   font-size: 14px;
   transition: all 0.3s ease;
 }
 
 .message-input:focus {
   outline: none;
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--secondary);
   border-color: rgba(62,166,255, 0.4);
   box-shadow: 0 0 10px rgba(62,166,255, 0.2);
 }
 
 .message-input::placeholder {
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--muted-foreground);
 }
 
 .send-btn {

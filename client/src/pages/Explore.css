@@ -1,10 +1,10 @@
 .explore-container {
   max-width: 600px;
   margin: 0 auto;
-  background: linear-gradient(135deg, #0f0f0f 0%, #212121 100%);
+  background: var(--background);
   min-height: 100vh;
   padding-bottom: 100px;
-  color: #fff;
+  color: var(--foreground);
 }
 
 /* Search Bar */
@@ -15,7 +15,7 @@
   position: sticky;
   top: 0;
   z-index: 100;
-  background: linear-gradient(135deg, #0f0f0f 0%, #212121 100%);
+  background: var(--background);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid rgba(62,166,255, 0.2);
 }
@@ -23,23 +23,23 @@
 .search-input {
   flex: 1;
   padding: 12px 16px;
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--secondary);
   border: 1px solid rgba(62,166,255, 0.2);
   border-radius: 24px;
-  color: #fff;
+  color: var(--foreground);
   font-size: 14px;
   transition: all 0.3s ease;
 }
 
 .search-input:focus {
   outline: none;
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--secondary);
   border-color: rgba(62,166,255, 0.4);
   box-shadow: 0 0 10px rgba(62,166,255, 0.2);
 }
 
 .search-input::placeholder {
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--muted-foreground);
 }
 
 .search-btn {
@@ -72,7 +72,7 @@
   padding: 15px;
   background: none;
   border: none;
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--muted-foreground);
   cursor: pointer;
   font-weight: 600;
   font-size: 14px;
@@ -81,7 +81,7 @@
 }
 
 .tab:hover {
-  color: rgba(255, 255, 255, 0.9);
+  color: var(--foreground);
 }
 
 .tab.active {
@@ -110,7 +110,7 @@
 .categories-list h3 {
   margin: 0 0 15px 0;
   font-size: 18px;
-  color: #fff;
+  color: var(--foreground);
 }
 
 .trending-item {
@@ -138,13 +138,13 @@
   margin: 0;
   font-size: 14px;
   font-weight: 600;
-  color: #fff;
+  color: var(--foreground);
 }
 
 .trending-posts {
   margin: 5px 0 0 0;
   font-size: 12px;
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--muted-foreground);
 }
 
 /* Suggested Users */
@@ -189,19 +189,19 @@
   margin: 0;
   font-size: 14px;
   font-weight: 600;
-  color: #fff;
+  color: var(--foreground);
 }
 
 .user-username {
   margin: 4px 0 0 0;
   font-size: 12px;
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--muted-foreground);
 }
 
 .user-followers {
   margin: 4px 0 0 0;
   font-size: 11px;
-  color: rgba(255, 255, 255, 0.4);
+  color: var(--muted-foreground);
 }
 
 /* Categories */
@@ -239,7 +239,7 @@
   margin: 0;
   font-size: 13px;
   font-weight: 600;
-  color: #fff;
+  color: var(--foreground);
   text-align: center;
 }
 

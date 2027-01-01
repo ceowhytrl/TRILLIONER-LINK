@@ -46,18 +46,18 @@ export function SoundLibrary() {
   const isLoading = searchQuery ? loadingSearch : selectedArtist ? loadingArtist : loadingTrending;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#0f0f0f] via-[#0f0f0f] to-[#0f0f0f] p-4">
+    <div className="min-h-screen bg-gradient-to-br from-background via-background to-background p-4">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-4xl font-bold text-white mb-2">Sound Library</h1>
-          <p className="text-[#f1f1f1]">Discover trending sounds and music</p>
+          <h1 className="text-4xl font-bold text-foreground mb-2">Sound Library</h1>
+          <p className="text-foreground">Discover trending sounds and music</p>
         </div>
 
         {/* Search and Filter */}
         <div className="mb-8 space-y-4">
           <div>
-            <label className="block text-sm font-medium text-[#f1f1f1] mb-2">Search Sounds</label>
+            <label className="block text-sm font-medium text-foreground mb-2">Search Sounds</label>
             <Input
               value={searchQuery}
               onChange={(e) => {
@@ -65,11 +65,11 @@ export function SoundLibrary() {
                 setSelectedArtist("");
               }}
               placeholder="Search by title..."
-              className="bg-[#272727] border-[#3f3f3f] text-white"
+              className="bg-secondary border-border text-foreground"
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-[#f1f1f1] mb-2">Filter by Artist</label>
+            <label className="block text-sm font-medium text-foreground mb-2">Filter by Artist</label>
             <Input
               value={selectedArtist}
               onChange={(e) => {
@@ -77,28 +77,28 @@ export function SoundLibrary() {
                 setSearchQuery("");
               }}
               placeholder="Search by artist..."
-              className="bg-[#272727] border-[#3f3f3f] text-white"
+              className="bg-secondary border-border text-foreground"
             />
           </div>
         </div>
 
         {/* Sounds Grid */}
         <div>
-          <h2 className="text-2xl font-bold text-white mb-4">
+          <h2 className="text-2xl font-bold text-foreground mb-4">
             {searchQuery ? "Search Results" : selectedArtist ? "Artist Sounds" : "Trending Sounds"}
           </h2>
           {isLoading ? (
-            <p className="text-[#f1f1f1]">Loading sounds...</p>
+            <p className="text-foreground">Loading sounds...</p>
           ) : displaySounds && displaySounds.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {displaySounds.map((sound: any) => (
-                <Card key={sound.id} className="p-4 bg-[#272727] border-[#3f3f3f] hover:border-[#3f3f3f] transition-colors">
+                <Card key={sound.id} className="p-4 bg-secondary border-border hover:border-border transition-colors">
                   <div className="mb-3">
-                    <h3 className="text-lg font-bold text-white truncate">{sound.title}</h3>
-                    <p className="text-[#f1f1f1] text-sm">{sound.artist || "Unknown Artist"}</p>
+                    <h3 className="text-lg font-bold text-foreground truncate">{sound.title}</h3>
+                    <p className="text-foreground text-sm">{sound.artist || "Unknown Artist"}</p>
                   </div>
 
-                  <div className="space-y-2 text-sm text-[#f1f1f1] mb-4">
+                  <div className="space-y-2 text-sm text-foreground mb-4">
                     <p>⏱️ {sound.duration ? Math.floor(sound.duration / 60) : 0}:{String((sound.duration || 0) % 60).padStart(2, "0")}</p>
                     <p>👁️ {sound.uses} uses</p>
                     <p>❤️ {sound.likes} likes</p>
@@ -115,14 +115,14 @@ export function SoundLibrary() {
               ))}
             </div>
           ) : (
-            <p className="text-[#f1f1f1]">No sounds found</p>
+            <p className="text-foreground">No sounds found</p>
           )}
         </div>
 
         {/* Info */}
-        <Card className="mt-8 p-6 bg-[#272727] border-[#3f3f3f]">
-          <h2 className="text-2xl font-bold text-white mb-4">About Sound Library</h2>
-          <div className="space-y-3 text-[#f1f1f1]">
+        <Card className="mt-8 p-6 bg-secondary border-border">
+          <h2 className="text-2xl font-bold text-foreground mb-4">About Sound Library</h2>
+          <div className="space-y-3 text-foreground">
             <p>
               <strong>Trending Sounds:</strong> Discover the most popular sounds being used on the platform.
             </p>

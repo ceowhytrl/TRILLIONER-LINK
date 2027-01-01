@@ -76,12 +76,12 @@ export function PagesPage() {
   const isLoading = searchQuery ? loadingSearch : loadingPopular;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#0f0f0f] via-[#0f0f0f] to-[#0f0f0f] p-4">
+    <div className="min-h-screen bg-gradient-to-br from-background via-background to-background p-4">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-4xl font-bold text-white mb-2">Pages & Channels</h1>
-          <p className="text-[#f1f1f1]">Discover and follow popular pages</p>
+          <h1 className="text-4xl font-bold text-foreground mb-2">Pages & Channels</h1>
+          <p className="text-foreground">Discover and follow popular pages</p>
         </div>
 
         {/* Create Page Button */}
@@ -96,25 +96,25 @@ export function PagesPage() {
 
         {/* Create Page Form */}
         {showCreateForm && (
-          <Card className="mb-8 p-6 bg-[#272727] border-[#3f3f3f]">
+          <Card className="mb-8 p-6 bg-secondary border-border">
             <form onSubmit={handleCreatePage} className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-[#f1f1f1] mb-2">Page Name</label>
+                <label className="block text-sm font-medium text-foreground mb-2">Page Name</label>
                 <Input
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   placeholder="Enter page name"
-                  className="bg-[#272727] border-[#3f3f3f] text-white"
+                  className="bg-secondary border-border text-foreground"
                   required
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-[#f1f1f1] mb-2">Description</label>
+                <label className="block text-sm font-medium text-foreground mb-2">Description</label>
                 <Input
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                   placeholder="Enter page description"
-                  className="bg-[#272727] border-[#3f3f3f] text-white"
+                  className="bg-secondary border-border text-foreground"
                 />
               </div>
               <Button
@@ -130,35 +130,35 @@ export function PagesPage() {
 
         {/* Search */}
         <div className="mb-8">
-          <label className="block text-sm font-medium text-[#f1f1f1] mb-2">Search Pages</label>
+          <label className="block text-sm font-medium text-foreground mb-2">Search Pages</label>
           <Input
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search by page name..."
-            className="bg-[#272727] border-[#3f3f3f] text-white"
+            className="bg-secondary border-border text-foreground"
           />
         </div>
 
         {/* Pages Grid */}
         <div>
-          <h2 className="text-2xl font-bold text-white mb-4">
+          <h2 className="text-2xl font-bold text-foreground mb-4">
             {searchQuery ? "Search Results" : "Popular Pages"}
           </h2>
           {isLoading ? (
-            <p className="text-[#f1f1f1]">Loading pages...</p>
+            <p className="text-foreground">Loading pages...</p>
           ) : displayPages && displayPages.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {displayPages.map((page: any) => (
                 <Card
                   key={page.id}
-                  className="p-4 bg-[#272727] border-[#3f3f3f] hover:border-[#3f3f3f] transition-colors"
+                  className="p-4 bg-secondary border-border hover:border-border transition-colors"
                 >
                   <div className="mb-3">
-                    <h3 className="text-lg font-bold text-white truncate">{page.name}</h3>
-                    <p className="text-[#f1f1f1] text-sm line-clamp-2">{page.description}</p>
+                    <h3 className="text-lg font-bold text-foreground truncate">{page.name}</h3>
+                    <p className="text-foreground text-sm line-clamp-2">{page.description}</p>
                   </div>
 
-                  <div className="space-y-2 text-sm text-[#f1f1f1] mb-4">
+                  <div className="space-y-2 text-sm text-foreground mb-4">
                     <p>👥 {page.followers} followers</p>
                     {page.isVerified && <p>✅ Verified</p>}
                   </div>
@@ -174,14 +174,14 @@ export function PagesPage() {
               ))}
             </div>
           ) : (
-            <p className="text-[#f1f1f1]">No pages found</p>
+            <p className="text-foreground">No pages found</p>
           )}
         </div>
 
         {/* Info */}
-        <Card className="mt-8 p-6 bg-[#272727] border-[#3f3f3f]">
-          <h2 className="text-2xl font-bold text-white mb-4">About Pages</h2>
-          <div className="space-y-3 text-[#f1f1f1]">
+        <Card className="mt-8 p-6 bg-secondary border-border">
+          <h2 className="text-2xl font-bold text-foreground mb-4">About Pages</h2>
+          <div className="space-y-3 text-foreground">
             <p>
               <strong>Create Page:</strong> Start your own page to share content with followers.
             </p>

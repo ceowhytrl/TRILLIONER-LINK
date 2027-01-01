@@ -91,12 +91,12 @@ export function Polls() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#0f0f0f] via-[#0f0f0f] to-[#0f0f0f] p-4">
+    <div className="min-h-screen bg-gradient-to-br from-background via-background to-background p-4">
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-4xl font-bold text-white mb-2">Polls</h1>
-          <p className="text-[#f1f1f1]">Create and participate in polls</p>
+          <h1 className="text-4xl font-bold text-foreground mb-2">Polls</h1>
+          <p className="text-foreground">Create and participate in polls</p>
         </div>
 
         {/* Create Poll Button */}
@@ -111,31 +111,31 @@ export function Polls() {
 
         {/* Create Poll Form */}
         {showCreateForm && (
-          <Card className="mb-8 p-6 bg-[#272727] border-[#3f3f3f]">
+          <Card className="mb-8 p-6 bg-secondary border-border">
             <form onSubmit={handleCreatePoll} className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-[#f1f1f1] mb-2">Post ID</label>
+                <label className="block text-sm font-medium text-foreground mb-2">Post ID</label>
                 <Input
                   type="number"
                   value={formData.postId}
                   onChange={(e) => setFormData({ ...formData, postId: parseInt(e.target.value) })}
                   placeholder="Enter post ID"
-                  className="bg-[#272727] border-[#3f3f3f] text-white"
+                  className="bg-secondary border-border text-foreground"
                   required
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-[#f1f1f1] mb-2">Question</label>
+                <label className="block text-sm font-medium text-foreground mb-2">Question</label>
                 <Input
                   value={formData.question}
                   onChange={(e) => setFormData({ ...formData, question: e.target.value })}
                   placeholder="Enter poll question"
-                  className="bg-[#272727] border-[#3f3f3f] text-white"
+                  className="bg-secondary border-border text-foreground"
                   required
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-[#f1f1f1] mb-2">Options</label>
+                <label className="block text-sm font-medium text-foreground mb-2">Options</label>
                 <div className="space-y-2">
                   {formData.options.map((option, index) => (
                     <div key={index} className="flex gap-2">
@@ -147,7 +147,7 @@ export function Polls() {
                           setFormData({ ...formData, options: newOptions });
                         }}
                         placeholder={`Option ${index + 1}`}
-                        className="bg-[#272727] border-[#3f3f3f] text-white flex-1"
+                        className="bg-secondary border-border text-foreground flex-1"
                       />
                       {formData.options.length > 2 && (
                         <Button
@@ -165,7 +165,7 @@ export function Polls() {
                   <Button
                     type="button"
                     onClick={handleAddOption}
-                    className="mt-2 bg-[#272727] hover:bg-[#3f3f3f]"
+                    className="mt-2 bg-secondary hover:bg-accent"
                   >
                     Add Option
                   </Button>
@@ -183,14 +183,14 @@ export function Polls() {
         )}
 
         <section className="mb-8 space-y-4">
-          <div><h2 className="text-2xl font-bold text-white">Recent polls</h2><p className="text-sm text-[#f1f1f1]">Share your opinion and see live vote totals from the community.</p></div>
-          {pollsLoading ? <div className="grid gap-4 md:grid-cols-2">{[1, 2].map((item) => <Card key={item} className="h-48 animate-pulse border-white/10 bg-[#272727]" />)}</div> : pollsError ? <Card className="border-rose-300/30 bg-rose-500/10 p-6 text-rose-100">Polls are temporarily unavailable. Please try again shortly.</Card> : recentPolls?.length ? <div className="grid gap-4 md:grid-cols-2">{recentPolls.map((poll) => { const totalVotes = poll.options.reduce((sum, option) => sum + option.votes, 0); const expired = poll.expiresAt ? new Date(poll.expiresAt).getTime() <= Date.now() : false; return <Card key={poll.id} className="border-white/10 bg-[#272727] p-5"><div className="flex items-start justify-between gap-3"><div><h3 className="font-semibold text-white">{poll.question}</h3><p className="mt-1 text-xs text-[#f1f1f1]">{totalVotes} vote{totalVotes === 1 ? "" : "s"}{expired ? " · Closed" : ""}</p></div>{expired && <span className="rounded-full bg-[#272727] px-2 py-1 text-[10px] uppercase tracking-wider text-[#f1f1f1]">Closed</span>}</div><div className="mt-4 space-y-2">{poll.options.map((option) => { const percentage = totalVotes ? Math.round((option.votes / totalVotes) * 100) : 0; return <button key={option.id} type="button" disabled={expired || votePollMutation.isPending} onClick={() => void handleVote(option.id)} className="relative w-full overflow-hidden rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-left text-sm text-white hover:border-white/10 disabled:cursor-not-allowed disabled:opacity-60"><span className="absolute inset-y-0 left-0 bg-white/5" style={{ width: `${percentage}%` }} /><span className="relative flex justify-between gap-3"><span>{option.text}</span><span className="text-[#3ea6ff]">{percentage}%</span></span></button>; })}</div></Card>; })}</div> : <Card className="border-white/10 bg-white/5 p-8 text-center"><p className="text-[#f1f1f1]">No polls have been created yet.</p><p className="mt-2 text-sm text-[#aaaaaa]">Create a poll from a post to start a conversation.</p></Card>}
+          <div><h2 className="text-2xl font-bold text-foreground">Recent polls</h2><p className="text-sm text-foreground">Share your opinion and see live vote totals from the community.</p></div>
+          {pollsLoading ? <div className="grid gap-4 md:grid-cols-2">{[1, 2].map((item) => <Card key={item} className="h-48 animate-pulse border-border bg-secondary" />)}</div> : pollsError ? <Card className="border-rose-300/30 bg-rose-500/10 p-6 text-rose-100">Polls are temporarily unavailable. Please try again shortly.</Card> : recentPolls?.length ? <div className="grid gap-4 md:grid-cols-2">{recentPolls.map((poll) => { const totalVotes = poll.options.reduce((sum, option) => sum + option.votes, 0); const expired = poll.expiresAt ? new Date(poll.expiresAt).getTime() <= Date.now() : false; return <Card key={poll.id} className="border-border bg-secondary p-5"><div className="flex items-start justify-between gap-3"><div><h3 className="font-semibold text-foreground">{poll.question}</h3><p className="mt-1 text-xs text-foreground">{totalVotes} vote{totalVotes === 1 ? "" : "s"}{expired ? " · Closed" : ""}</p></div>{expired && <span className="rounded-full bg-secondary px-2 py-1 text-[10px] uppercase tracking-wider text-foreground">Closed</span>}</div><div className="mt-4 space-y-2">{poll.options.map((option) => { const percentage = totalVotes ? Math.round((option.votes / totalVotes) * 100) : 0; return <button key={option.id} type="button" disabled={expired || votePollMutation.isPending} onClick={() => void handleVote(option.id)} className="relative w-full overflow-hidden rounded-lg border border-border bg-secondary px-3 py-2 text-left text-sm text-foreground hover:border-border disabled:cursor-not-allowed disabled:opacity-60"><span className="absolute inset-y-0 left-0 bg-secondary" style={{ width: `${percentage}%` }} /><span className="relative flex justify-between gap-3"><span>{option.text}</span><span className="text-[#3ea6ff]">{percentage}%</span></span></button>; })}</div></Card>; })}</div> : <Card className="border-border bg-secondary p-8 text-center"><p className="text-foreground">No polls have been created yet.</p><p className="mt-2 text-sm text-muted-foreground">Create a poll from a post to start a conversation.</p></Card>}
         </section>
 
         {/* Info */}
-        <Card className="p-6 bg-[#272727] border-[#3f3f3f]">
-          <h2 className="text-2xl font-bold text-white mb-4">About Polls</h2>
-          <div className="space-y-3 text-[#f1f1f1]">
+        <Card className="p-6 bg-secondary border-border">
+          <h2 className="text-2xl font-bold text-foreground mb-4">About Polls</h2>
+          <div className="space-y-3 text-foreground">
             <p>
               <strong>Create Polls:</strong> Add polls to your posts to gather opinions from your audience.
             </p>

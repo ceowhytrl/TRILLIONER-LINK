@@ -178,11 +178,11 @@ export default function Marketplace() {
       {/* Products Grid */}
       <div className="products-grid" aria-live="polite">
         {productsQuery.isLoading ? (
-          Array.from({ length: 6 }).map((_, index) => <div key={index} className="product-card animate-pulse"><div className="product-image bg-[#e5e5e5]" /><div className="product-info space-y-3"><div className="h-5 rounded bg-[#e5e5e5]" /><div className="h-4 w-2/3 rounded bg-[#e5e5e5]" /><div className="h-9 rounded bg-[#e5e5e5]" /></div></div>)
+          Array.from({ length: 6 }).map((_, index) => <div key={index} className="product-card animate-pulse"><div className="product-image bg-accent" /><div className="product-info space-y-3"><div className="h-5 rounded bg-accent" /><div className="h-4 w-2/3 rounded bg-accent" /><div className="h-9 rounded bg-accent" /></div></div>)
         ) : productsQuery.isError ? (
           <div className="col-span-full rounded-xl border border-red-200 bg-red-50 p-8 text-center text-red-700">Marketplace listings are temporarily unavailable. Please try again.</div>
         ) : products.length === 0 ? (
-          <div className="col-span-full rounded-xl border border-dashed border-[#e5e5e5] bg-white p-10 text-center text-[#0f0f0f]">No active listings in this category yet.</div>
+          <div className="col-span-full rounded-xl border border-dashed border-border bg-card p-10 text-center text-foreground">No active listings in this category yet.</div>
         ) : products.map((product) => (
           <div key={product.id} className="product-card">
             <div className="product-image">{product.imageUrl ? <img src={product.imageUrl} alt={product.name} loading="lazy" className="h-full w-full object-cover" /> : product.image}</div>
@@ -203,7 +203,7 @@ export default function Marketplace() {
               <h3>{product.name}</h3>
               <p className="seller-name">{product.seller}</p>
 
-              <p className="text-xs text-[#aaaaaa]">No ratings yet</p>
+              <p className="text-xs text-muted-foreground">No ratings yet</p>
 
               <div className="price-section">
                 <p className="price">{formatProductPrice(product)}</p>
@@ -224,8 +224,8 @@ export default function Marketplace() {
         ))}
       </div>
 
-      <section className="mx-auto mt-8 max-w-5xl rounded-xl border border-[#e5e5e5] bg-white p-5 text-[#0f0f0f] shadow-sm" aria-labelledby="seller-listings-heading">
-        <div className="mb-4"><h2 id="seller-listings-heading" className="text-lg font-semibold">Sell on TRILLIONER LINK</h2><p className="text-sm text-[#aaaaaa]">Create a listing with a real price, inventory, and optional product image.</p></div>
+      <section className="mx-auto mt-8 max-w-5xl rounded-xl border border-border bg-card p-5 text-foreground shadow-sm" aria-labelledby="seller-listings-heading">
+        <div className="mb-4"><h2 id="seller-listings-heading" className="text-lg font-semibold">Sell on TRILLIONER LINK</h2><p className="text-sm text-muted-foreground">Create a listing with a real price, inventory, and optional product image.</p></div>
         <form onSubmit={handleCreateProduct} className="grid gap-3 md:grid-cols-2">
           <input required value={sellerForm.name} onChange={(event) => setSellerForm({ ...sellerForm, name: event.target.value })} placeholder="Product name" className="rounded border px-3 py-2" />
           <input required value={sellerForm.category} onChange={(event) => setSellerForm({ ...sellerForm, category: event.target.value })} placeholder="Category" className="rounded border px-3 py-2" />
@@ -233,32 +233,32 @@ export default function Marketplace() {
           <input required type="number" min="0" step="1" value={sellerForm.stock} onChange={(event) => setSellerForm({ ...sellerForm, stock: event.target.value })} placeholder="Stock quantity" className="rounded border px-3 py-2" />
           <input type="url" value={sellerForm.imageUrl} onChange={(event) => setSellerForm({ ...sellerForm, imageUrl: event.target.value })} placeholder="Product image URL (optional)" className="rounded border px-3 py-2 md:col-span-2" />
           <textarea value={sellerForm.description} onChange={(event) => setSellerForm({ ...sellerForm, description: event.target.value })} placeholder="Description (optional)" className="rounded border px-3 py-2 md:col-span-2" rows={2} />
-          <div className="flex gap-2 md:col-span-2"><button type="submit" disabled={createProduct.isPending || updateProduct.isPending} className="rounded bg-[#0f0f0f] px-4 py-2 font-medium text-white disabled:opacity-60">{createProduct.isPending || updateProduct.isPending ? "Saving…" : editingProductId ? "Save changes" : "Publish listing"}</button>{editingProductId && <button type="button" className="rounded border px-4 py-2" onClick={() => { setEditingProductId(null); setSellerForm({ name: "", category: "", description: "", price: "", stock: "", imageUrl: "" }); }}>Cancel</button>}</div>
+          <div className="flex gap-2 md:col-span-2"><button type="submit" disabled={createProduct.isPending || updateProduct.isPending} className="rounded bg-background px-4 py-2 font-medium text-foreground disabled:opacity-60">{createProduct.isPending || updateProduct.isPending ? "Saving…" : editingProductId ? "Save changes" : "Publish listing"}</button>{editingProductId && <button type="button" className="rounded border px-4 py-2" onClick={() => { setEditingProductId(null); setSellerForm({ name: "", category: "", description: "", price: "", stock: "", imageUrl: "" }); }}>Cancel</button>}</div>
         </form>
-        {myProductsQuery.data?.length ? <div className="mt-5 space-y-2">{myProductsQuery.data.map((product) => <div key={product.id} className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-[#f2f2f2] px-3 py-2 text-sm"><span><strong>{product.name}</strong> · {product.stock} in stock · {product.status}</span><div className="flex gap-3">{product.status === "active" && <button type="button" className="text-[#0f0f0f]" onClick={() => { setEditingProductId(product.id); setSellerForm({ name: product.name, category: product.category, description: product.description ?? "", price: (product.priceMinor / 100).toString(), stock: product.stock.toString(), imageUrl: product.imageUrl ?? "" }); }}>Edit</button>}{product.status === "active" && <button type="button" className="text-red-600" disabled={archiveProduct.isPending} onClick={async () => { await archiveProduct.mutateAsync({ id: product.id }); await Promise.all([myProductsQuery.refetch(), allListingsQuery.refetch(), productsQuery.refetch()]); }}>Archive</button>}</div></div>)}</div> : <p className="mt-4 text-sm text-[#aaaaaa]">You have not published a listing yet.</p>}
+        {myProductsQuery.data?.length ? <div className="mt-5 space-y-2">{myProductsQuery.data.map((product) => <div key={product.id} className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-secondary px-3 py-2 text-sm"><span><strong>{product.name}</strong> · {product.stock} in stock · {product.status}</span><div className="flex gap-3">{product.status === "active" && <button type="button" className="text-foreground" onClick={() => { setEditingProductId(product.id); setSellerForm({ name: product.name, category: product.category, description: product.description ?? "", price: (product.priceMinor / 100).toString(), stock: product.stock.toString(), imageUrl: product.imageUrl ?? "" }); }}>Edit</button>}{product.status === "active" && <button type="button" className="text-red-600" disabled={archiveProduct.isPending} onClick={async () => { await archiveProduct.mutateAsync({ id: product.id }); await Promise.all([myProductsQuery.refetch(), allListingsQuery.refetch(), productsQuery.refetch()]); }}>Archive</button>}</div></div>)}</div> : <p className="mt-4 text-sm text-muted-foreground">You have not published a listing yet.</p>}
       </section>
 
-      <section className="mx-auto mt-8 max-w-5xl rounded-xl border border-[#e5e5e5] bg-white p-5 text-[#0f0f0f] shadow-sm" aria-labelledby="marketplace-transactions-heading">
+      <section className="mx-auto mt-8 max-w-5xl rounded-xl border border-border bg-card p-5 text-foreground shadow-sm" aria-labelledby="marketplace-transactions-heading">
         <div className="flex items-center justify-between gap-3">
           <div>
             <h2 id="marketplace-transactions-heading" className="text-lg font-semibold">Your marketplace transactions</h2>
-            <p className="text-sm text-[#aaaaaa]">Payment status is updated only after server-side provider confirmation.</p>
+            <p className="text-sm text-muted-foreground">Payment status is updated only after server-side provider confirmation.</p>
           </div>
-          {transactionsQuery.isFetching && <span className="text-xs text-[#aaaaaa]">Refreshing…</span>}
+          {transactionsQuery.isFetching && <span className="text-xs text-muted-foreground">Refreshing…</span>}
         </div>
         {transactionsQuery.isError ? (
           <p className="mt-4 text-sm text-red-600">Transaction history is temporarily unavailable.</p>
         ) : transactionsQuery.data?.length ? (
           <div className="mt-4 space-y-2">
             {transactionsQuery.data.map((transaction) => (
-              <div key={transaction.id} className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-[#f2f2f2] px-3 py-2 text-sm">
+              <div key={transaction.id} className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-secondary px-3 py-2 text-sm">
                 <span><strong>{transaction.productName}</strong> · {transaction.orderId}</span>
-                <span className="rounded-full bg-[#e5e5e5] px-2 py-1 text-xs uppercase">{transaction.status}</span>
+                <span className="rounded-full bg-accent px-2 py-1 text-xs uppercase">{transaction.status}</span>
               </div>
             ))}
           </div>
         ) : (
-          <p className="mt-4 text-sm text-[#aaaaaa]">No marketplace transactions yet.</p>
+          <p className="mt-4 text-sm text-muted-foreground">No marketplace transactions yet.</p>
         )}
       </section>
 

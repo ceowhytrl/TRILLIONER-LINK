@@ -203,6 +203,8 @@
   --border: #e5e5e5;
   --input: #e5e5e5;
   --ring: #3ea6ff;
+  --accent: #e5e5e5;
+  --accent-foreground: #0f0f0f;
   --radius: 0.75rem;
 }
 .dark {
@@ -221,6 +223,8 @@
   --border: rgba(255,255,255,0.12);
   --input: rgba(255,255,255,0.16);
   --ring: #3ea6ff;
+  --accent: #3f3f3f;
+  --accent-foreground: #f1f1f1;
 }
 html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
 body {

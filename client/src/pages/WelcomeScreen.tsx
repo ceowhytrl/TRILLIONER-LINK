@@ -27,7 +27,7 @@ export const WelcomeScreen: React.FC = () => {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#f2f2f2] to-blue-50">
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-secondary to-blue-50">
         <div className="animate-pulse">
           <div className="h-12 w-48 bg-gray-300 rounded-lg mb-4" />
           <div className="h-6 w-64 bg-gray-200 rounded-lg" />
@@ -37,7 +37,7 @@ export const WelcomeScreen: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#f2f2f2] via-white to-blue-50 py-12 px-4">
+    <div className="min-h-screen bg-gradient-to-br from-secondary via-white to-blue-50 py-12 px-4">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="text-center mb-12">

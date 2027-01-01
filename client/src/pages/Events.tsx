@@ -58,12 +58,12 @@ export function Events() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#0f0f0f] via-[#0f0f0f] to-[#0f0f0f] p-4">
+    <div className="min-h-screen bg-gradient-to-br from-background via-background to-background p-4">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-4xl font-bold text-white mb-2">Events</h1>
-          <p className="text-[#f1f1f1]">Discover and create events</p>
+          <h1 className="text-4xl font-bold text-foreground mb-2">Events</h1>
+          <p className="text-foreground">Discover and create events</p>
         </div>
 
         {/* Create Event Button */}
@@ -78,46 +78,46 @@ export function Events() {
 
         {/* Create Event Form */}
         {showCreateForm && (
-          <Card className="mb-8 p-6 bg-[#272727] border-[#3f3f3f]">
+          <Card className="mb-8 p-6 bg-secondary border-border">
             <form onSubmit={handleCreateEvent} className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-[#f1f1f1] mb-2">Event Title</label>
+                <label className="block text-sm font-medium text-foreground mb-2">Event Title</label>
                 <Input
                   value={formData.title}
                   onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                   placeholder="Enter event title"
-                  className="bg-[#272727] border-[#3f3f3f] text-white"
+                  className="bg-secondary border-border text-foreground"
                   required
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-[#f1f1f1] mb-2">Description</label>
+                <label className="block text-sm font-medium text-foreground mb-2">Description</label>
                 <textarea
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                   placeholder="Enter event description"
-                  className="w-full bg-[#272727] border border-[#3f3f3f] text-white rounded p-2"
+                  className="w-full bg-secondary border border-border text-foreground rounded p-2"
                   rows={3}
                 />
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-[#f1f1f1] mb-2">Start Date</label>
+                  <label className="block text-sm font-medium text-foreground mb-2">Start Date</label>
                   <Input
                     type="date"
                     value={formData.startDate}
                     onChange={(e) => setFormData({ ...formData, startDate: e.target.value })}
-                    className="bg-[#272727] border-[#3f3f3f] text-white"
+                    className="bg-secondary border-border text-foreground"
                     required
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-[#f1f1f1] mb-2">Location</label>
+                  <label className="block text-sm font-medium text-foreground mb-2">Location</label>
                   <Input
                     value={formData.location}
                     onChange={(e) => setFormData({ ...formData, location: e.target.value })}
                     placeholder="Enter location"
-                    className="bg-[#272727] border-[#3f3f3f] text-white"
+                    className="bg-secondary border-border text-foreground"
                   />
                 </div>
               </div>
@@ -128,7 +128,7 @@ export function Events() {
                   onChange={(e) => setFormData({ ...formData, isOnline: e.target.checked })}
                   className="mr-2"
                 />
-                <label className="text-[#f1f1f1]">Online Event</label>
+                <label className="text-foreground">Online Event</label>
               </div>
               <Button
                 type="submit"
@@ -143,21 +143,21 @@ export function Events() {
 
         {/* Upcoming Events */}
         <div>
-          <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"><h2 className="text-2xl font-bold text-white">Upcoming Events</h2><Button type="button" variant="outline" onClick={() => setCalendarMode((current) => !current)} className="w-fit border-white/10 bg-transparent text-[#f1f1f1] hover:bg-white/10">{calendarMode ? "List view" : "Calendar view"}</Button></div>
+          <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"><h2 className="text-2xl font-bold text-foreground">Upcoming Events</h2><Button type="button" variant="outline" onClick={() => setCalendarMode((current) => !current)} className="w-fit border-border bg-transparent text-foreground hover:bg-accent">{calendarMode ? "List view" : "Calendar view"}</Button></div>
           {loadingEvents ? (
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">{[1, 2, 3].map((item) => <Card key={item} className="h-44 animate-pulse border-white/10 bg-[#272727]" />)}</div>
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">{[1, 2, 3].map((item) => <Card key={item} className="h-44 animate-pulse border-border bg-secondary" />)}</div>
           ) : upcomingEvents && upcomingEvents.length > 0 ? calendarMode ? (
-            <div className="space-y-4" aria-label="Upcoming events calendar"><p className="text-sm text-[#f1f1f1]">Events grouped by their local calendar date.</p>{Object.entries((upcomingEvents ?? []).reduce<Record<string, any[]>>((groups, event) => { const key = new Date(event.startDate).toLocaleDateString(); (groups[key] ??= []).push(event); return groups; }, {})).map(([date, eventsForDate]) => <Card key={date} className="border-white/10 bg-[#272727] p-4"><div className="mb-3 flex items-center justify-between"><h3 className="font-semibold text-white">{date}</h3><span className="text-xs text-[#f1f1f1]">{eventsForDate.length} event{eventsForDate.length === 1 ? "" : "s"}</span></div><div className="space-y-2">{eventsForDate.map((event) => <div key={event.id} className="flex flex-col gap-2 rounded-xl border border-white/10 bg-white/[0.04] p-3 sm:flex-row sm:items-center sm:justify-between"><div><p className="font-medium text-white">{event.title}</p><p className="text-xs text-[#f1f1f1]">{new Date(event.startDate).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}{event.location ? ` · ${event.location}` : ""}</p></div><Button onClick={() => handleRSVP(event.id, "going")} size="sm" className="w-full bg-green-600 hover:bg-green-700 sm:w-auto" disabled={rsvpEventMutation.isPending}>Going</Button></div>)}</div></Card>)}</div>
+            <div className="space-y-4" aria-label="Upcoming events calendar"><p className="text-sm text-foreground">Events grouped by their local calendar date.</p>{Object.entries((upcomingEvents ?? []).reduce<Record<string, any[]>>((groups, event) => { const key = new Date(event.startDate).toLocaleDateString(); (groups[key] ??= []).push(event); return groups; }, {})).map(([date, eventsForDate]) => <Card key={date} className="border-border bg-secondary p-4"><div className="mb-3 flex items-center justify-between"><h3 className="font-semibold text-foreground">{date}</h3><span className="text-xs text-foreground">{eventsForDate.length} event{eventsForDate.length === 1 ? "" : "s"}</span></div><div className="space-y-2">{eventsForDate.map((event) => <div key={event.id} className="flex flex-col gap-2 rounded-xl border border-border bg-secondary p-3 sm:flex-row sm:items-center sm:justify-between"><div><p className="font-medium text-foreground">{event.title}</p><p className="text-xs text-foreground">{new Date(event.startDate).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}{event.location ? ` · ${event.location}` : ""}</p></div><Button onClick={() => handleRSVP(event.id, "going")} size="sm" className="w-full bg-green-600 hover:bg-green-700 sm:w-auto" disabled={rsvpEventMutation.isPending}>Going</Button></div>)}</div></Card>)}</div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {upcomingEvents.map((event) => (
                 <Card
                   key={event.id}
-                  className="p-4 bg-[#272727] border-[#3f3f3f] hover:border-[#3f3f3f] transition-colors"
+                  className="p-4 bg-secondary border-border hover:border-border transition-colors"
                 >
-                  <h3 className="text-lg font-bold text-white mb-2">{event.title}</h3>
-                  <p className="text-[#f1f1f1] text-sm mb-2">{event.description}</p>
-                  <div className="text-xs text-[#f1f1f1] mb-3">
+                  <h3 className="text-lg font-bold text-foreground mb-2">{event.title}</h3>
+                  <p className="text-foreground text-sm mb-2">{event.description}</p>
+                  <div className="text-xs text-foreground mb-3">
                     <p>📅 {new Date(event.startDate).toLocaleDateString()}</p>
                     {event.location && <p>📍 {event.location}</p>}
                     <p>{event.isOnline ? "🌐 Online" : "📍 In-person"}</p>
@@ -184,7 +184,7 @@ export function Events() {
               ))}
             </div>
           ) : (
-            <Card className="border-white/10 bg-white/5 p-8 text-center"><p className="text-[#f1f1f1]">No upcoming events yet.</p><p className="mt-2 text-sm text-[#aaaaaa]">Create one for your community or check back soon for new gatherings.</p></Card>
+            <Card className="border-border bg-secondary p-8 text-center"><p className="text-foreground">No upcoming events yet.</p><p className="mt-2 text-sm text-muted-foreground">Create one for your community or check back soon for new gatherings.</p></Card>
           )}
         </div>
       </div>

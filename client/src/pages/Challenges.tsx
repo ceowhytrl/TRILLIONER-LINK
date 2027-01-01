@@ -45,12 +45,12 @@ export function Challenges() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#0f0f0f] via-[#0f0f0f] to-[#0f0f0f] p-4">
+    <div className="min-h-screen bg-gradient-to-br from-background via-background to-background p-4">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-4xl font-bold text-white mb-2">Challenges</h1>
-          <p className="text-[#f1f1f1]">Participate in trending hashtag challenges</p>
+          <h1 className="text-4xl font-bold text-foreground mb-2">Challenges</h1>
+          <p className="text-foreground">Participate in trending hashtag challenges</p>
         </div>
 
         {/* Create Challenge Button */}
@@ -65,35 +65,35 @@ export function Challenges() {
 
         {/* Create Challenge Form */}
         {showCreateForm && (
-          <Card className="mb-8 p-6 bg-[#272727] border-[#3f3f3f]">
+          <Card className="mb-8 p-6 bg-secondary border-border">
             <form onSubmit={handleCreateChallenge} className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-[#f1f1f1] mb-2">Hashtag</label>
+                <label className="block text-sm font-medium text-foreground mb-2">Hashtag</label>
                 <Input
                   value={formData.hashtag}
                   onChange={(e) => setFormData({ ...formData, hashtag: e.target.value })}
                   placeholder="Enter hashtag (e.g., #DanceChallenge)"
-                  className="bg-[#272727] border-[#3f3f3f] text-white"
+                  className="bg-secondary border-border text-foreground"
                   required
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-[#f1f1f1] mb-2">Description</label>
+                <label className="block text-sm font-medium text-foreground mb-2">Description</label>
                 <textarea
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                   placeholder="Enter challenge description"
-                  className="w-full bg-[#272727] border border-[#3f3f3f] text-white rounded p-2"
+                  className="w-full bg-secondary border border-border text-foreground rounded p-2"
                   rows={3}
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-[#f1f1f1] mb-2">Cover Image URL</label>
+                <label className="block text-sm font-medium text-foreground mb-2">Cover Image URL</label>
                 <Input
                   value={formData.coverImage}
                   onChange={(e) => setFormData({ ...formData, coverImage: e.target.value })}
                   placeholder="Enter cover image URL"
-                  className="bg-[#272727] border-[#3f3f3f] text-white"
+                  className="bg-secondary border-border text-foreground"
                 />
               </div>
               <Button
@@ -109,15 +109,15 @@ export function Challenges() {
 
         {/* Trending Challenges */}
         <div>
-          <h2 className="text-2xl font-bold text-white mb-4">Trending Challenges</h2>
+          <h2 className="text-2xl font-bold text-foreground mb-4">Trending Challenges</h2>
           {loadingChallenges ? (
-            <p className="text-[#f1f1f1]">Loading challenges...</p>
+            <p className="text-foreground">Loading challenges...</p>
           ) : trendingChallenges && trendingChallenges.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {trendingChallenges.map((challenge) => (
                 <Card
                   key={challenge.id}
-                  className="p-4 bg-[#272727] border-[#3f3f3f] hover:border-[#3f3f3f] transition-colors overflow-hidden"
+                  className="p-4 bg-secondary border-border hover:border-border transition-colors overflow-hidden"
                 >
                   {challenge.coverImage && (
                     <img
@@ -126,9 +126,9 @@ export function Challenges() {
                       className="w-full h-40 object-cover rounded mb-3"
                     />
                   )}
-                  <h3 className="text-lg font-bold text-white mb-2">{challenge.hashtag}</h3>
-                  <p className="text-[#f1f1f1] text-sm mb-3 line-clamp-2">{challenge.description}</p>
-                  <div className="flex justify-between items-center text-xs text-[#f1f1f1] mb-3">
+                  <h3 className="text-lg font-bold text-foreground mb-2">{challenge.hashtag}</h3>
+                  <p className="text-foreground text-sm mb-3 line-clamp-2">{challenge.description}</p>
+                  <div className="flex justify-between items-center text-xs text-foreground mb-3">
                     <span>👥 {challenge.participants} participants</span>
                     <span>👁️ {challenge.views} views</span>
                   </div>
@@ -143,7 +143,7 @@ export function Challenges() {
               ))}
             </div>
           ) : (
-            <p className="text-[#f1f1f1]">No challenges available</p>
+            <p className="text-foreground">No challenges available</p>
           )}
         </div>
       </div>

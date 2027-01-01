@@ -95,7 +95,7 @@ export default function Profile() {
             {(() => { const links = ((profile?.linkedAccounts as { customLinks?: Array<{ title: string; url: string }> } | null)?.customLinks ?? []).filter((l) => l?.title && l?.url); return links.length > 0 ? (
               <div className="mb-4 flex flex-wrap gap-2">
                 {links.map((link, i) => (
-                  <a key={i} href={link.url} target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold">🔗 {link.title}</a>
+                  <a key={i} href={link.url} target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-1 rounded-full border border-border bg-secondary px-3 py-1.5 text-xs font-semibold">🔗 {link.title}</a>
                 ))}
               </div>
             ) : null; })()}
@@ -105,8 +105,8 @@ export default function Profile() {
               <div className="stat"><span className="stat-value">{(currentMode?.currentMode === "creator" ? (currentMode?.statistics?.subscribers ?? 0) : (userStats?.followersCount ?? user.followers)).toLocaleString()}</span><span className="stat-label">{currentMode?.currentMode === "creator" ? "Subscribers" : "Followers"}</span></div>
               <div className="stat"><span className="stat-value">{(currentMode?.currentMode === "creator" ? (currentMode?.statistics?.totalViews ?? userStats?.lifetimeViews ?? 0) : (userStats?.followingCount ?? user.following)).toLocaleString()}</span><span className="stat-label">{currentMode?.currentMode === "creator" ? "Views" : "Following"}</span></div>
             </div>
-            {userStats && <div className="mt-3 grid gap-2 text-xs text-[#aaaaaa] sm:grid-cols-3"><span>Joined {userStats.joinedAt ? new Date(userStats.joinedAt).toLocaleDateString() : "—"}</span><span>{userStats.videosCount.toLocaleString()} video uploads</span><span>{userStats.lifetimeViews.toLocaleString()} lifetime views</span></div>}
-            {kycStatus && <div className="mt-4 rounded-xl border border-amber-300/20 bg-amber-300/5 px-3 py-2 text-xs text-[#f1f1f1]"><span className="font-semibold text-amber-200">Identity verification:</span> {kycStatus.status === "approved" ? "Approved" : kycStatus.status === "pending" ? "Under review" : kycStatus.status === "rejected" ? "Needs resubmission" : "Not submitted"}. KYC is only used for monetization and payouts.</div>}
+            {userStats && <div className="mt-3 grid gap-2 text-xs text-muted-foreground sm:grid-cols-3"><span>Joined {userStats.joinedAt ? new Date(userStats.joinedAt).toLocaleDateString() : "—"}</span><span>{userStats.videosCount.toLocaleString()} video uploads</span><span>{userStats.lifetimeViews.toLocaleString()} lifetime views</span></div>}
+            {kycStatus && <div className="mt-4 rounded-xl border border-amber-300/20 bg-amber-300/5 px-3 py-2 text-xs text-foreground"><span className="font-semibold text-amber-200">Identity verification:</span> {kycStatus.status === "approved" ? "Approved" : kycStatus.status === "pending" ? "Under review" : kycStatus.status === "rejected" ? "Needs resubmission" : "Not submitted"}. KYC is only used for monetization and payouts.</div>}
             
             <div className="profile-actions">
               {currentMode && (
@@ -136,12 +136,12 @@ export default function Profile() {
             </div>
             
             <div className="mt-4 grid gap-1 text-left">
-              <button type="button" onClick={() => setLocation("/offline-videos")} className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium hover:bg-white/10"><Download size={20} /> Downloads<span className="ml-auto text-xs text-[#aaaaaa]">Offline videos</span></button>
-              <button type="button" onClick={() => setLocation("/watch-later")} className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium hover:bg-white/10"><Clock3 size={20} /> Watch Later</button>
+              <button type="button" onClick={() => setLocation("/offline-videos")} className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium hover:bg-accent"><Download size={20} /> Downloads<span className="ml-auto text-xs text-muted-foreground">Offline videos</span></button>
+              <button type="button" onClick={() => setLocation("/watch-later")} className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium hover:bg-accent"><Clock3 size={20} /> Watch Later</button>
             </div>
 
-            {currentMode?.currentMode === "social" && <div className="mt-4 rounded-xl border border-white/10 bg-[#272727] p-3"><p className="text-xs font-semibold uppercase tracking-wider text-[#3ea6ff]">Followers</p><div className="mt-2 flex flex-wrap gap-2">{followersPreview?.followers.map((person) => <span key={person.id} className="rounded-full bg-white/10 px-2.5 py-1 text-xs text-[#f1f1f1]">{person.name || "Community member"}</span>)}{followersPreview?.followers.length === 0 && <span className="text-xs text-[#aaaaaa]">Your follower list will appear here.</span>}</div></div>}
-            {currentMode?.currentMode === "creator" && <div className="mt-4 rounded-xl border border-rose-300/20 bg-rose-500/5 p-3"><p className="text-xs font-semibold uppercase tracking-wider text-rose-200">Subscribers</p><div className="mt-2 flex flex-wrap gap-2">{subscribersPreview?.subscribers.map((person) => <span key={person.id} className="rounded-full bg-white/10 px-2.5 py-1 text-xs text-[#f1f1f1]">{person.name || "Subscriber"}</span>)}{subscribersPreview?.subscribers.length === 0 && <span className="text-xs text-[#aaaaaa]">Your subscriber list will appear here.</span>}</div></div>}
+            {currentMode?.currentMode === "social" && <div className="mt-4 rounded-xl border border-border bg-secondary p-3"><p className="text-xs font-semibold uppercase tracking-wider text-[#3ea6ff]">Followers</p><div className="mt-2 flex flex-wrap gap-2">{followersPreview?.followers.map((person) => <span key={person.id} className="rounded-full bg-secondary px-2.5 py-1 text-xs text-foreground">{person.name || "Community member"}</span>)}{followersPreview?.followers.length === 0 && <span className="text-xs text-muted-foreground">Your follower list will appear here.</span>}</div></div>}
+            {currentMode?.currentMode === "creator" && <div className="mt-4 rounded-xl border border-rose-300/20 bg-rose-500/5 p-3"><p className="text-xs font-semibold uppercase tracking-wider text-rose-200">Subscribers</p><div className="mt-2 flex flex-wrap gap-2">{subscribersPreview?.subscribers.map((person) => <span key={person.id} className="rounded-full bg-secondary px-2.5 py-1 text-xs text-foreground">{person.name || "Subscriber"}</span>)}{subscribersPreview?.subscribers.length === 0 && <span className="text-xs text-muted-foreground">Your subscriber list will appear here.</span>}</div></div>}
 
             {levelStats && (
               <div className="mt-4">

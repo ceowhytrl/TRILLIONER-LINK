@@ -1,10 +1,10 @@
 .feed-container {
   max-width: 600px;
   margin: 0 auto;
-  background: linear-gradient(135deg, #0f0f0f 0%, #212121 100%);
+  background: var(--background);
   min-height: 100vh;
   padding-bottom: 100px;
-  color: #fff;
+  color: var(--foreground);
 }
 
 .loading {
@@ -34,7 +34,7 @@
 .create-post-header h2 {
   margin: 0;
   font-size: 18px;
-  color: #fff;
+  color: var(--foreground);
 }
 
 .create-post-form {
@@ -46,10 +46,10 @@
 .post-input {
   width: 100%;
   padding: 12px;
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--secondary);
   border: 1px solid rgba(62,166,255, 0.2);
   border-radius: 8px;
-  color: #fff;
+  color: var(--foreground);
   font-family: inherit;
   font-size: 14px;
   resize: vertical;
@@ -58,13 +58,13 @@
 
 .post-input:focus {
   outline: none;
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--secondary);
   border-color: rgba(62,166,255, 0.4);
   box-shadow: 0 0 10px rgba(62,166,255, 0.2);
 }
 
 .post-input::placeholder {
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--muted-foreground);
 }
 
 .post-actions {
@@ -123,7 +123,7 @@
 .empty-state {
   text-align: center;
   padding: 60px 20px;
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--muted-foreground);
 }
 
 .post-card {
@@ -177,19 +177,19 @@
   margin: 0;
   font-size: 14px;
   font-weight: 600;
-  color: #fff;
+  color: var(--foreground);
 }
 
 .post-time {
   margin: 4px 0 0 0;
   font-size: 12px;
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--muted-foreground);
 }
 
 .post-menu {
   background: none;
   border: none;
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--muted-foreground);
   cursor: pointer;
   font-size: 18px;
   padding: 4px 8px;
@@ -199,7 +199,7 @@
   padding: 15px;
   font-size: 14px;
   line-height: 1.6;
-  color: rgba(255, 255, 255, 0.9);
+  color: var(--foreground);
 }
 
 .post-content p {
@@ -226,7 +226,7 @@
   border-top: 1px solid rgba(62,166,255, 0.1);
   border-bottom: 1px solid rgba(62,166,255, 0.1);
   font-size: 12px;
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--muted-foreground);
 }
 
 .post-actions-bar {
@@ -239,7 +239,7 @@
   flex: 1;
   background: none;
   border: none;
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--muted-foreground);
   cursor: pointer;
   padding: 10px;
   font-size: 13px;

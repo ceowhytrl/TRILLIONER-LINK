@@ -29,7 +29,7 @@ export default function VerificationFlowPage() {
   if (authLoading) return <div className="min-h-screen grid place-items-center p-6">Loading verification…</div>;
   if (!user) {
     return (
-      <div className="min-h-screen grid place-items-center bg-[#0f0f0f] p-6">
+      <div className="min-h-screen grid place-items-center bg-background p-6">
         <Card className="w-full max-w-md"><CardHeader><CardTitle>Sign in required</CardTitle><CardDescription>Sign in before completing account verification.</CardDescription></CardHeader><CardContent><Button className="w-full" onClick={() => setLocation("/login")}>Go to sign in</Button></CardContent></Card>
       </div>
     );
@@ -38,18 +38,18 @@ export default function VerificationFlowPage() {
   const ageError = ageStatus.error?.message;
   const humanError = humanStatus.error?.message;
   return (
-    <main className="min-h-screen bg-gradient-to-br from-[#0f0f0f] via-[#0f0f0f] to-[#0f0f0f] px-4 py-10 text-white sm:px-6">
+    <main className="min-h-screen bg-gradient-to-br from-background via-background to-background px-4 py-10 text-white sm:px-6">
       <div className="mx-auto max-w-3xl space-y-6">
         <header className="text-center">
-          <div className="mx-auto mb-4 grid h-14 w-14 place-items-center rounded-2xl bg-white/10"><ShieldCheck className="h-7 w-7 text-[#f1f1f1]" /></div>
+          <div className="mx-auto mb-4 grid h-14 w-14 place-items-center rounded-2xl bg-secondary"><ShieldCheck className="h-7 w-7 text-foreground" /></div>
           <h1 className="text-3xl font-bold tracking-tight">Secure account verification</h1>
-          <p className="mx-auto mt-3 max-w-xl text-sm text-[#f1f1f1]">We use age eligibility and human-liveness checks to keep automated accounts out. Identity/KYC is a separate step used only for monetization and payouts.</p>
+          <p className="mx-auto mt-3 max-w-xl text-sm text-foreground">We use age eligibility and human-liveness checks to keep automated accounts out. Identity/KYC is a separate step used only for monetization and payouts.</p>
         </header>
 
         <div className="grid gap-3 sm:grid-cols-3">
           {(["age", "human", "complete"] as const).map((item, index) => (
-            <div key={item} className={`rounded-xl border p-4 ${step === item ? "border-[#3f3f3f] bg-white/5" : "border-white/10 bg-white/5"}`}>
-              <p className="text-xs uppercase tracking-[0.18em] text-[#aaaaaa]">Step {index + 1}</p>
+            <div key={item} className={`rounded-xl border p-4 ${step === item ? "border-border bg-secondary" : "border-border bg-secondary"}`}>
+              <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">Step {index + 1}</p>
               <p className="mt-1 font-semibold">{item === "age" ? "Age eligibility" : item === "human" ? "Human liveness" : "Account ready"}</p>
             </div>
           ))}
@@ -72,16 +72,16 @@ export default function VerificationFlowPage() {
 
         {step === "human" && (
           <div className="space-y-4">
-            <Card className="border-white/10 bg-white text-[#0f0f0f]">
+            <Card className="border-border bg-card text-foreground">
               <CardHeader><CardTitle>Human verification</CardTitle><CardDescription>Follow the on-screen movement prompts. This confirms that a real person is creating the account; it does not identify you.</CardDescription></CardHeader>
               <CardContent><LivenessVerification /></CardContent>
             </Card>
-            <Alert className="border-white/10 bg-white/5 text-[#f1f1f1]"><Clock className="h-4 w-4" /><AlertDescription>Recordings are submitted for secure review. KYC documents are not requested in this flow.</AlertDescription></Alert>
+            <Alert className="border-border bg-secondary text-foreground"><Clock className="h-4 w-4" /><AlertDescription>Recordings are submitted for secure review. KYC documents are not requested in this flow.</AlertDescription></Alert>
           </div>
         )}
 
         {step === "complete" && (
-          <Card className="border-emerald-300/30 bg-white text-[#0f0f0f]">
+          <Card className="border-emerald-300/30 bg-card text-foreground">
             <CardHeader className="text-center"><CheckCircle2 className="mx-auto h-14 w-14 text-emerald-600" /><CardTitle className="mt-3">Verification complete</CardTitle><CardDescription>{age ? `Age ${age} confirmed and human verification completed.` : "Age and human verification completed."}</CardDescription></CardHeader>
             <CardContent><Button className="w-full" onClick={() => setLocation("/feed")}>Continue to TRILLIONER LINK</Button></CardContent>
           </Card>
@@ -91,7 +91,7 @@ export default function VerificationFlowPage() {
           <div className="space-y-2 text-center">
             <Button
               variant="outline"
-              className="border-white/20 bg-white/5 text-white hover:bg-white/10"
+              className="border-border bg-secondary text-foreground hover:bg-accent"
               onClick={() => {
                 try {
                   window.localStorage.setItem(VERIFICATION_SKIPPED_KEY, "1");
@@ -103,11 +103,11 @@ export default function VerificationFlowPage() {
             >
               Skip for now
             </Button>
-            <p className="text-xs text-[#aaaaaa]">You can complete verification later. It is required before monetization or payouts.</p>
+            <p className="text-xs text-muted-foreground">You can complete verification later. It is required before monetization or payouts.</p>
           </div>
         )}
 
-        <div className="text-center"><Button variant="ghost" className="text-[#f1f1f1] hover:text-white" onClick={() => setLocation("/")}>Return home</Button></div>
+        <div className="text-center"><Button variant="ghost" className="text-foreground hover:text-foreground" onClick={() => setLocation("/")}>Return home</Button></div>
       </div>
     </main>
   );

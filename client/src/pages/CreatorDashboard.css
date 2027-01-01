@@ -1,8 +1,8 @@
 .dashboard-container {
   min-height: 100vh;
-  background: linear-gradient(135deg, #0f0f0f 0%, #212121 100%);
+  background: var(--background);
   padding: 30px 20px;
-  color: #fff;
+  color: var(--foreground);
 }
 
 .dashboard-header {
@@ -432,7 +432,7 @@
   width: 22px;
   left: 2px;
   bottom: 2px;
-  background-color: #fff;
+  background-color: var(--foreground);
   transition: 0.3s;
   border-radius: 50%;
 }
