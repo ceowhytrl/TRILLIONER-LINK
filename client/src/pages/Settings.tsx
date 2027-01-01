@@ -24,9 +24,10 @@ export default function Settings() {
   const [showModeSelector, setShowModeSelector] = useState(false);
   const [activeTab, setActiveTab] = useState("account");
   const [verificationSection, setVerificationSection] = useState<"human" | "kyc" | "accounts">("human");
-  const [notifications, setNotifications] = useState(() => {
-    try { return { likes: true, comments: true, messages: true, follows: true, ...JSON.parse(localStorage.getItem("notificationPreferences") || "{}") }; }
-    catch { return { likes: true, comments: true, messages: true, follows: true }; }
+  const [notifications, setNotifications] = useState<Record<string, boolean>>(() => {
+    const defaults = { likes: true, comments: true, messages: true, follows: true };
+    try { return { ...defaults, ...(JSON.parse(localStorage.getItem("notificationPreferences") || "{}") as Record<string, boolean>) }; }
+    catch { return defaults; }
   });
   useEffect(() => { localStorage.setItem("notificationPreferences", JSON.stringify(notifications)); }, [notifications]);
 

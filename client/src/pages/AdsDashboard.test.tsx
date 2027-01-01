@@ -19,6 +19,9 @@ vi.mock("@/_core/hooks/useAuth", () => ({ useAuth: () => ({ user: { id: 4, role:
 vi.mock("@/lib/trpc", () => ({
   trpc: {
     useUtils: () => ({ ads: { getUserAds: { invalidate: mocks.invalidate } } }),
+    payment: {
+      initiatePayment: { useMutation: () => ({ isPending: false, mutateAsync: vi.fn(async () => ({ paymentUrl: "https://example.com/pay" })) }) },
+    },
     ads: {
       getUserAds: { useQuery: () => mocks.queryState },
       createSponsoredPost: { useMutation: (options: any) => { mocks.createOptions = options; return { isPending: false, mutateAsync: mocks.createMutateAsync }; } },

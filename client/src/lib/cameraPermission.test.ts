@@ -3,7 +3,7 @@ import { getCameraPermissionMessage } from "./cameraPermission";
 
 describe("camera permission messaging", () => {
   it("explains how to recover from a blocked camera", () => {
-    expect(getCameraPermissionMessage(new DOMException("blocked", "NotAllowedError"))).toContain("Allow camera permission");
+    expect(getCameraPermissionMessage(new DOMException("blocked", "NotAllowedError"))).toContain("set Camera to Allow");
   });
 
   it("distinguishes missing and busy cameras", () => {

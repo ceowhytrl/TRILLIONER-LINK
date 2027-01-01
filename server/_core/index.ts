@@ -1,11 +1,10 @@
 import "dotenv/config";
 import express from "express";
-import net from "net";
 import { createExpressMiddleware } from "@trpc/server/adapters/express";
 import { registerSocialOAuthRoutes } from "../socialCallback.js";
 import { appRouter } from "../routers.js";
 import { createContext } from "./context.js";
-import { serveStatic, setupVite } from "./vite.js";
+import { serveStatic } from "./static.js";
 import { setupWebSocket } from "../websocket.js";
 import { COOKIE_NAME, ONE_YEAR_MS } from "../../shared/const.js";
 import { getSessionCookieOptions } from "./cookies.js";
@@ -13,25 +12,6 @@ import { sdk } from "./sdk.js";
 import { getDb, getUserByOpenId, upsertUser } from "../db.js";
 import { users } from "../../drizzle/schema.js";
 import { eq } from "drizzle-orm";
-
-function isPortAvailable(port: number): Promise<boolean> {
-  return new Promise(resolve => {
-    const server = net.createServer();
-    server.listen(port, () => {
-      server.close(() => resolve(true));
-    });
-    server.on("error", () => resolve(false));
-  });
-}
-
-async function findAvailablePort(startPort: number = 3000): Promise<number> {
-  for (let port = startPort; port < startPort + 20; port++) {
-    if (await isPortAvailable(port)) {
-      return port;
-    }
-  }
-  throw new Error(`No available port found starting from ${startPort}`);
-}
 
 async function startServer() {
   const app = express();
@@ -42,6 +22,21 @@ async function startServer() {
   registerSocialOAuthRoutes(app);
   app.get("/api/health", (_req, res) => {
     res.json({ ok: true, service: "trillioner-link-api", environment: process.env.NODE_ENV ?? "development", timestamp: new Date().toISOString() });
+  });
+  // Bind the exact port the platform assigned (Render requires this and
+  // scans for it) as early as possible, before the heavier route setup.
+  // Express accepts routes registered after listen(), so this is safe.
+  const port = parseInt(process.env.PORT || "3000", 10);
+  await new Promise<void>((resolve, reject) => {
+    server.once("error", reject);
+    server.listen(port, "0.0.0.0", () => {
+      server.removeListener("error", reject);
+      console.log(`[startup] TRILLIONER LINK server listening on 0.0.0.0:${port} (${process.env.NODE_ENV ?? "development"})`);
+      resolve();
+    });
+  });
+  server.on("error", (error) => {
+    console.error("[startup] HTTP server error:", error);
   });
   if (process.env.ENABLE_E2E_AUTH_BOOTSTRAP === "1" && process.env.NODE_ENV !== "production") {
     app.post("/api/e2e/session", async (req, res) => {
@@ -78,21 +73,24 @@ async function startServer() {
   );
   // development mode uses Vite, production mode uses static files
   if (process.env.NODE_ENV === "development") {
+    const { setupVite } = await import("./vite.js");
     await setupVite(app, server);
   } else {
     serveStatic(app);
   }
 
-  const preferredPort = parseInt(process.env.PORT || "3000");
-  const port = await findAvailablePort(preferredPort);
-
-  if (port !== preferredPort) {
-    console.log(`Port ${preferredPort} is busy, using port ${port} instead`);
-  }
-
-  server.listen(port, () => {
-    console.log(`Server running on http://localhost:${port}/`);
-  });
 }
 
-startServer().catch(console.error);
+process.on("unhandledRejection", (reason) => {
+  console.error("[startup] Unhandled rejection:", reason);
+});
+process.on("uncaughtException", (error) => {
+  console.error("[startup] Uncaught exception:", error);
+  process.exit(1);
+});
+
+console.log("[startup] Starting TRILLIONER LINK server...");
+startServer().catch((error) => {
+  console.error("[startup] Failed to start server:", error);
+  process.exit(1);
+});

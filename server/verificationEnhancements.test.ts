@@ -34,10 +34,10 @@ describe("verification enhancement contracts", () => {
 
 
 describe("Firebase authentication boundary", () => {
-  it("does not claim server readiness without service-account configuration", async () => {
+  it("does not claim server readiness without Firebase project configuration", async () => {
     const { firebaseServerConfigured, verifyFirebaseIdToken } = await import("./firebaseAuth.js");
     expect(firebaseServerConfigured).toBe(false);
-    await expect(verifyFirebaseIdToken("test-token")).rejects.toThrow("FIREBASE_SERVICE_ACCOUNT_BASE64");
+    await expect(verifyFirebaseIdToken("test-token")).rejects.toThrow("VITE_FIREBASE_PROJECT_ID");
   });
 });
 
