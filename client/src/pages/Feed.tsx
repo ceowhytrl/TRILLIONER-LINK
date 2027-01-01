@@ -234,7 +234,7 @@ export default function Feed() {
           <div className="post-actions">
             <div className="post-tools">
               <button type="button" className="tool-btn" title="Photo" onClick={() => setImageUrl(imageUrl === "" ? " " : "")}>🖼️ Photo</button>
-              <button type="button" className="tool-btn" title="Video" onClick={() => setLocation("/creator-dashboard")}>🎥 Video</button>
+              <button type="button" className="tool-btn" title="Video" onClick={() => setLocation("/creator-dashboard?tab=upload")}>🎥 Video</button>
               <button type="button" className="tool-btn" title="Feeling" onClick={() => setNewPost((value) => `${value} 😊`)}>😊 Feeling</button>
             </div>
             <button type="submit" className="post-btn" disabled={!newPost.trim() || createPostMutation.isPending}>

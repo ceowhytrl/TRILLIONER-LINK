@@ -51,7 +51,7 @@ export default function BottomNav() {
               </button>
             </div>
             {[
-              { label: "Upload video", detail: "Publish a long video", path: "/creator-dashboard", Icon: Upload },
+              { label: "Upload video", detail: "Publish a long video", path: "/creator-dashboard?tab=upload", Icon: Upload },
               { label: "Upload Reel", detail: "Publish a short vertical Reel", path: "/creator-dashboard?format=short", Icon: Clapperboard },
               { label: "Create post", detail: "Share text and photos", path: "/feed?create=1", Icon: FileText },
               { label: "Add story", detail: "Share a moment for 24 hours", path: "/stories", Icon: Sparkles },
