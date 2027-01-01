@@ -185,3 +185,62 @@
 .reward-confetti {
   animation: reward-confetti-fall 1.8s ease-out forwards;
 }
+
+/* Professional UI polish — Facebook/YouTube design language */
+:root {
+  --background: #f0f2f5;
+  --foreground: #050505;
+  --card: #ffffff;
+  --card-foreground: #050505;
+  --popover: #ffffff;
+  --popover-foreground: #050505;
+  --primary: #0866ff;
+  --primary-foreground: #ffffff;
+  --muted: #f0f2f5;
+  --muted-foreground: #65676b;
+  --secondary: #e4e6eb;
+  --secondary-foreground: #050505;
+  --border: #ced0d4;
+  --input: #ccd0d5;
+  --ring: #0866ff;
+  --radius: 0.75rem;
+}
+.dark {
+  --background: #18191a;
+  --foreground: #e4e6eb;
+  --card: #242526;
+  --card-foreground: #e4e6eb;
+  --popover: #242526;
+  --popover-foreground: #e4e6eb;
+  --primary: #2d88ff;
+  --primary-foreground: #ffffff;
+  --muted: #3a3b3c;
+  --muted-foreground: #b0b3b8;
+  --secondary: #3a3b3c;
+  --secondary-foreground: #e4e6eb;
+  --border: rgba(255,255,255,0.12);
+  --input: rgba(255,255,255,0.16);
+  --ring: #2d88ff;
+}
+html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+body {
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans Bengali", sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: rgba(8,102,255,.28); }
+button, a { transition: background-color .15s ease, color .15s ease, transform .1s ease, box-shadow .15s ease; }
+button:active, a:active { transform: scale(.98); }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 2px solid var(--ring); outline-offset: 2px;
+}
+input, textarea, select { font-size: 16px; } /* prevents iOS zoom on focus */
+@media (min-width: 768px) { input, textarea, select { font-size: 15px; } }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: rgba(128,128,128,.45); border-radius: 8px; border: 2px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-track { background: transparent; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
