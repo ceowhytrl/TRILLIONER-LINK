@@ -1,6 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Heart, MessageCircle, Share2, Settings, Edit2, UserPlus, UserCheck, ShieldCheck, Download, Clock3, History } from 'lucide-react';
-import { LevelProgressBar } from '@/components/LevelProgressBar';
+import { Heart, MessageCircle, Share2, Settings, Edit2, UserPlus, UserCheck, ShieldCheck, Download, Clock3, History, Trophy } from 'lucide-react';
 import { ModeIndicator } from '@/components/ModeIndicator';
 import { DualModeButton } from '@/components/DualModeButton';
 import { ModeStatistics } from '@/components/ModeStatistics';
@@ -30,7 +29,6 @@ interface Post {
 export default function Profile() {
   const [, setLocation] = useLocation();
   const { data: currentMode } = trpc.dualMode.getCurrentMode.useQuery();
-  const { data: levelStats } = trpc.levels.getLevelStats.useQuery();
   const { data: userStats } = trpc.profileEdit.getUserStats.useQuery();
   const { data: profile } = trpc.profileEdit.getProfile.useQuery(undefined, { retry: false });
   const { data: livenessStatus } = trpc.humanVerification.getLivenessStatus.useQuery();
@@ -134,20 +132,12 @@ export default function Profile() {
             <div className="mt-4 grid gap-1 text-left">
               <button type="button" onClick={() => setLocation("/offline-videos")} className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium hover:bg-accent"><Download size={20} /> Downloads<span className="ml-auto text-xs text-muted-foreground">Offline videos</span></button>
               <button type="button" onClick={() => setLocation("/watch-later")} className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium hover:bg-accent"><Clock3 size={20} /> Watch Later</button>
+              <button type="button" onClick={() => setLocation("/level")} className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium hover:bg-accent"><Trophy size={20} /> Level<span className="ml-auto text-xs text-muted-foreground">Progress &amp; rewards</span></button>
             </div>
 
             {currentMode?.currentMode === "social" && <div className="mt-4 rounded-xl border border-border bg-secondary p-3"><p className="text-xs font-semibold uppercase tracking-wider text-[#3ea6ff]">Followers</p><div className="mt-2 flex flex-wrap gap-2">{followersPreview?.followers.map((person) => <span key={person.id} className="rounded-full bg-secondary px-2.5 py-1 text-xs text-foreground">{person.name || "Community member"}</span>)}{followersPreview?.followers.length === 0 && <span className="text-xs text-muted-foreground">Your follower list will appear here.</span>}</div></div>}
             {currentMode?.currentMode === "creator" && <div className="mt-4 rounded-xl border border-rose-300/20 bg-rose-500/5 p-3"><p className="text-xs font-semibold uppercase tracking-wider text-rose-200">Subscribers</p><div className="mt-2 flex flex-wrap gap-2">{subscribersPreview?.subscribers.map((person) => <span key={person.id} className="rounded-full bg-secondary px-2.5 py-1 text-xs text-foreground">{person.name || "Subscriber"}</span>)}{subscribersPreview?.subscribers.length === 0 && <span className="text-xs text-muted-foreground">Your subscriber list will appear here.</span>}</div></div>}
 
-            {levelStats && (
-              <div className="mt-4">
-                <LevelProgressBar
-                  currentLevel={levelStats.currentLevel}
-                  followers={levelStats.totalFollowers}
-                  showDetails={true}
-                />
-              </div>
-            )}
           </div>
         </div>
       </div>

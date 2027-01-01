@@ -42,20 +42,20 @@ export const LevelProgressBar: React.FC<LevelProgressBarProps> = ({
   }
 
   return (
-    <Card className="p-4">
+    <Card className="border-border bg-card p-4">
       <div className="space-y-3">
         {/* Header */}
         <div className="flex items-center justify-between">
-          <div className="text-sm font-semibold text-gray-700">
+          <div className="text-sm font-semibold text-foreground">
             Level {currentLevel} → Level {currentLevel + 1}
           </div>
-          <div className="text-xs text-gray-500">
+          <div className="text-xs text-muted-foreground">
             {progress.toFixed(0)}% complete
           </div>
         </div>
 
         {/* Progress Bar */}
-        <div className="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
+        <div className="w-full bg-secondary rounded-full h-3 overflow-hidden">
           <div
             className="bg-gradient-to-r from-[#0866ff] to-[#0866ff] h-full rounded-full transition-all duration-500"
             style={{ width: `${progress}%` }}
@@ -66,21 +66,21 @@ export const LevelProgressBar: React.FC<LevelProgressBarProps> = ({
         {showDetails && (
           <div className="grid grid-cols-3 gap-2 text-xs">
             <div className="text-center">
-              <div className="text-gray-600">Current</div>
-              <div className="font-semibold text-gray-900">
+              <div className="text-muted-foreground">Current</div>
+              <div className="font-semibold text-foreground">
                 {formatFollowers(followers)}
               </div>
             </div>
             <div className="text-center">
-              <div className="text-gray-600">Until Next</div>
+              <div className="text-muted-foreground">Until Next</div>
               <div className="font-semibold text-[#3ea6ff] flex items-center justify-center gap-1">
                 <ChevronUp className="w-3 h-3" />
                 {formatFollowers(followersUntilNextLevel)}
               </div>
             </div>
             <div className="text-center">
-              <div className="text-gray-600">Target</div>
-              <div className="font-semibold text-gray-900">
+              <div className="text-muted-foreground">Target</div>
+              <div className="font-semibold text-foreground">
                 {formatFollowers(nextThreshold)}
               </div>
             </div>

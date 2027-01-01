@@ -46,10 +46,10 @@ export const LevelBadge: React.FC<LevelBadgeProps> = ({
       </Badge>
 
       {showDescription && (
-        <div className="text-xs text-gray-600">
+        <div className="text-xs text-foreground">
           <div className="font-semibold">{description}</div>
           {followers !== undefined && (
-            <div className="text-gray-500">{formatFollowers(followers)} followers</div>
+            <div className="text-muted-foreground">{formatFollowers(followers)} followers</div>
           )}
         </div>
       )}

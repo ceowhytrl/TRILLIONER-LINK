@@ -8,8 +8,6 @@ import { useLocation } from "wouter";
 import { Bell, Lock, Globe, Palette, LogOut, ChevronRight, Zap, Trophy, MailPlus } from "lucide-react";
 import { ModeSelector } from "@/components/ModeSelector";
 import { ModeIndicator } from "@/components/ModeIndicator";
-import { LevelProgressBar } from "@/components/LevelProgressBar";
-import { Leaderboard } from "@/components/Leaderboard";
 import { LivenessVerification } from "@/components/LivenessVerification";
 import { KYCForm } from "@/components/KYCForm";
 import { SocialLinking } from "@/components/SocialLinking";
@@ -35,8 +33,6 @@ export default function Settings() {
   // Queries
   const { data: currentMode, isLoading: modeLoading } =
     trpc.dualMode.getCurrentMode.useQuery();
-  const { data: levelStats, isLoading: levelLoading } =
-    trpc.levels.getLevelStats.useQuery();
 
   // Mutations
   const logoutMutation = trpc.auth.logout.useMutation();
@@ -104,7 +100,7 @@ export default function Settings() {
       {/* Header */}
       <div className="settings-header">
         <h1>Settings</h1>
-        <p>Manage your account, mode, and level</p>
+        <p>Manage your account and mode</p>
       </div>
 
       {/* Account Overview */}
@@ -136,13 +132,6 @@ export default function Settings() {
             Mode
           </button>
           <button
-            className={`tab-button ${activeTab === "level" ? "active" : ""}`}
-            onClick={() => setActiveTab("level")}
-          >
-            <Trophy size={18} />
-            Level
-          </button>
-          <button
             className={`tab-button ${activeTab === "verification" ? "active" : ""}`}
             onClick={() => setActiveTab("verification")}
           >
@@ -155,7 +144,7 @@ export default function Settings() {
       {/* Account Tab */}
       {activeTab === "account" && (
         <>
-          <div className="settings-section"><div className="section-header"><MailPlus size={20} /><div><h2>Invite your circle</h2><p>Share a secure, expiring link with friends.</p></div></div><Button onClick={() => setLocation("/invitations")} className="w-full justify-between bg-[#0866ff] text-white hover:bg-[#0866ff]">Open invitation center<ChevronRight size={18} /></Button><Button onClick={() => setLocation("/profile-rewards")} variant="outline" className="mt-3 w-full justify-between border-border bg-secondary text-[#3ea6ff] hover:bg-secondary">Open profile cosmetics<ChevronRight size={18} /></Button><Button onClick={() => setLocation("/subscription-topics")} variant="outline" className="mt-3 w-full justify-between border-emerald-300/25 bg-emerald-500/10 text-emerald-100 hover:bg-emerald-500/20">Organize subscriptions<ChevronRight size={18} /></Button>{user?.accountMode === "creator" && <Button onClick={() => setLocation("/creator-playlists")} variant="outline" className="mt-3 w-full justify-between border-border bg-secondary text-[#3ea6ff] hover:bg-secondary">Manage creator playlists<ChevronRight size={18} /></Button>}</div>
+          <div className="settings-section"><div className="section-header"><MailPlus size={20} /><div><h2>Invite your circle</h2><p>Share a secure, expiring link with friends.</p></div></div><Button onClick={() => setLocation("/invitations")} className="w-full justify-between bg-[#0866ff] text-white hover:bg-[#0866ff]">Open invitation center<ChevronRight size={18} /></Button><Button onClick={() => setLocation("/profile-rewards")} variant="outline" className="mt-3 w-full justify-between border-border bg-secondary text-[#3ea6ff] hover:bg-secondary">Open profile cosmetics<ChevronRight size={18} /></Button><Button onClick={() => setLocation("/level")} variant="outline" className="mt-3 w-full justify-between border-border bg-secondary text-[#3ea6ff] hover:bg-secondary"><span className="inline-flex items-center gap-2"><Trophy size={18} />Level &amp; rewards</span><ChevronRight size={18} /></Button><Button onClick={() => setLocation("/subscription-topics")} variant="outline" className="mt-3 w-full justify-between border-emerald-300/25 bg-emerald-500/10 text-emerald-100 hover:bg-emerald-500/20">Organize subscriptions<ChevronRight size={18} /></Button>{user?.accountMode === "creator" && <Button onClick={() => setLocation("/creator-playlists")} variant="outline" className="mt-3 w-full justify-between border-border bg-secondary text-[#3ea6ff] hover:bg-secondary">Manage creator playlists<ChevronRight size={18} /></Button>}</div>
 
           {/* Notification Settings */}
           <div className="settings-section">
@@ -433,70 +422,6 @@ export default function Settings() {
         </div>
       )}
 
-      {/* Level Tab */}
-      {activeTab === "level" && (
-        <div className="settings-section">
-          <div className="section-header">
-            <Trophy size={20} />
-            <h2>Your Level</h2>
-          </div>
-
-          {levelLoading ? (
-            <div className="loading">Loading level data...</div>
-          ) : (
-            <>
-              {/* Current Level */}
-              <div className="level-card">
-                <div className="level-header">
-                  <div>
-                    <h3>Current Level</h3>
-                    <p>Keep growing to unlock higher levels and special features</p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Progress Bar */}
-              {levelStats && (
-                <div className="level-progress">
-                  <LevelProgressBar
-                    currentLevel={levelStats.currentLevel}
-                    followers={levelStats.totalFollowers}
-                    showDetails
-                  />
-                </div>
-              )}
-
-              {/* Level Statistics */}
-              {levelStats && (
-                <div className="level-stats-grid">
-                  <Card className="level-stat-card">
-                    <div className="stat-number">{levelStats.currentLevel}</div>
-                    <div className="stat-text">Current Level</div>
-                  </Card>
-
-                  <Card className="level-stat-card">
-                    <div className="stat-number">{levelStats.totalFollowers}</div>
-                    <div className="stat-text">Total Followers</div>
-                  </Card>
-
-                  <Card className="level-stat-card">
-                    <div className="stat-number">
-                      {levelStats.currentLevel === 20 ? "∞" : levelStats.nextLevelThreshold}
-                    </div>
-                    <div className="stat-text">Next Target</div>
-                  </Card>
-                </div>
-              )}
-
-              {/* Leaderboard */}
-              <div className="leaderboard-section">
-                <h3>Top Creators</h3>
-                <Leaderboard limit={10} />
-              </div>
-            </>
-          )}
-        </div>
-      )}
     </div>
   );
 }

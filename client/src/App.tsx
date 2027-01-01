@@ -48,6 +48,7 @@ import { NotificationBell } from "./components/NotificationBell";
 import HandleProfile from "./pages/HandleProfile";
 import Invitations from "./pages/Invitations";
 import ProfileRewards from "./pages/ProfileRewards";
+import Level from "./pages/Level";
 import OfflineVideos from "./pages/OfflineVideos";
 import WatchLater from "./pages/WatchLater";
 import WatchHistory from "./pages/WatchHistory";
@@ -89,6 +90,7 @@ function Router() {
       <Route path="/@/:handle" component={HandleProfile} />
       <Route path="/invitations" component={Invitations} />
       <Route path="/profile-rewards" component={ProfileRewards} />
+      <Route path="/level" component={Level} />
       <Route path="/offline-videos" component={OfflineVideos} />
       <Route path="/watch-later" component={WatchLater} />
       <Route path="/watch-history" component={WatchHistory} />
