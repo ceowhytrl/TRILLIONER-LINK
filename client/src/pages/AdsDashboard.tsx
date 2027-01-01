@@ -15,7 +15,10 @@ export function AdsDashboard() {
     postId: 0,
     budget: "",
     startDate: new Date().toISOString().split("T")[0],
+    phone: "",
+    payMethod: "bkash" as "bkash" | "nagad" | "rocket" | "upay" | "card" | "bank",
   });
+  const initiatePayment = trpc.payment.initiatePayment.useMutation();
 
   const { data: userAds, isLoading: loadingAds, error: adsError } = trpc.ads.getUserAds.useQuery(undefined, {
     enabled: !!user,
@@ -40,18 +43,27 @@ export function AdsDashboard() {
   const handleCreateAd = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
+      if (!/^01[3-9]\d{8}$/.test(formData.phone.trim())) { toast.error("Enter your real mobile number (01XXXXXXXXX) to pay for this boost."); return; }
+      if (!user?.email) { toast.error("Add an email address to your account before paying."); return; }
       await createAdMutation.mutateAsync({
         postId: formData.postId,
         budget: formData.budget,
         startDate: new Date(formData.startDate),
       });
+      const pay = await initiatePayment.mutateAsync({
+        amount: Number(formData.budget), productName: `Boost post #${formData.postId}`,
+        customerName: user.name || "User", customerEmail: user.email,
+        customerPhone: formData.phone.trim(), paymentMethod: formData.payMethod,
+        orderId: `BOOST-${Date.now()}`, currency: "BDT",
+      });
+      if (pay.GatewayPageURL || pay.redirectGatewayURL) { window.location.href = (pay.GatewayPageURL || pay.redirectGatewayURL) as string; return; }
       setFormData({
         postId: 0,
         budget: "",
-        startDate: new Date().toISOString().split("T")[0],
+        startDate: new Date().toISOString().split("T")[0], phone: "", payMethod: "bkash",
       });
-    } catch {
-      // The mutation's onError handler presents the actionable message.
+    } catch (error) {
+      if (error instanceof Error && /gateway|mobile|email/i.test(error.message)) toast.error(error.message);
     }
   };
 
@@ -126,6 +138,19 @@ export function AdsDashboard() {
                   className="bg-secondary border-border text-foreground"
                   required
                 />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-foreground mb-2">Pay for boost with</label>
+                <div className="flex flex-wrap gap-2">
+                  {([["bkash","bKash"],["nagad","Nagad"],["rocket","Rocket"],["upay","Upay"],["card","Card"],["bank","Bank"]] as const).map(([id, name]) => (
+                    <button key={id} type="button" onClick={() => setFormData({ ...formData, payMethod: id })}
+                      className={`rounded-full px-4 py-2 text-sm font-medium ${formData.payMethod === id ? "bg-[#0866ff] text-white" : "bg-secondary text-foreground hover:bg-accent"}`}>{name}</button>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-foreground mb-2">Your mobile number</label>
+                <Input value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} placeholder="01XXXXXXXXX" inputMode="numeric" className="bg-secondary border-border text-foreground" required />
               </div>
               <Button
                 type="submit"

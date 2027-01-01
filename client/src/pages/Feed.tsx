@@ -24,6 +24,7 @@ function PostComments({ postId }: { postId: number }) {
         : (commentsQuery.data ?? []).length === 0 ? <p style={{ opacity: 0.7 }}>No comments yet. Be the first!</p>
         : commentsQuery.data!.map((c) => (
           <div key={c.id} style={{ background: "rgba(127,127,127,0.12)", borderRadius: 10, padding: "8px 12px" }}>
+            <p style={{ margin: 0, fontWeight: 600, fontSize: 13 }}>{c.authorAvatar ? <img src={c.authorAvatar} alt="" style={{ width: 20, height: 20, borderRadius: "50%", verticalAlign: -4, marginRight: 6, objectFit: "cover" }} /> : <span style={{ display: "inline-grid", placeItems: "center", width: 20, height: 20, borderRadius: "50%", background: "#0866ff", color: "#fff", fontSize: 11, verticalAlign: -4, marginRight: 6 }}>{(c.authorName || "?").charAt(0).toUpperCase()}</span>}{c.authorName || (c.authorHandle ? `@${c.authorHandle}` : `User #${c.userId}`)}{c.authorHandle && c.authorName ? <span style={{ opacity: 0.6, fontWeight: 400 }}> @{c.authorHandle}</span> : null}</p>
             <p style={{ margin: 0 }}>{c.content}</p>
             <p style={{ margin: 0, fontSize: 12, opacity: 0.6 }}>{new Date(c.createdAt).toLocaleString()}</p>
           </div>

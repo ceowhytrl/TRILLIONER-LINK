@@ -36,6 +36,7 @@ export default function Marketplace() {
   const [customerName, setCustomerName] = useState(user?.name ?? "");
   const [customerEmail, setCustomerEmail] = useState(user?.email ?? "");
   const [customerPhone, setCustomerPhone] = useState("");
+  const [payMethod, setPayMethod] = useState<"bkash" | "nagad" | "rocket" | "upay" | "card" | "bank">("bkash");
   const [checkoutError, setCheckoutError] = useState<string | null>(null);
   const [cart, setCart] = useState<CartItem<Product>[]>([]);
   const [cartOpen, setCartOpen] = useState(false);
@@ -134,6 +135,7 @@ export default function Marketplace() {
         customerName: customerName.trim(),
         customerEmail: customerEmail.trim(),
         customerPhone: customerPhone.trim(),
+        paymentMethod: payMethod,
         orderId,
         currency: "BDT",
       });
@@ -293,6 +295,11 @@ export default function Marketplace() {
             <input id="marketplace-customer-email" required type="email" value={customerEmail} onChange={(event) => setCustomerEmail(event.target.value)} placeholder="Email" className="w-full rounded border px-3 py-2" />
             <label className="sr-only" htmlFor="marketplace-customer-phone">Phone</label>
             <input id="marketplace-customer-phone" required value={customerPhone} onChange={(event) => setCustomerPhone(event.target.value)} placeholder="Phone" className="w-full rounded border px-3 py-2" />
+            <div className="flex flex-wrap gap-2">
+              {([["bkash","bKash"],["nagad","Nagad"],["rocket","Rocket"],["upay","Upay"],["card","Card"],["bank","Bank"]] as const).map(([id, name]) => (
+                <button key={id} type="button" onClick={() => setPayMethod(id)} className={`rounded-full px-3 py-1.5 text-sm font-medium ${payMethod === id ? "bg-[#0866ff] text-white" : "bg-secondary text-foreground"}`}>{name}</button>
+              ))}
+            </div>
             {checkoutError && <p className="text-sm text-red-600" role="alert">{checkoutError}</p>}
             <button className="checkout-btn" type="submit" disabled={createTransaction.isPending || initiatePayment.isPending}>
               {createTransaction.isPending || initiatePayment.isPending ? "Starting secure checkout…" : "Proceed to secure checkout"}

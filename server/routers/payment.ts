@@ -3,11 +3,15 @@ import { z } from "zod";
 import axios from "axios";
 import { and, desc, eq, inArray } from "drizzle-orm";
 import { getDb } from "../db.js";
-import { marketplaceProducts, marketplaceTransactions } from "../../drizzle/schema.js";
+import { marketplaceProducts, marketplaceTransactions, payoutMethods, withdrawalRequests, users } from "../../drizzle/schema.js";
 
 const SSLCOMMERZ_API_URL = process.env.SSLCOMMERZ_API_URL || "https://sandbox.sslcommerz.com/gwprocess/v4/api.php";
 const SSLCOMMERZ_STORE_ID = process.env.SSLCOMMERZ_STORE_ID || "";
 const SSLCOMMERZ_STORE_PASSWORD = process.env.SSLCOMMERZ_STORE_PASSWORD || "";
+export const BD_MOBILE = /^01[3-9]\d{8}$/;
+const gatewayConfigured = () => Boolean(SSLCOMMERZ_STORE_ID && SSLCOMMERZ_STORE_PASSWORD);
+const GATEWAY_NAMES: Record<string, string> = { bkash: "bkash", nagad: "nagad", rocket: "dbblmobilebanking", upay: "upay", card: "visa,master,amex", bank: "internetbank" };
+const payMethod = z.enum(["bkash", "nagad", "rocket", "upay", "card", "bank"]);
 
 export const paymentRouter = router({
   // Initiate payment
@@ -19,12 +23,14 @@ export const paymentRouter = router({
         productDescription: z.string().optional(),
         customerName: z.string(),
         customerEmail: z.string().email(),
-        customerPhone: z.string(),
+        customerPhone: z.string().regex(BD_MOBILE, "Enter a valid Bangladeshi mobile number (01XXXXXXXXX)"),
+        paymentMethod: payMethod.optional(),
         orderId: z.string(),
         currency: z.string().default("BDT"),
       })
     )
     .mutation(async ({ input, ctx }) => {
+      if (!gatewayConfigured()) throw new Error("Payment gateway not connected yet. Please try again later.");
       try {
         const paymentData = {
           store_id: SSLCOMMERZ_STORE_ID,
@@ -49,7 +55,7 @@ export const paymentRouter = router({
           product_name: input.productName,
           product_category: "Digital",
           product_profile: "digital-goods",
-          multi_card_name: "",
+          multi_card_name: input.paymentMethod ? GATEWAY_NAMES[input.paymentMethod] : "",
           value_a: ctx.user.id.toString(),
           value_b: input.orderId,
           value_c: input.productName,
@@ -70,7 +76,7 @@ export const paymentRouter = router({
         };
       } catch (error) {
         console.error("Payment initiation error:", error);
-        throw new Error("Failed to initiate payment");
+        throw new Error(error instanceof Error && error.message ? error.message : "Failed to initiate payment");
       }
     }),
 
@@ -230,9 +236,12 @@ export const paymentRouter = router({
         planName: z.string(),
         amount: z.number(),
         billingCycle: z.enum(["monthly", "yearly"]),
+        customerPhone: z.string().regex(BD_MOBILE, "Enter a valid Bangladeshi mobile number (01XXXXXXXXX)"),
+        paymentMethod: payMethod.optional(),
       })
     )
     .mutation(async ({ input, ctx }: any) => {
+      if (!gatewayConfigured()) throw new Error("Payment gateway not connected yet. Please try again later.");
       try {
         const orderId = `SUB-${ctx.user.id}-${Date.now()}`;
 
@@ -249,6 +258,8 @@ export const paymentRouter = router({
           product_name: input.planName,
           product_category: "Subscription",
           product_profile: "subscription",
+          cus_phone: input.customerPhone,
+          multi_card_name: input.paymentMethod ? GATEWAY_NAMES[input.paymentMethod] : "",
           recurring: "1",
           recurring_interval: input.billingCycle === "monthly" ? "1" : "12",
           recurring_interval_type: input.billingCycle === "monthly" ? "month" : "year",
@@ -290,4 +301,89 @@ export const paymentRouter = router({
         throw new Error("Failed to cancel subscription");
       }
     }),
+
+  // ---- Creator payout methods (bKash/Nagad/Rocket/Upay/Bank/Card-last4) ----
+  listPayoutMethods: protectedProcedure.query(async ({ ctx }) => {
+    const db = await getDb(); if (!db) throw new Error("Database not available");
+    return db.select().from(payoutMethods).where(eq(payoutMethods.userId, ctx.user.id)).orderBy(desc(payoutMethods.isDefault), desc(payoutMethods.createdAt));
+  }),
+  addPayoutMethod: protectedProcedure
+    .input(z.object({
+      method: z.enum(["bkash", "nagad", "rocket", "upay", "bank", "card"]),
+      accountName: z.string().trim().min(2).max(120),
+      mobileNumber: z.string().regex(BD_MOBILE, "Enter a valid Bangladeshi mobile number (01XXXXXXXXX)").optional(),
+      bankName: z.string().trim().min(2).max(120).optional(),
+      branchName: z.string().trim().max(120).optional(),
+      accountNumber: z.string().trim().min(5).max(40).optional(),
+      routingNumber: z.string().trim().max(20).optional(),
+      cardLast4: z.string().regex(/^\d{4}$/, "Enter only the last 4 digits of the card").optional(),
+      isDefault: z.boolean().default(false),
+    }))
+    .mutation(async ({ input, ctx }) => {
+      const mobile = ["bkash", "nagad", "rocket", "upay"].includes(input.method);
+      if (mobile && !input.mobileNumber) throw new Error("Mobile number is required for this payout method");
+      if (input.method === "bank" && (!input.bankName || !input.accountNumber)) throw new Error("Bank name and account number are required");
+      if (input.method === "card" && !input.cardLast4) throw new Error("Card last 4 digits are required (never enter the full card number)");
+      const db = await getDb(); if (!db) throw new Error("Database not available");
+      const existing = await db.select({ id: payoutMethods.id }).from(payoutMethods).where(eq(payoutMethods.userId, ctx.user.id)).limit(1);
+      const makeDefault = input.isDefault || existing.length === 0;
+      if (makeDefault) await db.update(payoutMethods).set({ isDefault: false }).where(eq(payoutMethods.userId, ctx.user.id));
+      const [res]: any = await db.insert(payoutMethods).values({
+        userId: ctx.user.id, method: input.method, accountName: input.accountName,
+        mobileNumber: mobile ? input.mobileNumber : null,
+        bankName: input.method === "bank" || input.method === "card" ? input.bankName ?? null : null,
+        branchName: input.method === "bank" ? input.branchName ?? null : null,
+        accountNumber: input.method === "bank" ? input.accountNumber : null,
+        routingNumber: input.method === "bank" ? input.routingNumber ?? null : null,
+        cardLast4: input.method === "card" ? input.cardLast4 : null,
+        isDefault: makeDefault,
+      });
+      return { success: true, id: res?.insertId as number | undefined };
+    }),
+  updatePayoutMethod: protectedProcedure
+    .input(z.object({
+      id: z.number().int().positive(),
+      accountName: z.string().trim().min(2).max(120).optional(),
+      mobileNumber: z.string().regex(BD_MOBILE, "Enter a valid Bangladeshi mobile number (01XXXXXXXXX)").optional(),
+      bankName: z.string().trim().max(120).optional(), branchName: z.string().trim().max(120).optional(),
+      accountNumber: z.string().trim().max(40).optional(), routingNumber: z.string().trim().max(20).optional(),
+      cardLast4: z.string().regex(/^\d{4}$/).optional(), isDefault: z.boolean().optional(),
+    }))
+    .mutation(async ({ input, ctx }) => {
+      const db = await getDb(); if (!db) throw new Error("Database not available");
+      const { id, isDefault, ...fields } = input;
+      if (isDefault) await db.update(payoutMethods).set({ isDefault: false }).where(eq(payoutMethods.userId, ctx.user.id));
+      await db.update(payoutMethods).set({ ...fields, ...(isDefault !== undefined ? { isDefault } : {}) })
+        .where(and(eq(payoutMethods.id, id), eq(payoutMethods.userId, ctx.user.id)));
+      return { success: true };
+    }),
+  deletePayoutMethod: protectedProcedure
+    .input(z.object({ id: z.number().int().positive() }))
+    .mutation(async ({ input, ctx }) => {
+      const db = await getDb(); if (!db) throw new Error("Database not available");
+      const used = await db.select({ id: withdrawalRequests.id }).from(withdrawalRequests)
+        .where(and(eq(withdrawalRequests.payoutMethodId, input.id), eq(withdrawalRequests.userId, ctx.user.id))).limit(1);
+      if (used.length) throw new Error("This payout method has withdrawal requests and cannot be deleted");
+      await db.delete(payoutMethods).where(and(eq(payoutMethods.id, input.id), eq(payoutMethods.userId, ctx.user.id)));
+      return { success: true };
+    }),
+  requestWithdrawal: protectedProcedure
+    .input(z.object({ payoutMethodId: z.number().int().positive(), amount: z.number().positive().max(10000000) }))
+    .mutation(async ({ input, ctx }) => {
+      const db = await getDb(); if (!db) throw new Error("Database not available");
+      const method = (await db.select().from(payoutMethods)
+        .where(and(eq(payoutMethods.id, input.payoutMethodId), eq(payoutMethods.userId, ctx.user.id))).limit(1))[0];
+      if (!method) throw new Error("Payout method not found");
+      const me = (await db.select({ kycVerified: users.kycVerified, livenessVerified: users.livenessVerified }).from(users).where(eq(users.id, ctx.user.id)).limit(1))[0];
+      const [res]: any = await db.insert(withdrawalRequests).values({
+        userId: ctx.user.id, payoutMethodId: input.payoutMethodId,
+        amountMinor: Math.round(input.amount * 100), currency: "BDT", status: "pending",
+        note: me?.kycVerified && me?.livenessVerified ? null : "KYC/verification incomplete — review required before payout",
+      });
+      return { success: true, id: res?.insertId as number | undefined, status: "pending" as const, message: "Withdrawal request received. Status: Pending review — money has not been sent yet." };
+    }),
+  listWithdrawals: protectedProcedure.query(async ({ ctx }) => {
+    const db = await getDb(); if (!db) throw new Error("Database not available");
+    return db.select().from(withdrawalRequests).where(eq(withdrawalRequests.userId, ctx.user.id)).orderBy(desc(withdrawalRequests.createdAt)).limit(50);
+  }),
 });

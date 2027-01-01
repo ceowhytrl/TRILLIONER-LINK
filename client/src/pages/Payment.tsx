@@ -4,6 +4,8 @@ import { Button } from "@/components/ui/button";
 import { useLocation } from "wouter";
 import { CreditCard, Zap, Crown, Gift } from "lucide-react";
 import { toast } from "sonner";
+import { trpc } from "@/lib/trpc";
+import PayoutMethods from "@/components/PayoutMethods";
 import "./Payment.css";
 
 export default function Payment() {
@@ -11,6 +13,9 @@ export default function Payment() {
   const [, setLocation] = useLocation();
   const [selectedPlan, setSelectedPlan] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [phone, setPhone] = useState("");
+  const [payMethod, setPayMethod] = useState<"bkash" | "nagad" | "rocket" | "upay" | "card" | "bank">("bkash");
+  const initiate = trpc.payment.initiatePayment.useMutation();
 
   if (!isAuthenticated) {
     return (
@@ -71,38 +76,21 @@ export default function Payment() {
   ];
 
   const handlePayment = async (planId: string, price: number) => {
-    if (!user?.email) {
-      toast.error("Add an email address to your account before making a payment.");
-      return;
-    }
+    if (!user?.email) { toast.error("Add an email address to your account before making a payment."); return; }
+    if (!/^01[3-9]\d{8}$/.test(phone.trim())) { toast.error("Enter your real mobile number (01XXXXXXXXX) to continue."); return; }
     setLoading(true);
     try {
-      // Call payment API
-      const response = await fetch("/api/trpc/payment.initiatePayment", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          amount: price,
-          productName: `${planId.toUpperCase()} Plan`,
-          customerName: user?.name || "User",
-          customerEmail: user.email,
-          customerPhone: "01700000000",
-          orderId: `ORDER-${Date.now()}`,
-        }),
+      const data = await initiate.mutateAsync({
+        amount: price, productName: `${planId.toUpperCase()} Plan`,
+        customerName: user?.name || "User", customerEmail: user.email,
+        customerPhone: phone.trim(), paymentMethod: payMethod,
+        orderId: `ORDER-${Date.now()}`, currency: "BDT",
       });
-
-      const data = await response.json();
-      if (data.redirectGatewayURL) {
-        window.location.href = data.redirectGatewayURL;
-      }
+      if (data.GatewayPageURL || data.redirectGatewayURL) window.location.href = (data.GatewayPageURL || data.redirectGatewayURL) as string;
+      else toast.error("Payment gateway did not return a checkout page.");
     } catch (error) {
-      console.error("Payment error:", error);
-      toast.error("Payment initiation failed. Please try again.");
-    } finally {
-      setLoading(false);
-    }
+      toast.error(error instanceof Error ? error.message : "Payment initiation failed. Please try again.");
+    } finally { setLoading(false); }
   };
 
   return (
@@ -111,6 +99,21 @@ export default function Payment() {
       <div className="payment-header">
         <h1>Choose Your Plan</h1>
         <p>Upgrade to unlock premium features</p>
+      </div>
+
+      <div className="mx-auto mb-6 max-w-xl rounded-2xl border border-border bg-card p-5 text-left text-foreground">
+        <h2 className="font-semibold">Pay with</h2>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {([["bkash","bKash"],["nagad","Nagad"],["rocket","Rocket"],["upay","Upay"],["card","Card"],["bank","Bank"]] as const).map(([id, name]) => (
+            <button key={id} type="button" onClick={() => setPayMethod(id)}
+              className={`rounded-full px-4 py-2 text-sm font-medium ${payMethod === id ? "bg-[#0866ff] text-white" : "bg-secondary text-foreground hover:bg-accent"}`}>{name}</button>
+          ))}
+        </div>
+        <label className="mt-4 block text-sm text-muted-foreground">Your mobile number
+          <input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="01XXXXXXXXX" inputMode="numeric" pattern="01[3-9][0-9]{8}"
+            className="mt-1 w-full rounded-xl border border-border bg-muted px-3 py-2.5 text-foreground outline-none focus:border-[#0866ff]" />
+        </label>
+        <p className="mt-2 text-xs text-muted-foreground">You will finish payment on the secure SSLCommerz page with your chosen method.</p>
       </div>
 
       {/* Plans Grid */}
@@ -181,6 +184,8 @@ export default function Payment() {
           </div>
         </div>
       </div>
+
+      <div className="mx-auto my-8 max-w-3xl text-left"><PayoutMethods /></div>
 
       {/* FAQ */}
       <div className="faq-section">

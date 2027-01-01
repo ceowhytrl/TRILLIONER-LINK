@@ -91,6 +91,38 @@ export const marketplaceTransactions = mysqlTable("marketplaceTransactions", {
 });
 
 export type MarketplaceTransaction = typeof marketplaceTransactions.$inferSelect;
+
+/** Creator payout destinations. Card rows store last4 only — never full number/CVV. */
+export const payoutMethods = mysqlTable("payoutMethods", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull().references(() => users.id, { onDelete: "cascade" }),
+  method: mysqlEnum("method", ["bkash", "nagad", "rocket", "upay", "bank", "card"]).notNull(),
+  accountName: varchar("accountName", { length: 120 }).notNull(),
+  mobileNumber: varchar("mobileNumber", { length: 20 }),
+  bankName: varchar("bankName", { length: 120 }),
+  branchName: varchar("branchName", { length: 120 }),
+  accountNumber: varchar("accountNumber", { length: 40 }),
+  routingNumber: varchar("routingNumber", { length: 20 }),
+  cardLast4: varchar("cardLast4", { length: 4 }),
+  isDefault: boolean("isDefault").default(false).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+export type PayoutMethod = typeof payoutMethods.$inferSelect;
+
+/** Creator withdrawal requests. Status stays pending until manually reviewed/paid. */
+export const withdrawalRequests = mysqlTable("withdrawalRequests", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull().references(() => users.id, { onDelete: "cascade" }),
+  payoutMethodId: int("payoutMethodId").notNull().references(() => payoutMethods.id),
+  amountMinor: int("amountMinor").notNull(),
+  currency: varchar("currency", { length: 3 }).default("BDT").notNull(),
+  status: mysqlEnum("status", ["pending", "approved", "paid", "rejected"]).default("pending").notNull(),
+  note: varchar("note", { length: 255 }),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+export type WithdrawalRequest = typeof withdrawalRequests.$inferSelect;
 export type InsertMarketplaceTransaction = typeof marketplaceTransactions.$inferInsert;
 
 /** Public marketplace product/listing catalog. Product media is referenced by URL; bytes stay in object storage. */
