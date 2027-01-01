@@ -242,19 +242,19 @@ export default function Profile() {
           className={`tab ${activeTab === 'posts' ? 'active' : ''}`}
           onClick={() => setActiveTab('posts')}
         >
-          📸 Posts
+          Posts
         </button>
         <button 
           className={`tab ${activeTab === 'videos' ? 'active' : ''}`}
           onClick={() => setActiveTab('videos')}
         >
-          🎬 Videos
+          Videos
         </button>
         <button 
           className={`tab ${activeTab === 'saved' ? 'active' : ''}`}
           onClick={() => setActiveTab('saved')}
         >
-          🔖 Saved
+          Saved
         </button>
       </div>
 

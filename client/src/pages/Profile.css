@@ -177,12 +177,12 @@
 }
 
 .tab {
-  padding: 16px 24px;
+  padding: 16px 28px;
   background: none;
   border: none;
   color: var(--muted-foreground);
   cursor: pointer;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 600;
   position: relative;
   transition: all 0.3s ease;

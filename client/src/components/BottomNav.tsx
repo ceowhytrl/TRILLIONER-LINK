@@ -26,11 +26,11 @@ export default function BottomNav() {
       type="button"
       aria-label={label}
       onClick={() => go(path)}
-      className={`flex min-w-0 flex-1 flex-col items-center gap-0.5 py-2.5 text-xs font-medium ${
+      className={`flex min-w-0 flex-1 flex-col items-center gap-1 py-3 text-sm font-medium ${
         location === path ? "text-[#0866ff]" : "text-muted-foreground"
       }`}
     >
-      <Icon className="h-7 w-7 shrink-0" />
+      <Icon className="h-8 w-8 shrink-0" />
       <span className="max-w-full truncate">{label}</span>
     </button>
   );
@@ -40,7 +40,7 @@ export default function BottomNav() {
       {/* Spacer so page content can scroll clear of the fixed nav and
           the raised center "+" button, including the home-indicator
           safe area. */}
-      <div className="h-[calc(7rem+env(safe-area-inset-bottom))]" aria-hidden="true" />
+      <div className="h-[calc(8rem+env(safe-area-inset-bottom))]" aria-hidden="true" />
       {sheetOpen && (
         <div className="fixed inset-0 z-[70] bg-black/50" onClick={() => setSheetOpen(false)}>
           <div
@@ -77,7 +77,7 @@ export default function BottomNav() {
         aria-label="Main"
         className="fixed inset-x-0 bottom-0 z-[60] border-t border-border bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur"
       >
-        <div className="mx-auto flex w-full min-w-0 max-w-md items-end px-2">
+        <div className="mx-auto flex w-full min-w-0 max-w-xl items-end px-1">
           {item("/feed", "Home", Home)}
           {item("/shorts", "Reels", Clapperboard)}
           <div className="flex min-w-0 flex-1 shrink-0 justify-center pb-2">
@@ -85,9 +85,9 @@ export default function BottomNav() {
               type="button"
               aria-label="Create"
               onClick={() => setSheetOpen(true)}
-              className="grid h-16 w-16 -translate-y-4 place-items-center rounded-full bg-[#0866ff] text-white shadow-lg shadow-blue-500/40 transition hover:bg-[#0756d6] active:scale-95"
+              className="grid h-[4.5rem] w-[4.5rem] -translate-y-4 place-items-center rounded-full bg-[#0866ff] text-white shadow-lg shadow-blue-500/40 transition hover:bg-[#0756d6] active:scale-95"
             >
-              <Plus className="h-9 w-9" />
+              <Plus className="h-10 w-10" />
             </button>
           </div>
           {item("/messages", "Messages", MessageCircle)}
@@ -95,11 +95,11 @@ export default function BottomNav() {
             type="button"
             aria-label="Profile"
             onClick={() => go("/profile")}
-            className={`flex min-w-0 flex-1 flex-col items-center gap-0.5 py-2.5 text-xs font-medium ${
+            className={`flex min-w-0 flex-1 flex-col items-center gap-1 py-3 text-sm font-medium ${
               location === "/profile" ? "text-[#0866ff]" : "text-muted-foreground"
             }`}
           >
-            <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#0866ff] text-xs font-bold text-white">
+            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#0866ff] text-sm font-bold text-white">
               {(user.name || user.email || "T").trim().charAt(0).toUpperCase()}
             </span>
             <span className="max-w-full truncate">Profile</span>
