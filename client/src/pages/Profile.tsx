@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Heart, MessageCircle, Share2, Settings, Edit2, UserPlus, UserCheck, ShieldCheck } from 'lucide-react';
+import { Heart, MessageCircle, Share2, Settings, Edit2, UserPlus, UserCheck, ShieldCheck, Download, Clock3, History } from 'lucide-react';
 import { LevelBadge } from '@/components/LevelBadge';
 import { LevelProgressBar } from '@/components/LevelProgressBar';
 import { ModeIndicator } from '@/components/ModeIndicator';
@@ -134,6 +134,11 @@ export default function Profile() {
               </button>
             </div>
             
+            <div className="mt-4 grid gap-1 text-left">
+              <button type="button" onClick={() => setLocation("/offline-videos")} className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium hover:bg-white/10"><Download size={20} /> Downloads<span className="ml-auto text-xs text-slate-400">Offline videos</span></button>
+              <button type="button" onClick={() => setLocation("/watch-later")} className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium hover:bg-white/10"><Clock3 size={20} /> Watch Later</button>
+            </div>
+
             {currentMode?.currentMode === "social" && <div className="mt-4 rounded-xl border border-purple-300/20 bg-purple-500/5 p-3"><p className="text-xs font-semibold uppercase tracking-wider text-purple-200">Followers</p><div className="mt-2 flex flex-wrap gap-2">{followersPreview?.followers.map((person) => <span key={person.id} className="rounded-full bg-white/10 px-2.5 py-1 text-xs text-slate-200">{person.name || "Community member"}</span>)}{followersPreview?.followers.length === 0 && <span className="text-xs text-slate-400">Your follower list will appear here.</span>}</div></div>}
             {currentMode?.currentMode === "creator" && <div className="mt-4 rounded-xl border border-rose-300/20 bg-rose-500/5 p-3"><p className="text-xs font-semibold uppercase tracking-wider text-rose-200">Subscribers</p><div className="mt-2 flex flex-wrap gap-2">{subscribersPreview?.subscribers.map((person) => <span key={person.id} className="rounded-full bg-white/10 px-2.5 py-1 text-xs text-slate-200">{person.name || "Subscriber"}</span>)}{subscribersPreview?.subscribers.length === 0 && <span className="text-xs text-slate-400">Your subscriber list will appear here.</span>}</div></div>}
 
