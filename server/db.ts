@@ -1,5 +1,6 @@
 import { eq, and, desc, sql, gte, lte } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
+import mysql from "mysql2/promise";
 import { 
   InsertUser, users, posts, messages, conversations, likes, follows, 
   videos, stories, comments, notifications, hashtags, postHashtags,
@@ -12,7 +13,20 @@ let _db: ReturnType<typeof drizzle> | null = null;
 export async function getDb() {
   if (!_db && process.env.DATABASE_URL) {
     try {
-      _db = drizzle(process.env.DATABASE_URL);
+      const url = process.env.DATABASE_URL;
+      // TiDB Cloud serverless clusters reject insecure connections
+      // ("Connections using insecure transport are prohibited"), so the
+      // MySQL client must connect over TLS. Enable SSL automatically for
+      // TiDB Cloud hosts, or when DATABASE_SSL=true is set explicitly.
+      const needsSsl =
+        process.env.DATABASE_SSL === "true" || url.includes("tidbcloud.com");
+      const pool = mysql.createPool({
+        uri: url,
+        ...(needsSsl
+          ? { ssl: { minVersion: "TLSv1.2", rejectUnauthorized: true } }
+          : {}),
+      });
+      _db = drizzle(pool);
     } catch (error) {
       console.warn("[Database] Failed to connect:", error);
       _db = null;

@@ -74,7 +74,8 @@ const getAuthErrorMessage = (error: unknown, fallback: string) => {
   if (/auth\/popup-blocked/i.test(raw)) return "Your browser blocked the Google sign-in popup. Allow popups for TRILLIONER LINK and try again.";
   if (/auth\/unauthorized-domain/i.test(raw)) return "This website domain is not authorized in Firebase. Add the Vercel domain under Firebase Authentication → Settings → Authorized domains.";
   if (/auth\/operation-not-allowed/i.test(raw)) return "Google sign-in is not enabled in Firebase Authentication. Enable the Google provider and try again.";
-  return raw || fallback;
+  // Never show raw server/database errors to users.
+  return fallback;
 };
 
 // Loading Spinner Component

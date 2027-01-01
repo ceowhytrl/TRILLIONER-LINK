@@ -65,7 +65,12 @@ export const appRouter = router({
         const decoded = await verifyFirebaseIdToken(input.idToken);
         const openId = `firebase:${decoded.uid}`;
         const name = decoded.name ?? decoded.email?.split("@")[0] ?? "TRILLIONER LINK member";
-        await upsertUser({ openId, name, email: decoded.email ?? null, loginMethod: decoded.firebase?.sign_in_provider ?? "firebase", lastSignedIn: new Date() });
+        try {
+          await upsertUser({ openId, name, email: decoded.email ?? null, loginMethod: decoded.firebase?.sign_in_provider ?? "firebase", lastSignedIn: new Date() });
+        } catch (error) {
+          console.error("[Auth] Failed to save user after Firebase sign-in:", error);
+          throw new Error("Sign-in failed. Please try again in a moment.");
+        }
         const sessionToken = await sdk.signSession({ openId, appId: "firebase", name });
         ctx.res.cookie(COOKIE_NAME, sessionToken, { ...getSessionCookieOptions(ctx.req), maxAge: ONE_YEAR_MS });
         return { success: true } as const;
