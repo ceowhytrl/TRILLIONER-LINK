@@ -1,4 +1,4 @@
-const SHELL_CACHE = "trillioner-link-shell-v4";
+const SHELL_CACHE = "trillioner-link-shell-v5";
 const SHELL_ROUTES = ["/", "/videos", "/shorts", "/offline-videos", "/manifest.webmanifest", "/icon.svg"];
 
 self.addEventListener("install", (event) => {
@@ -17,11 +17,26 @@ self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   const requestUrl = new URL(event.request.url);
   if (requestUrl.origin !== self.location.origin) return;
+
+  // Pages/HTML: network first so a new deploy shows immediately;
+  // the cached shell is only an offline fallback.
+  if (event.request.mode === "navigate" || requestUrl.pathname === "/" || !requestUrl.pathname.includes(".")) {
+    event.respondWith(fetch(event.request).then((response) => {
+      if (response.ok) {
+        const copy = response.clone();
+        void caches.open(SHELL_CACHE).then((cache) => cache.put("/", copy));
+      }
+      return response;
+    }).catch(() => caches.match("/")));
+    return;
+  }
+
+  // Hashed build assets and static files: cache first.
   event.respondWith(caches.match(event.request).then((cached) => cached ?? fetch(event.request).then((response) => {
     if (response.ok && (requestUrl.pathname.startsWith("/assets/") || SHELL_ROUTES.includes(requestUrl.pathname))) {
       const copy = response.clone();
       void caches.open(SHELL_CACHE).then((cache) => cache.put(event.request, copy));
     }
     return response;
-  }).catch(() => requestUrl.pathname.startsWith("/playlist/") || requestUrl.pathname.startsWith("/offline-videos") || requestUrl.pathname.startsWith("/videos") || requestUrl.pathname.startsWith("/shorts") ? caches.match("/") : Response.error())));
+  })));
 });
