@@ -112,8 +112,11 @@ export default function LiveStreaming() {
             <div className="stream-details">
               <div className="stream-header">
                 <div className="creator-info">
+                  {selectedStream.creatorAvatar && (
+                    <img src={selectedStream.creatorAvatar} alt="" style={{ width: 40, height: 40, objectFit: "cover", borderRadius: "50%", marginRight: 10 }} />
+                  )}
                   <div>
-                    <h3>{selectedStream.creatorName || `User #${selectedStream.userId}`}</h3>
+                    <h3>{selectedStream.creatorName || (selectedStream.creatorHandle ? `@${selectedStream.creatorHandle}` : `User #${selectedStream.userId}`)}</h3>
                     <p>{selectedStream.viewerCount ?? 0} viewers</p>
                   </div>
                 </div>
@@ -138,7 +141,10 @@ export default function LiveStreaming() {
               : chatQuery.data!.messages.map((msg) => (
                 <div key={msg.id} className="chat-message">
                   <div className="message-content">
-                    <span className="username">{msg.username || (msg.userId ? `User #${msg.userId}` : "Viewer")}</span>
+                    <span className="username">
+                      {msg.senderAvatar && <img src={msg.senderAvatar} alt="" style={{ width: 20, height: 20, objectFit: "cover", borderRadius: "50%", verticalAlign: "middle", marginRight: 6 }} />}
+                      {msg.senderName || msg.username || (msg.senderHandle ? `@${msg.senderHandle}` : msg.userId ? `User #${msg.userId}` : "Viewer")}
+                    </span>
                     <p>{msg.message}</p>
                   </div>
                 </div>
@@ -166,7 +172,10 @@ export default function LiveStreaming() {
                 </div>
                 <div className="stream-info-card">
                   <h4>{stream.title}</h4>
-                  <p className="creator-name">{stream.creatorName || `User #${stream.userId}`}</p>
+                  <p className="creator-name">
+                    {stream.creatorAvatar && <img src={stream.creatorAvatar} alt="" style={{ width: 20, height: 20, objectFit: "cover", borderRadius: "50%", verticalAlign: "middle", marginRight: 6 }} />}
+                    {stream.creatorName || (stream.creatorHandle ? `@${stream.creatorHandle}` : `User #${stream.userId}`)}
+                  </p>
                 </div>
               </div>
             ))}

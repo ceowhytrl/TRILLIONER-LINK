@@ -41,12 +41,12 @@ export default function Explore() {
 
   if (!isAuthenticated) {
     return (
-      <div className="explore-container">
-        <div className="loading">
-          <p>Please log in to explore</p>
-          <Button onClick={() => setLocation("/signup")} className="mt-4">
-            Sign In
-          </Button>
+      <div className="explore-container flex items-center justify-center bg-background px-4 text-foreground" style={{ paddingBottom: 0 }}>
+        <div className="w-full max-w-sm rounded-3xl border border-border bg-card p-8 text-center shadow-sm">
+          <p className="whitespace-nowrap text-xl font-extrabold tracking-tight sm:text-2xl">TRILLIONER<span className="text-[#0866ff]"> LINK</span></p>
+          <h1 className="mt-6 text-lg font-semibold">Discover people and ideas</h1>
+          <p className="mt-2 text-sm text-muted-foreground">Sign in to explore trending topics, find creators, and see what everyone is talking about.</p>
+          <Button onClick={() => setLocation("/login")} className="mt-6 w-full">Sign in</Button>
         </div>
       </div>
     );

@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
 import { trpc } from "@/lib/trpc";
+import { toast } from "sonner";
 
 export function SoundLibrary() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -30,10 +31,10 @@ export function SoundLibrary() {
         { soundId },
         {
           onSuccess: () => {
-            alert("Sound added to your library!");
+            toast.success("Sound added to your library!");
           },
           onError: (error) => {
-            alert(`Error: ${error.message}`);
+            toast.error(error.message);
           },
         }
       );

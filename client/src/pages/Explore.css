@@ -45,7 +45,7 @@
 .search-btn {
   background: linear-gradient(135deg, #3ea6ff 0%, #0866ff 100%);
   border: none;
-  color: #000;
+  color: #fff;
   width: 44px;
   height: 44px;
   border-radius: 50%;
@@ -246,7 +246,7 @@
 /* Follow Button */
 .follow-btn {
   background: linear-gradient(135deg, #3ea6ff 0%, #0866ff 100%);
-  color: #000;
+  color: #fff;
   border: none;
   padding: 8px 16px;
   border-radius: 6px;

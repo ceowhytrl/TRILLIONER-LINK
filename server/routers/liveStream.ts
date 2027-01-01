@@ -31,14 +31,14 @@ export const liveStreamRouter = router({
 
   getActiveLiveStreams: publicProcedure.input(pageInput).query(async ({ input }) => {
     const db = await getRequiredDb();
-    const streams = await db.select({ id: liveStreams.streamId, userId: liveStreams.creatorId, title: liveStreams.title, description: liveStreams.description, thumbnail: liveStreams.thumbnail, viewerCount: liveStreams.viewerCount, startedAt: liveStreams.startedAt, hlsUrl: liveStreams.hlsUrl, status: liveStreams.status, creatorName: users.name }).from(liveStreams).leftJoin(users, eq(liveStreams.creatorId, users.id)).where(and(eq(liveStreams.isPublic, true), eq(liveStreams.status, "live"))).orderBy(desc(liveStreams.startedAt)).limit(input.limit).offset(input.offset);
+    const streams = await db.select({ id: liveStreams.streamId, userId: liveStreams.creatorId, title: liveStreams.title, description: liveStreams.description, thumbnail: liveStreams.thumbnail, viewerCount: liveStreams.viewerCount, startedAt: liveStreams.startedAt, hlsUrl: liveStreams.hlsUrl, status: liveStreams.status, creatorName: users.name, creatorHandle: users.handle, creatorAvatar: users.profileImage }).from(liveStreams).leftJoin(users, eq(liveStreams.creatorId, users.id)).where(and(eq(liveStreams.isPublic, true), eq(liveStreams.status, "live"))).orderBy(desc(liveStreams.startedAt)).limit(input.limit).offset(input.offset);
     const totalRows = await db.select({ id: liveStreams.id }).from(liveStreams).where(and(eq(liveStreams.isPublic, true), eq(liveStreams.status, "live")));
     return { streams, total: totalRows.length };
   }),
 
   getStreamDetails: publicProcedure.input(streamIdInput).query(async ({ input }) => {
     const db = await getRequiredDb();
-    const [stream] = await db.select({ id: liveStreams.streamId, userId: liveStreams.creatorId, title: liveStreams.title, description: liveStreams.description, thumbnail: liveStreams.thumbnail, viewerCount: liveStreams.viewerCount, startedAt: liveStreams.startedAt, endedAt: liveStreams.endedAt, hlsUrl: liveStreams.hlsUrl, status: liveStreams.status, creatorName: users.name }).from(liveStreams).leftJoin(users, eq(liveStreams.creatorId, users.id)).where(eq(liveStreams.streamId, input.streamId)).limit(1);
+    const [stream] = await db.select({ id: liveStreams.streamId, userId: liveStreams.creatorId, title: liveStreams.title, description: liveStreams.description, thumbnail: liveStreams.thumbnail, viewerCount: liveStreams.viewerCount, startedAt: liveStreams.startedAt, endedAt: liveStreams.endedAt, hlsUrl: liveStreams.hlsUrl, status: liveStreams.status, creatorName: users.name, creatorHandle: users.handle, creatorAvatar: users.profileImage }).from(liveStreams).leftJoin(users, eq(liveStreams.creatorId, users.id)).where(eq(liveStreams.streamId, input.streamId)).limit(1);
     if (!stream) throw new TRPCError({ code: "NOT_FOUND", message: "Live stream not found." });
     return stream;
   }),
@@ -68,7 +68,7 @@ export const liveStreamRouter = router({
 
   getStreamChatMessages: publicProcedure.input(streamIdInput.merge(pageInput)).query(async ({ input }) => {
     const db = await getRequiredDb();
-    const messages = await db.select({ id: streamChatMessages.id, streamId: streamChatMessages.streamId, userId: streamChatMessages.userId, username: streamChatMessages.username, message: streamChatMessages.message, createdAt: streamChatMessages.createdAt }).from(streamChatMessages).where(eq(streamChatMessages.streamId, input.streamId)).orderBy(desc(streamChatMessages.createdAt)).limit(input.limit).offset(input.offset);
+    const messages = await db.select({ id: streamChatMessages.id, streamId: streamChatMessages.streamId, userId: streamChatMessages.userId, username: streamChatMessages.username, senderName: users.name, senderHandle: users.handle, senderAvatar: users.profileImage, message: streamChatMessages.message, createdAt: streamChatMessages.createdAt }).from(streamChatMessages).leftJoin(users, eq(streamChatMessages.userId, users.id)).where(eq(streamChatMessages.streamId, input.streamId)).orderBy(desc(streamChatMessages.createdAt)).limit(input.limit).offset(input.offset);
     const totalRows = await db.select({ id: streamChatMessages.id }).from(streamChatMessages).where(eq(streamChatMessages.streamId, input.streamId));
     return { messages: messages.reverse(), total: totalRows.length };
   }),

@@ -71,7 +71,7 @@
   left: 50%;
   transform: translateX(-50%);
   background: linear-gradient(135deg, #3ea6ff, #0866ff);
-  color: #000;
+  color: #fff;
   padding: 6px 16px;
   border-radius: 20px;
   font-size: 12px;
@@ -89,7 +89,7 @@
   align-items: center;
   justify-content: center;
   margin: 0 auto 20px;
-  color: #000;
+  color: #fff;
 }
 
 .plan-card h3 {
@@ -166,7 +166,7 @@
 
 .subscribe-btn.primary {
   background: linear-gradient(135deg, #3ea6ff, #0866ff);
-  color: #000;
+  color: #fff;
 }
 
 .subscribe-btn.primary:hover {

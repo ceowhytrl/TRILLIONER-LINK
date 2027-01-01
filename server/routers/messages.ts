@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { eq } from "drizzle-orm";
+import { eq, inArray } from "drizzle-orm";
 import { protectedProcedure, router } from "../_core/trpc.js";
 import {
   createMessage,
@@ -8,13 +8,42 @@ import {
   getUserConversations,
   getDb,
 } from "../db.js";
-import { conversations } from "../../drizzle/schema.js";
+import { conversations, users } from "../../drizzle/schema.js";
+
+type UserSummary = { id: number; name: string | null; handle: string | null; profileImage: string | null };
+
+/** Batched users lookup (users.name / users.handle / users.profileImage) for name+avatar enrichment. */
+async function loadUserSummaries(ids: number[]): Promise<Map<number, UserSummary>> {
+  const unique = [...new Set(ids.filter((id) => Number.isFinite(id)))];
+  const byId = new Map<number, UserSummary>();
+  if (unique.length === 0) return byId;
+  const db = await getDb();
+  if (!db) return byId;
+  const rows = await db
+    .select({ id: users.id, name: users.name, handle: users.handle, profileImage: users.profileImage })
+    .from(users)
+    .where(inArray(users.id, unique));
+  for (const row of rows) byId.set(row.id, row);
+  return byId;
+}
 
 export const messagesRouter = router({
   // Get all conversations for the current user
   getConversations: protectedProcedure.query(async ({ ctx }) => {
-    const conversations = await getUserConversations(ctx.user.id);
-    return conversations;
+    const rows = await getUserConversations(ctx.user.id);
+    const otherIds = rows.map((c) => (c.participant1Id === ctx.user.id ? c.participant2Id : c.participant1Id));
+    const summaries = await loadUserSummaries(otherIds);
+    // Added fields only: otherUserId / otherUserName / otherUserHandle / otherUserAvatar.
+    return rows.map((c, i) => {
+      const other = summaries.get(otherIds[i]);
+      return {
+        ...c,
+        otherUserId: otherIds[i],
+        otherUserName: other?.name ?? null,
+        otherUserHandle: other?.handle ?? null,
+        otherUserAvatar: other?.profileImage ?? null,
+      };
+    });
   }),
 
   // Get or create a conversation with another user
@@ -34,7 +63,14 @@ export const messagesRouter = router({
         throw new Error("Failed to create conversation");
       }
 
-      return conversation;
+      const other = (await loadUserSummaries([input.otherUserId])).get(input.otherUserId);
+      return {
+        ...conversation,
+        otherUserId: input.otherUserId,
+        otherUserName: other?.name ?? null,
+        otherUserHandle: other?.handle ?? null,
+        otherUserAvatar: other?.profileImage ?? null,
+      };
     }),
 
   // Get messages in a conversation
@@ -74,7 +110,17 @@ export const messagesRouter = router({
         input.conversationId,
         input.limit
       );
-      return messages;
+      const summaries = await loadUserSummaries(messages.map((m) => m.senderId));
+      // Added fields only: senderName / senderHandle / senderAvatar.
+      return messages.map((m) => {
+        const sender = summaries.get(m.senderId);
+        return {
+          ...m,
+          senderName: sender?.name ?? null,
+          senderHandle: sender?.handle ?? null,
+          senderAvatar: sender?.profileImage ?? null,
+        };
+      });
     }),
 
   // Send a message
@@ -122,6 +168,12 @@ export const messagesRouter = router({
         throw new Error("Failed to send message");
       }
 
-      return message;
+      const sender = (await loadUserSummaries([ctx.user.id])).get(ctx.user.id);
+      return {
+        ...message,
+        senderName: sender?.name ?? null,
+        senderHandle: sender?.handle ?? null,
+        senderAvatar: sender?.profileImage ?? null,
+      };
     }),
 });

@@ -35,6 +35,8 @@ import { PagesPage } from "./pages/Pages";
 import { AdsDashboard } from "./pages/AdsDashboard";
 import VerificationFlowPage from "./pages/VerificationFlowPage";
 import WelcomeScreen from "./pages/WelcomeScreen";
+import Terms from "./pages/Terms";
+import Privacy from "./pages/Privacy";
 import ModeSelection from "./pages/ModeSelection";
 import AdminVerification from "./pages/AdminVerification";
 import AdminModerationAppeals from "./pages/AdminModerationAppeals";
@@ -42,7 +44,6 @@ import AdminModerationReports from "./pages/AdminModerationReports";
 import AdminCopyrightClaims from "./pages/AdminCopyrightClaims";
 import AdminMediaDashboard from "./pages/AdminMediaDashboard";
 import { ThemeToggle } from "./components/ThemeToggle";
-import { LanguageSelector } from "./components/LanguageSelector";
 import { NotificationBell } from "./components/NotificationBell";
 import HandleProfile from "./pages/HandleProfile";
 import Invitations from "./pages/Invitations";
@@ -71,8 +72,10 @@ function Router() {
   return (
     <Switch>
       <Route path={"/"} component={Home} />
-      <Route path={"signup"} component={SignUp} />
-      <Route path={"login"} component={Login} />
+      <Route path={"/signup"} component={SignUp} />
+      <Route path={"/login"} component={Login} />
+      <Route path={"/terms"} component={Terms} />
+      <Route path={"/privacy"} component={Privacy} />
       <Route path={"/verify"} component={VerificationFlowPage} />
       <Route path={"/welcome"} component={WelcomeScreen} />
       <Route path={"/mode-selection"} component={ModeSelection} />
@@ -135,7 +138,7 @@ function Router() {
 function ModeSelectionGate({ children }: { children: React.ReactNode }) {
   const { isAuthenticated } = useAuth();
   const [location, setLocation] = useLocation();
-  const isPublicOrOnboarding = ["/login", "/signup", "/verify", "/welcome", "/mode-selection"].includes(location);
+  const isPublicOrOnboarding = ["/login", "/signup", "/terms", "/privacy", "/verify", "/welcome", "/mode-selection"].includes(location);
   const currentMode = trpc.dualMode.getCurrentMode.useQuery(undefined, { enabled: isAuthenticated && !isPublicOrOnboarding, retry: false, staleTime: 30_000 });
 
   useEffect(() => {

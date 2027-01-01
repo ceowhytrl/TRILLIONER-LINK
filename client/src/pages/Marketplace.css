@@ -115,7 +115,7 @@
 
 .category-btn.active {
   background: linear-gradient(135deg, #3ea6ff, #0866ff);
-  color: #000;
+  color: #fff;
   border-color: rgba(62,166,255, 0.5);
 }
 
@@ -255,7 +255,7 @@
   padding: 10px 16px;
   background: linear-gradient(135deg, #3ea6ff, #0866ff);
   border: none;
-  color: #000;
+  color: #fff;
   border-radius: 6px;
   cursor: pointer;
   font-weight: 600;
@@ -360,7 +360,7 @@
   padding: 16px 20px;
   background: linear-gradient(135deg, #3ea6ff, #0866ff);
   border: none;
-  color: #000;
+  color: #fff;
   border-radius: 8px;
   cursor: pointer;
   font-weight: 700;

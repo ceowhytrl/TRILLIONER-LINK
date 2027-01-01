@@ -1,6 +1,5 @@
 import React, { useMemo, useState } from 'react';
 import { Heart, MessageCircle, Share2, Settings, Edit2, UserPlus, UserCheck, ShieldCheck, Download, Clock3, History } from 'lucide-react';
-import { LevelBadge } from '@/components/LevelBadge';
 import { LevelProgressBar } from '@/components/LevelProgressBar';
 import { ModeIndicator } from '@/components/ModeIndicator';
 import { DualModeButton } from '@/components/DualModeButton';
@@ -70,9 +69,6 @@ export default function Profile() {
             <div className="profile-name-section">
               <div className="flex items-center gap-3">
                 <h1>{user.name}</h1>
-                {levelStats && (
-                  <LevelBadge level={levelStats.currentLevel} size="md" />
-                )}
               </div>
               <button type="button" aria-label="Open settings" className="settings-btn" onClick={() => setLocation("/settings")}>
                 <Settings size={20} />
@@ -106,7 +102,7 @@ export default function Profile() {
               <div className="stat"><span className="stat-value">{(currentMode?.currentMode === "creator" ? (currentMode?.statistics?.totalViews ?? userStats?.lifetimeViews ?? 0) : (userStats?.followingCount ?? user.following)).toLocaleString()}</span><span className="stat-label">{currentMode?.currentMode === "creator" ? "Views" : "Following"}</span></div>
             </div>
             {userStats && <div className="mt-3 grid gap-2 text-xs text-muted-foreground sm:grid-cols-3"><span>Joined {userStats.joinedAt ? new Date(userStats.joinedAt).toLocaleDateString() : "—"}</span><span>{userStats.videosCount.toLocaleString()} video uploads</span><span>{userStats.lifetimeViews.toLocaleString()} lifetime views</span></div>}
-            {kycStatus && <div className="mt-4 rounded-xl border border-amber-300/20 bg-amber-300/5 px-3 py-2 text-xs text-foreground"><span className="font-semibold text-amber-200">Identity verification:</span> {kycStatus.status === "approved" ? "Approved" : kycStatus.status === "pending" ? "Under review" : kycStatus.status === "rejected" ? "Needs resubmission" : "Not submitted"}. KYC is only used for monetization and payouts.</div>}
+            {kycStatus && <div className="mt-4 rounded-xl border border-amber-300/20 bg-amber-300/5 px-3 py-2 text-xs text-foreground"><span className="font-semibold text-amber-700 dark:text-amber-200">Identity verification:</span> {kycStatus.status === "approved" ? "Approved" : kycStatus.status === "pending" ? "Under review" : kycStatus.status === "rejected" ? "Needs resubmission" : "Not submitted"}. KYC is only used for monetization and payouts.</div>}
             
             <div className="profile-actions">
               {currentMode && (

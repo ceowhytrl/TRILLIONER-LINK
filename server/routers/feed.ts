@@ -1,8 +1,11 @@
 import { z } from "zod";
 import { publicProcedure, protectedProcedure, router } from "../_core/trpc.js";
 import { assertPublishable } from "../contentModeration.js";
+import { inArray } from "drizzle-orm";
+import { users } from "../../drizzle/schema.js";
 import {
   createPost,
+  getDb,
   getPostsByUserId,
   getFeedPosts,
   getPostById,
@@ -11,6 +14,44 @@ import {
   removeLike,
   hasUserLiked,
 } from "../db.js";
+
+/**
+ * Adds authorName / authorHandle / authorAvatar (users.name / users.handle /
+ * users.profileImage) to post rows. Existing fields are untouched. If the DB
+ * is unavailable the rows are returned unchanged (no author fields added).
+ */
+async function withAuthor<T extends { userId: number }>(posts: T[]) {
+  const enriched = posts.map((post) => ({
+    ...post,
+    authorName: null as string | null,
+    authorHandle: null as string | null,
+    authorAvatar: null as string | null,
+  }));
+  const ids = [...new Set(posts.map((post) => post.userId))];
+  if (ids.length === 0) return enriched;
+  const db = await getDb();
+  if (!db) return posts as unknown as typeof enriched;
+  const rows = await db
+    .select({ id: users.id, name: users.name, handle: users.handle, profileImage: users.profileImage })
+    .from(users)
+    .where(inArray(users.id, ids));
+  const byId = new Map(rows.map((row) => [row.id, row]));
+  return enriched.map((post) => {
+    const author = byId.get(post.userId);
+    return {
+      ...post,
+      authorName: author?.name ?? null,
+      authorHandle: author?.handle ?? null,
+      authorAvatar: author?.profileImage ?? null,
+    };
+  });
+}
+
+async function withAuthorSingle<T extends { userId: number }>(post: T | null) {
+  if (!post) return post;
+  const [enriched] = await withAuthor([post]);
+  return enriched;
+}
 
 export const feedRouter = router({
   // Get all posts for the feed
@@ -22,7 +63,7 @@ export const feedRouter = router({
       })
     )
     .query(async ({ input }) => {
-      const posts = await getFeedPosts(input.limit, input.offset);
+      const posts = await withAuthor(await getFeedPosts(input.limit, input.offset));
       return {
         posts,
         total: posts.length,
@@ -39,7 +80,7 @@ export const feedRouter = router({
       })
     )
     .query(async ({ input }) => {
-      const posts = await getPostsByUserId(input.userId, input.limit, input.offset);
+      const posts = await withAuthor(await getPostsByUserId(input.userId, input.limit, input.offset));
       return {
         posts,
         total: posts.length,
@@ -54,7 +95,7 @@ export const feedRouter = router({
       if (!post) {
         throw new Error("Post not found");
       }
-      return post;
+      return withAuthorSingle(post);
     }),
 
   // Create a new post (protected)
@@ -80,7 +121,7 @@ export const feedRouter = router({
         throw new Error("Failed to create post");
       }
 
-      return post;
+      return withAuthorSingle(post);
     }),
 
   // Like a post (protected)
@@ -101,7 +142,7 @@ export const feedRouter = router({
       await updatePostLikes(input.postId, true);
 
       const updatedPost = await getPostById(input.postId);
-      return updatedPost;
+      return withAuthorSingle(updatedPost);
     }),
 
   // Unlike a post (protected)
@@ -122,7 +163,7 @@ export const feedRouter = router({
       await updatePostLikes(input.postId, false);
 
       const updatedPost = await getPostById(input.postId);
-      return updatedPost;
+      return withAuthorSingle(updatedPost);
     }),
 
   // Check if user has liked a post

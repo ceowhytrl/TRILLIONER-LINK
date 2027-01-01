@@ -45,8 +45,9 @@ export default function Messages() {
   }
 
   const chats = (conversationsQuery.data ?? []).map((c) => {
-    const otherId = c.participant1Id === user?.id ? c.participant2Id : c.participant1Id;
-    return { id: c.id, otherId, name: `User #${otherId}`, timestamp: c.lastMessageAt ? new Date(c.lastMessageAt).toLocaleDateString() : "" };
+    const otherId = c.otherUserId ?? (c.participant1Id === user?.id ? c.participant2Id : c.participant1Id);
+    const name = c.otherUserName || (c.otherUserHandle ? `@${c.otherUserHandle}` : `User #${otherId}`);
+    return { id: c.id, otherId, name, avatar: c.otherUserAvatar ?? null, timestamp: c.lastMessageAt ? new Date(c.lastMessageAt).toLocaleDateString() : "" };
   }).filter((c) => c.name.toLowerCase().includes(search.trim().toLowerCase()));
   const selectedChat = chats.find((c) => c.id === selectedChatId) ?? null;
   const messages = [...(messagesQuery.data ?? [])].reverse();
@@ -86,7 +87,7 @@ export default function Messages() {
               </div>
             ) : chats.map((chat) => (
               <div key={chat.id} className={`chat-item ${selectedChatId === chat.id ? "active" : ""}`} onClick={() => setSelectedChatId(chat.id)}>
-                <div className="chat-avatar">👤</div>
+                <div className="chat-avatar overflow-hidden">{chat.avatar ? <img src={chat.avatar} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "50%" }} /> : chat.name.replace(/^@/, "").charAt(0).toUpperCase()}</div>
                 <div className="chat-info"><p className="chat-name">{chat.name}</p></div>
                 <div className="chat-meta"><p className="chat-time">{chat.timestamp}</p></div>
               </div>
@@ -99,7 +100,7 @@ export default function Messages() {
             <>
               <div className="chat-header">
                 <div className="chat-header-info">
-                  <div className="chat-avatar">👤</div>
+                  <div className="chat-avatar overflow-hidden">{selectedChat.avatar ? <img src={selectedChat.avatar} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "50%" }} /> : selectedChat.name.replace(/^@/, "").charAt(0).toUpperCase()}</div>
                   <div>
                     <p className="chat-name">{selectedChat.name}</p>
                     <p className="chat-status">{isConnected ? "Active now" : "Reconnecting…"}</p>
@@ -112,6 +113,9 @@ export default function Messages() {
                   : messages.map((msg) => (
                     <div key={msg.id} className={`message ${msg.senderId === user?.id ? "own" : "other"}`}>
                       <div className="message-bubble">
+                        {msg.senderId !== user?.id && (msg.senderName || msg.senderHandle) && (
+                          <p className="message-sender" style={{ margin: 0, fontSize: 12, fontWeight: 600, opacity: 0.75 }}>{msg.senderName || `@${msg.senderHandle}`}</p>
+                        )}
                         <p className="message-text">{msg.content}</p>
                         <p className="message-time">{new Date(msg.createdAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}</p>
                       </div>

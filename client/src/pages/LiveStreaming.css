@@ -30,7 +30,7 @@
 
 .start-btn {
   background: linear-gradient(135deg, #3ea6ff, #0866ff);
-  color: #000;
+  color: #fff;
   padding: 10px 24px;
   border-radius: 8px;
   font-weight: 700;
@@ -235,7 +235,7 @@
 
 .follow-btn {
   background: linear-gradient(135deg, #3ea6ff, #0866ff);
-  color: #000;
+  color: #fff;
   padding: 8px 16px;
   border-radius: 6px;
   font-weight: 700;
@@ -383,7 +383,7 @@
 
 .send-btn {
   background: linear-gradient(135deg, #3ea6ff, #0866ff);
-  color: #000;
+  color: #fff;
   border: none;
   padding: 8px 16px;
   border-radius: 6px;

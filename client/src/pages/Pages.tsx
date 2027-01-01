@@ -4,6 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
 import { trpc } from "@/lib/trpc";
 import { useAuth } from "@/_core/hooks/useAuth";
+import { toast } from "sonner";
 
 export function PagesPage() {
   const { user } = useAuth();
@@ -23,13 +24,13 @@ export function PagesPage() {
     { enabled: searchQuery.length > 0 }
   );
 
+  const utils = trpc.useUtils();
   const createPageMutation = trpc.pages.createPage.useMutation();
   const followPageMutation = trpc.pages.followPage.useMutation();
 
   const handleCreatePage = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      const utils = trpc.useUtils();
       await createPageMutation.mutateAsync(
         {
           name: formData.name,
@@ -40,10 +41,10 @@ export function PagesPage() {
             setFormData({ name: "", description: "" });
             setShowCreateForm(false);
             utils.pages.getPopularPages.invalidate();
-            alert("Page created successfully!");
+            toast.success("Page created successfully!");
           },
           onError: (error) => {
-            alert(`Error: ${error.message}`);
+            toast.error(error.message);
           },
         }
       );
@@ -54,16 +55,15 @@ export function PagesPage() {
 
   const handleFollowPage = async (pageId: number) => {
     try {
-      const utils = trpc.useUtils();
       await followPageMutation.mutateAsync(
         { pageId },
         {
           onSuccess: () => {
             utils.pages.getPopularPages.invalidate();
-            alert("Page followed!");
+            toast.success("Page followed!");
           },
           onError: (error) => {
-            alert(`Error: ${error.message}`);
+            toast.error(error.message);
           },
         }
       );

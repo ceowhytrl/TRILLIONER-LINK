@@ -3,6 +3,7 @@ import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { useLocation } from "wouter";
 import { CreditCard, Zap, Crown, Gift } from "lucide-react";
+import { toast } from "sonner";
 import "./Payment.css";
 
 export default function Payment() {
@@ -70,6 +71,10 @@ export default function Payment() {
   ];
 
   const handlePayment = async (planId: string, price: number) => {
+    if (!user?.email) {
+      toast.error("Add an email address to your account before making a payment.");
+      return;
+    }
     setLoading(true);
     try {
       // Call payment API
@@ -82,7 +87,7 @@ export default function Payment() {
           amount: price,
           productName: `${planId.toUpperCase()} Plan`,
           customerName: user?.name || "User",
-          customerEmail: user?.email || "user@example.com",
+          customerEmail: user.email,
           customerPhone: "01700000000",
           orderId: `ORDER-${Date.now()}`,
         }),
@@ -94,7 +99,7 @@ export default function Payment() {
       }
     } catch (error) {
       console.error("Payment error:", error);
-      alert("Payment initiation failed");
+      toast.error("Payment initiation failed. Please try again.");
     } finally {
       setLoading(false);
     }

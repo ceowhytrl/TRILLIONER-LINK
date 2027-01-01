@@ -130,12 +130,12 @@ export default function Feed() {
 
   if (!isAuthenticated) {
     return (
-      <div className="feed-container">
-        <div className="loading">
-          <p>Please log in to view your feed</p>
-          <Button onClick={() => setLocation("/signup")} className="mt-4">
-            Sign In
-          </Button>
+      <div className="feed-container flex items-center justify-center bg-background px-4 text-foreground" style={{ paddingBottom: 0 }}>
+        <div className="w-full max-w-sm rounded-3xl border border-border bg-card p-8 text-center shadow-sm">
+          <p className="whitespace-nowrap text-xl font-extrabold tracking-tight sm:text-2xl">TRILLIONER<span className="text-[#0866ff]"> LINK</span></p>
+          <h1 className="mt-6 text-lg font-semibold">Welcome to your feed</h1>
+          <p className="mt-2 text-sm text-muted-foreground">Sign in to see posts from people you follow and share what is on your mind.</p>
+          <Button onClick={() => setLocation("/login")} className="mt-6 w-full">Sign in</Button>
         </div>
       </div>
     );
@@ -261,9 +261,13 @@ export default function Feed() {
               {/* Post Header */}
               <div className="post-header">
                 <div className="post-author">
-                  <div className="author-avatar">👤</div>
+                  <div className="author-avatar overflow-hidden">
+                    {post.authorAvatar
+                      ? <img src={post.authorAvatar} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "50%" }} />
+                      : (post.authorName || post.authorHandle || "?").trim().charAt(0).toUpperCase()}
+                  </div>
                   <div className="author-info">
-                    <p className="author-name">{(post as { authorName?: string | null }).authorName || `User #${post.userId}`}</p>
+                    <p className="author-name">{post.authorName || (post.authorHandle ? `@${post.authorHandle}` : `User #${post.userId}`)}</p>
                     <p className="post-time">
                       {new Date(post.createdAt).toLocaleDateString()}
                     </p>

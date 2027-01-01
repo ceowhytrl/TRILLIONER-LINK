@@ -8,7 +8,6 @@ import { useLocation } from "wouter";
 import { Bell, Lock, Globe, Palette, LogOut, ChevronRight, Zap, Trophy, MailPlus } from "lucide-react";
 import { ModeSelector } from "@/components/ModeSelector";
 import { ModeIndicator } from "@/components/ModeIndicator";
-import { LevelBadge } from "@/components/LevelBadge";
 import { LevelProgressBar } from "@/components/LevelProgressBar";
 import { Leaderboard } from "@/components/Leaderboard";
 import { LivenessVerification } from "@/components/LivenessVerification";
@@ -114,7 +113,7 @@ export default function Settings() {
           <div className="account-avatar">👤</div>
           <div>
             <h3>{user?.name || "User"}</h3>
-            <p>{user?.email || "user@example.com"}</p>
+            <p>{user?.email || "—"}</p>
           </div>
         </div>
         <Button className="edit-profile-btn" onClick={() => setLocation("/profile-edit")}>Edit Profile</Button>
@@ -453,14 +452,6 @@ export default function Settings() {
                     <h3>Current Level</h3>
                     <p>Keep growing to unlock higher levels and special features</p>
                   </div>
-                  {levelStats && (
-                    <LevelBadge
-                      level={levelStats.currentLevel}
-                      size="lg"
-                      showDescription
-                      followers={levelStats.totalFollowers}
-                    />
-                  )}
                 </div>
               </div>
 

@@ -5,7 +5,7 @@ import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
 import './Stories.css';
 
-type StoryRow = { id: number; userId: number; mediaUrl: string; mediaType: 'image' | 'video'; caption: string | null; views: number; createdAt: Date | string };
+type StoryRow = { id: number; userId: number; mediaUrl: string; mediaType: 'image' | 'video'; caption: string | null; views: number; createdAt: Date | string; authorName?: string | null; authorHandle?: string | null; authorAvatar?: string | null };
 
 export default function Stories() {
   const { user, isAuthenticated } = useAuth();
@@ -45,6 +45,8 @@ export default function Stories() {
   }, [selectedStory]);
 
   const openStory = (story: StoryRow) => { setSelectedStory(story); setStoryProgress(0); viewStory.mutate({ storyId: story.id }); };
+  const storyName = (story: StoryRow, ownLabel: string) =>
+    story.userId === user?.id ? ownLabel : story.authorName || (story.authorHandle ? `@${story.authorHandle}` : `User #${story.userId}`);
   const submitStory = () => {
     const url = mediaUrl.trim();
     if (!/^https?:\/\//i.test(url)) { toast.error("Paste a valid image or video URL"); return; }
@@ -73,9 +75,13 @@ export default function Stories() {
           <div className="story-progress-bar"><div className="story-progress-fill" style={{ width: `${storyProgress}%` }} /></div>
           <div className="story-header">
             <div className="story-user-info">
-              <span className="story-avatar">👤</span>
+              <span className="story-avatar overflow-hidden" style={{ borderRadius: "50%" }}>
+                {selectedStory.authorAvatar
+                  ? <img src={selectedStory.authorAvatar} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "50%" }} />
+                  : storyName(selectedStory, "You").replace(/^@/, "").charAt(0).toUpperCase()}
+              </span>
               <div>
-                <p className="story-username">{selectedStory.userId === user?.id ? "Your story" : `User #${selectedStory.userId}`}</p>
+                <p className="story-username">{storyName(selectedStory, "Your story")}</p>
                 <p className="story-time">{new Date(selectedStory.createdAt).toLocaleString()}</p>
               </div>
             </div>
@@ -99,9 +105,13 @@ export default function Stories() {
         </div>
         {stories.map((story) => (
           <div key={story.id} className="story-item" onClick={() => openStory(story)}>
-            <div className="story-avatar-large">👤</div>
+            <div className="story-avatar-large overflow-hidden">
+              {story.authorAvatar
+                ? <img src={story.authorAvatar} alt="" style={{ width: 72, height: 72, objectFit: "cover", borderRadius: "50%" }} />
+                : storyName(story, "You").replace(/^@/, "").charAt(0).toUpperCase()}
+            </div>
             <div className="story-border" />
-            <p className="story-name">{story.userId === user?.id ? "You" : `User #${story.userId}`}</p>
+            <p className="story-name">{storyName(story, "You")}</p>
           </div>
         ))}
       </div>
@@ -116,7 +126,7 @@ export default function Stories() {
                 <div key={story.id} className="story-card" onClick={() => openStory(story)}>
                   <div className="story-card-media">{story.mediaType === "video" ? "🎬" : <img src={story.mediaUrl} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />}</div>
                   <div className="story-card-info">
-                    <p className="story-card-username">{story.userId === user?.id ? "Your story" : `User #${story.userId}`}</p>
+                    <p className="story-card-username">{storyName(story, "Your story")}</p>
                     <p className="story-card-time">{new Date(story.createdAt).toLocaleString()}</p>
                   </div>
                   <span className="story-card-views">👁️ {story.views}</span>

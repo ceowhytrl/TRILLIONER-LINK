@@ -58,7 +58,7 @@ export function ARFiltersPage() {
           {isLoading ? (
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">{[1, 2, 3].map((item) => <Card key={item} className="h-64 animate-pulse border-border bg-secondary" />)}</div>
           ) : searchError ? (
-            <Card className="border-rose-300/30 bg-rose-500/10 p-6 text-rose-100">Filter search is temporarily unavailable. Please try again shortly.</Card>
+            <Card className="border-rose-300/30 bg-rose-500/10 p-6 text-rose-700 dark:text-rose-100">Filter search is temporarily unavailable. Please try again shortly.</Card>
           ) : displayFilters && displayFilters.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {displayFilters.map((filter: any) => (

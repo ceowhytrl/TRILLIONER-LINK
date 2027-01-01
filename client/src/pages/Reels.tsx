@@ -76,41 +76,41 @@ export function ReelsPage() {
   const shareReelToStory = async (reel: NonNullable<typeof trendingReels>[number]) => { if (!isAuthenticated) { setLocation("/login"); return; } try { await shareToStory.mutateAsync({ mediaUrl: reel.videoUrl, mediaType: "video", caption: reel.caption || "TRILLIONER LINK Short", sourceType: "reel", sourceId: reel.id }); toast.success("Short added to your Story."); } catch (error) { toast.error(error instanceof Error ? error.message : "Could not share this Short to your Story."); } };
 
   return (
-    <div className="min-h-screen bg-[#0f0f0f] p-4" onTouchStart={onFeedTouchStart} onTouchMove={onFeedTouchMove} onTouchEnd={onFeedTouchEnd}><div className={`mx-auto flex items-center justify-center overflow-hidden text-xs text-[#aaaaaa] transition-all ${pullDistance > 0 || refreshing ? "h-9 opacity-100" : "h-0 opacity-0"}`} style={{ transform: `translateY(${Math.min(pullDistance, 20)}px)` }} aria-live="polite"><RefreshCw className={`mr-2 h-4 w-4 ${refreshing ? "animate-spin" : ""}`} />{refreshing ? "Refreshing Reels…" : pullDistance >= 72 ? "Release to refresh" : "Pull down to refresh"}</div>
+    <div className="min-h-screen bg-background p-4 text-foreground" onTouchStart={onFeedTouchStart} onTouchMove={onFeedTouchMove} onTouchEnd={onFeedTouchEnd}><div className={`mx-auto flex items-center justify-center overflow-hidden text-xs text-muted-foreground transition-all ${pullDistance > 0 || refreshing ? "h-9 opacity-100" : "h-0 opacity-0"}`} style={{ transform: `translateY(${Math.min(pullDistance, 20)}px)` }} aria-live="polite"><RefreshCw className={`mr-2 h-4 w-4 ${refreshing ? "animate-spin" : ""}`} />{refreshing ? "Refreshing Reels…" : pullDistance >= 72 ? "Release to refresh" : "Pull down to refresh"}</div>
       <div className="max-w-6xl mx-auto">
         {/* Header */}
-        <div className="mb-6 flex items-center justify-between"><h1 className="text-2xl font-bold text-white">Reels</h1><Button onClick={() => setLocation("/videos")} variant="outline" className="rounded-full border-0 bg-[#272727] text-white hover:bg-[#3d3d3d] hover:text-white">Videos</Button></div>
+        <div className="mb-6 flex items-center justify-between"><h1 className="text-2xl font-bold text-foreground">Reels</h1><Button onClick={() => setLocation("/videos")} variant="outline" className="rounded-full border-border bg-secondary text-foreground hover:bg-accent hover:text-foreground">Videos</Button></div>
 
-        {user && <Button onClick={() => setLocation("/creator-dashboard")} className="mb-6 rounded-full bg-white font-semibold text-black hover:bg-[#e5e5e5]">+ Upload Reel</Button>}
+        {user && <Button onClick={() => setLocation("/creator-dashboard")} className="mb-6 rounded-full bg-foreground font-semibold text-background hover:opacity-90">+ Upload Reel</Button>}
 
         {/* Trending Reels */}
         <div>
-          <h2 className="text-2xl font-bold text-white mb-4">Trending Reels</h2>
+          <h2 className="text-2xl font-bold text-foreground mb-4">Trending Reels</h2>
           {loadingReels ? (
             <VideoFeedSkeleton variant="short" />
           ) : reelsError ? (
-            <Card className="border-rose-300/30 bg-rose-500/10 p-6 text-rose-100"><p className="font-semibold">Reels are temporarily unavailable.</p><p className="mt-1 text-sm text-rose-100/70">Refresh the page and try again shortly.</p><Button onClick={() => void refetchReels()} variant="outline" className="mt-4 border-white/20 bg-transparent text-white">Retry</Button></Card>
+            <Card className="border-rose-300/30 bg-rose-500/10 p-6 text-rose-700 dark:text-rose-100"><p className="font-semibold">Reels are temporarily unavailable.</p><p className="mt-1 text-sm text-rose-600 dark:text-rose-100/70">Refresh the page and try again shortly.</p><Button onClick={() => void refetchReels()} variant="outline" className="mt-4 border-border bg-transparent text-foreground">Retry</Button></Card>
           ) : trendingReels && trendingReels.length > 0 ? (
             <div className="mx-auto max-w-2xl space-y-6">
               {trendingReels.map((reel) => (
                 <Card
                   key={reel.id}
-                  className="relative overflow-hidden rounded-2xl border border-[#272727] bg-[#0f0f0f] p-4 shadow-2xl  transition-colors hover:border-[#3d3d3d]" onDoubleClick={() => handleDoubleTapReel(reel.id)}
+                  className="relative overflow-hidden rounded-2xl border border-border bg-card p-4 text-card-foreground shadow-sm transition-colors" onDoubleClick={() => handleDoubleTapReel(reel.id)}
                 >
                   {heartBurstId === reel.id && <div className="pointer-events-none absolute inset-0 z-10 grid place-items-center" aria-hidden="true"><Heart className="h-24 w-24 animate-ping text-rose-400 drop-shadow-[0_0_20px_rgba(251,113,133,0.8)]" /></div>}
-                  <video src={reel.videoUrl} poster={reel.thumbnail || undefined} controls playsInline loop={!reel.clipStart && !reel.clipEnd} onLoadedMetadata={(e) => { if (reel.clipStart) e.currentTarget.currentTime = reel.clipStart; }} onTimeUpdate={(e) => { if (reel.clipEnd && e.currentTarget.currentTime >= reel.clipEnd) { e.currentTarget.currentTime = reel.clipStart ?? 0; void e.currentTarget.play().catch(() => {}); } }} onPlay={() => recordReelPlayback(reel.id)} className="aspect-[9/16] max-h-[72vh] w-full rounded-xl mb-3 bg-black object-cover" aria-label={reel.caption || "Short video"} />
-                  <p className="text-[#f1f1f1] text-sm mb-3 line-clamp-2">{reel.caption}</p>
-                  <div className="flex justify-between items-center text-xs text-[#aaaaaa] mb-3">
+                  <video src={reel.videoUrl} poster={reel.thumbnail || undefined} controls playsInline loop={!reel.clipStart && !reel.clipEnd} onLoadedMetadata={(e) => { if (reel.clipStart) e.currentTarget.currentTime = reel.clipStart; }} onTimeUpdate={(e) => { if (reel.clipEnd && e.currentTarget.currentTime >= reel.clipEnd) { e.currentTarget.currentTime = reel.clipStart ?? 0; void e.currentTarget.play().catch(() => {}); } }} onPlay={() => recordReelPlayback(reel.id)} className="aspect-[9/16] max-h-[72vh] w-full rounded-xl mb-3 bg-black object-cover" aria-label={reel.caption || "Reel video"} />
+                  <p className="text-foreground text-sm mb-3 line-clamp-2">{reel.caption}</p>
+                  <div className="flex justify-between items-center text-xs text-muted-foreground mb-3">
                     <span>👁️ {reel.views} views</span>
                     <span>❤️ {reel.likes} likes</span>
                     <span>💬 {reel.comments} comments</span>
                   </div>
-                  <div className="flex items-center gap-2"><ReactionPicker compact selected={selectedReactions[reel.id]} onSelect={(reaction) => chooseReelReaction(reel.id, reaction)} onLike={() => void handleLikeReel(reel.id)} /><VideoShareMenu title={reel.caption || "TRILLIONER LINK Short"} text={reel.caption || undefined} url={`${window.location.origin}/shorts?video=${reel.id}`} /><button type="button" aria-label="Share Short to Story" onClick={() => void shareReelToStory(reel)} disabled={shareToStory.isPending} className="grid h-10 w-10 place-items-center rounded-full bg-white/10 text-white transition hover:bg-white/20 disabled:opacity-50">{shareToStory.isPending ? "…" : "✦"}</button><button type="button" aria-label={watchLaterSaved[reel.id] ? "Remove Short from Watch Later" : "Save Short to Watch Later"} onClick={() => saveReelToWatchLater(reel)} className={`grid h-10 w-10 place-items-center rounded-full transition ${watchLaterSaved[reel.id] ? "bg-amber-300 text-[#0f0f0f]" : "bg-white/10 text-white hover:bg-white/20"}`}><Clock3 className="h-4 w-4" /></button></div>
+                  <div className="flex items-center gap-2"><ReactionPicker compact selected={selectedReactions[reel.id]} onSelect={(reaction) => chooseReelReaction(reel.id, reaction)} onLike={() => void handleLikeReel(reel.id)} /><VideoShareMenu title={reel.caption || "TRILLIONER LINK Short"} text={reel.caption || undefined} url={`${window.location.origin}/shorts?video=${reel.id}`} /><button type="button" aria-label="Share Reel to Story" onClick={() => void shareReelToStory(reel)} disabled={shareToStory.isPending} className="grid h-10 w-10 place-items-center rounded-full bg-secondary text-foreground transition hover:bg-accent disabled:opacity-50">{shareToStory.isPending ? "…" : "✦"}</button><button type="button" aria-label={watchLaterSaved[reel.id] ? "Remove Reel from Watch Later" : "Save Reel to Watch Later"} onClick={() => saveReelToWatchLater(reel)} className={`grid h-10 w-10 place-items-center rounded-full transition ${watchLaterSaved[reel.id] ? "bg-amber-300 text-black" : "bg-secondary text-foreground hover:bg-accent"}`}><Clock3 className="h-4 w-4" /></button></div>
                 </Card>
               ))}
             </div>
           ) : (
-            <Card className="border-white/10 bg-white/5 p-8 text-center"><p className="text-[#f1f1f1]">No Reels yet.</p><p className="mt-2 text-sm text-[#aaaaaa]">Be the first creator to publish a Reel.</p>{user && <Button className="mt-5 rounded-full bg-white font-semibold text-black hover:bg-[#e5e5e5]" onClick={() => setLocation("/creator-dashboard")}>Upload a Reel</Button>}</Card>
+            <Card className="grid min-h-[320px] place-items-center border-border bg-card p-8 text-center"><div><p className="font-semibold text-foreground">No Reels yet.</p><p className="mt-2 text-sm text-muted-foreground">Be the first creator to publish a Reel.</p><Button className="mt-5 rounded-full bg-foreground font-semibold text-background hover:opacity-90" onClick={() => setLocation(user ? "/creator-dashboard" : "/login")}>Upload a Reel</Button></div></Card>
           )}
         </div>
       </div>

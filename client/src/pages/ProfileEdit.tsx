@@ -176,7 +176,7 @@ export default function ProfileEdit() {
           ) : (
             <div className="grid h-40 w-full place-items-center bg-gradient-to-r from-background via-background to-background text-sm text-foreground">Cover photo</div>
           )}
-          <label className="absolute bottom-3 right-3 flex cursor-pointer items-center gap-2 rounded-full bg-black/60 px-4 py-2 text-sm font-semibold text-foreground backdrop-blur hover:bg-black/80">
+          <label className="absolute bottom-3 right-3 flex cursor-pointer items-center gap-2 rounded-full bg-black/60 px-4 py-2 text-sm font-semibold text-white backdrop-blur hover:bg-black/80">
             <Camera size={16} />
             {coverImage ? "Change cover photo" : "Add cover photo"}
             <input type="file" accept="image/*" onChange={handleCoverUpload} hidden />
