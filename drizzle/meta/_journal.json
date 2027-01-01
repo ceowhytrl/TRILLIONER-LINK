@@ -260,6 +260,13 @@
       "when": 1798966263229,
       "tag": "0036_payout_methods",
       "breakpoints": true
+    },
+    {
+      "idx": 37,
+      "version": "5",
+      "when": 1799052663229,
+      "tag": "0037_memberships_premium_ads",
+      "breakpoints": true
     }
   ]
 }

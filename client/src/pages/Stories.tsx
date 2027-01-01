@@ -57,15 +57,12 @@ export default function Stories() {
     <div className="stories-container">
       <div className="stories-header">
         <h1>Stories</h1>
-        <button className="upload-story-btn" onClick={() => isAuthenticated ? setShowAdd((v) => !v) : toast.error("Please log in to add a story")}>
-          <Plus size={20} /> Add Story
-        </button>
       </div>
 
       {showAdd && (
         <div style={{ padding: 16, display: "grid", gap: 8 }}>
-          <input value={mediaUrl} onChange={(e) => setMediaUrl(e.target.value)} placeholder="Image or video URL (https://…)" style={{ padding: 10, borderRadius: 10 }} />
-          <input value={caption} onChange={(e) => setCaption(e.target.value)} placeholder="Caption (optional)" maxLength={500} style={{ padding: 10, borderRadius: 10 }} />
+          <input value={mediaUrl} onChange={(e) => setMediaUrl(e.target.value)} placeholder="Image or video URL (https://…)" className="bg-secondary text-foreground placeholder:text-muted-foreground" style={{ padding: 10, borderRadius: 10 }} />
+          <input value={caption} onChange={(e) => setCaption(e.target.value)} placeholder="Caption (optional)" maxLength={500} className="bg-secondary text-foreground placeholder:text-muted-foreground" style={{ padding: 10, borderRadius: 10 }} />
           <button className="upload-story-btn" onClick={submitStory} disabled={createStory.isPending}>{createStory.isPending ? "Adding…" : "Publish story"}</button>
         </div>
       )}
@@ -119,7 +116,7 @@ export default function Stories() {
       <div className="stories-section">
         <h2>Recent Stories</h2>
         {loading ? <p style={{ padding: 16 }}>Loading stories…</p>
-          : stories.length === 0 ? <p style={{ padding: 16 }}>No stories yet. Add your first story or follow people to see theirs here.</p>
+          : stories.length === 0 ? <div className="grid min-h-[40vh] place-items-center p-8 text-center"><p className="max-w-sm text-sm text-muted-foreground">No stories yet. Tap Your Story above to add your first story, or follow people to see theirs here.</p></div>
           : (
             <div className="stories-grid">
               {stories.map((story) => (

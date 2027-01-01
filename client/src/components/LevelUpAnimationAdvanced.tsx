@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { LevelBadge } from "./LevelBadge";
 import { getLevelEmoji, getLevelDescription, getLevelColor } from "@/lib/levelUtils";
 import { X, Share2, Trophy } from "lucide-react";
+import { toast } from "sonner";
 
 interface LevelUpAnimationAdvancedProps {
   isOpen: boolean;
@@ -90,8 +91,10 @@ export const LevelUpAnimationAdvanced: React.FC<LevelUpAnimationAdvancedProps> =
       });
     } else {
       // Fallback: copy to clipboard
-      navigator.clipboard.writeText(text);
-      alert("Achievement copied to clipboard!");
+      navigator.clipboard.writeText(text).then(
+        () => toast.success("Achievement copied to clipboard!"),
+        () => toast.error("Could not copy your achievement. Please try again."),
+      );
     }
   };
 

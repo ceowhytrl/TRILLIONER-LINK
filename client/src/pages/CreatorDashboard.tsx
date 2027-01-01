@@ -8,6 +8,8 @@ import { toast } from "sonner";
 import { useLocation } from "wouter";
 import CreatorVideoPublisher from "@/components/CreatorVideoPublisher";
 import PayoutMethods from "@/components/PayoutMethods";
+import MembershipManager from "@/components/memberships/MembershipManager";
+import PremiumSection from "@/components/memberships/PremiumSection";
 import { jsPDF } from "jspdf";
 import { Bar, BarChart, CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { useTranslation } from "@/hooks/useTranslation";
@@ -95,6 +97,8 @@ export default function CreatorDashboard() {
     </div>}
     {tab === "monetization" && <div className="space-y-8">
     <Card className={`border p-4 ${monetizationReadiness.data?.canAccess ? "border-emerald-300/20 bg-emerald-400/5" : "border-amber-300/20 bg-amber-400/5"}`}><div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"><div className="flex items-start gap-3">{monetizationReadiness.data?.canAccess ? <ShieldCheck className="mt-0.5 h-5 w-5 text-emerald-600 dark:text-emerald-300" /> : <LockKeyhole className="mt-0.5 h-5 w-5 text-amber-600 dark:text-amber-300" />}<div><p className="font-semibold">Monetization readiness</p><p className="mt-1 text-sm text-foreground">{monetizationReadiness.data?.canAccess ? "Human verification and KYC are approved. Eligibility still depends on your platform policies and review." : "KYC and human verification are required before monetization or payouts can be considered."}</p>{monetizationReadiness.data && <p className="mt-2 text-xs text-muted-foreground">Human verification: {monetizationReadiness.data.livenessVerified ? "approved" : "incomplete"} · KYC: {monetizationReadiness.data.kycVerified ? "approved" : "incomplete"}</p>}</div></div>{!monetizationReadiness.data?.canAccess && <Button onClick={() => setLocation("/verification")} variant="outline" className="shrink-0 border-amber-300/30 bg-transparent text-amber-700 dark:text-amber-100 hover:bg-amber-300/10">Complete verification</Button>}</div></Card>
+    <MembershipManager />
+    <PremiumSection />
     <PayoutMethods />
     </div>}
   </div></main>;

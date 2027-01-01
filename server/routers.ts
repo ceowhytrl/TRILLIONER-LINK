@@ -31,6 +31,7 @@ import { mentionsRouter } from "./routers/mentions.js";
 import { duetsRouter } from "./routers/duets.js";
 import { challengesRouter } from "./routers/challenges.js";
 import { adsRouter } from "./routers/ads.js";
+import { membershipsRouter } from "./routers/memberships.js";
 import { arFiltersRouter } from "./routers/arFilters.js";
 import { soundsRouter } from "./routers/sounds.js";
 import { historyRouter } from "./routers/history.js";
@@ -108,6 +109,7 @@ export const appRouter = router({
   duets: duetsRouter,
   challenges: challengesRouter,
   ads: adsRouter,
+  memberships: membershipsRouter,
   arFilters: arFiltersRouter,
   sounds: soundsRouter,
   history: historyRouter,

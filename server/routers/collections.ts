@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { protectedProcedure, publicProcedure, router } from "../_core/trpc.js";
-import { collections, savedItems, posts, videos, reels } from "../../drizzle/schema.js";
-import { eq, and } from "drizzle-orm";
+import { collections, savedItems, posts, videos, reels, users } from "../../drizzle/schema.js";
+import { eq, and, desc, isNotNull } from "drizzle-orm";
 import { getDb } from "../db.js";
 
 export const collectionsRouter = router({
@@ -97,6 +97,42 @@ export const collectionsRouter = router({
       const db = await getDb();
       if (!db) throw new Error("Database not available");
       return db.select().from(savedItems).where(eq(savedItems.collectionId, input.collectionId));
+    }),
+
+  // Saved posts across all of the signed-in user's own collections (Profile > Saved).
+  getMySavedPosts: protectedProcedure
+    .input(z.object({ limit: z.number().int().min(1).max(100).default(30) }).optional())
+    .query(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new Error("Database not available");
+      const limit = input?.limit ?? 30;
+      const rows = await db.select({
+        id: posts.id,
+        userId: posts.userId,
+        content: posts.content,
+        imageUrl: posts.imageUrl,
+        videoUrl: posts.videoUrl,
+        likes: posts.likes,
+        comments: posts.comments,
+        shares: posts.shares,
+        createdAt: posts.createdAt,
+        updatedAt: posts.updatedAt,
+        authorName: users.name,
+        authorHandle: users.handle,
+        authorAvatar: users.profileImage,
+        savedAt: savedItems.savedAt,
+        collectionId: collections.id,
+        collectionName: collections.name,
+      }).from(savedItems)
+        .innerJoin(collections, eq(savedItems.collectionId, collections.id))
+        .innerJoin(posts, eq(savedItems.postId, posts.id))
+        .leftJoin(users, eq(posts.userId, users.id))
+        .where(and(eq(collections.userId, ctx.user.id), isNotNull(savedItems.postId)))
+        .orderBy(desc(savedItems.savedAt))
+        .limit(limit * 3);
+      // The same post can be saved into several collections; show it once.
+      const seen = new Set<number>();
+      return rows.filter((row) => (seen.has(row.id) ? false : (seen.add(row.id), true))).slice(0, limit);
     }),
 
   // Update collection

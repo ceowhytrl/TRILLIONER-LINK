@@ -62,6 +62,8 @@ import { useAuth } from "@/_core/hooks/useAuth";
 import { useLocation } from "wouter";
 import { trpc } from "@/lib/trpc";
 import { shouldRedirectToWelcome } from "@/lib/modeOnboarding";
+import { isProtectedPath, PROTECTED_PATHS } from "@/lib/authGate";
+import { GateLoading, SignInCard } from "./components/SignInCard";
 import InstallAppPrompt from "./components/InstallAppPrompt";
 import UpdateAppPrompt from "./components/UpdateAppPrompt";
 import MiniPlayer, { MiniPlayerProvider } from "./components/MiniPlayer";
@@ -138,14 +140,39 @@ function Router() {
 // - If you want to make theme switchable, pass `switchable` ThemeProvider and use `useTheme` hook
 
 function ModeSelectionGate({ children }: { children: React.ReactNode }) {
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, loading: authLoading } = useAuth();
   const [location, setLocation] = useLocation();
   const isPublicOrOnboarding = ["/login", "/signup", "/terms", "/privacy", "/verify", "/welcome", "/mode-selection"].includes(location);
+  const isProtected = isProtectedPath(location);
   const currentMode = trpc.dualMode.getCurrentMode.useQuery(undefined, { enabled: isAuthenticated && !isPublicOrOnboarding, retry: false, staleTime: 30_000 });
 
+  const needsModeSelection = Boolean(
+    currentMode.data &&
+      shouldRedirectToWelcome({ isAuthenticated, location, modeSelected: currentMode.data.modeSelected }),
+  );
+
   useEffect(() => {
-    if (currentMode.data && shouldRedirectToWelcome({ isAuthenticated, location, modeSelected: currentMode.data.modeSelected })) setLocation("/welcome");
-  }, [currentMode.data, currentMode.isLoading, isAuthenticated, isPublicOrOnboarding, setLocation]);
+    if (needsModeSelection) setLocation("/welcome");
+  }, [needsModeSelection, setLocation]);
+
+  // Protected page, auth still resolving: show a neutral placeholder
+  // instead of flashing the protected page (or a sign-in card that a
+  // signed-in user would see swap away).
+  if (isProtected && authLoading) return <GateLoading />;
+
+  // Protected page, logged out: designed sign-in card in place.
+  // No redirect to /welcome — mode selection only happens after sign-in.
+  if (isProtected && !isAuthenticated) {
+    const copy = PROTECTED_PATHS[location];
+    return <SignInCard title={copy.title} description={copy.description} />;
+  }
+
+  // Signed in but mode state not known yet (or a redirect to /welcome is
+  // about to happen): hold the page so it does not flash before the
+  // onboarding redirect. On query error, fall through and render.
+  if (isAuthenticated && !isPublicOrOnboarding && (currentMode.isLoading || needsModeSelection)) {
+    return <GateLoading />;
+  }
 
   return <>{children}</>;
 }

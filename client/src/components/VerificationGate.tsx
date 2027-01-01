@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useLocation } from "wouter";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { trpc } from "@/lib/trpc";
+import { GateLoading } from "./SignInCard";
 
 const PUBLIC_PATHS = new Set(["/", "/login", "/signup", "/verify", "/welcome", "/mode-selection", "/settings", "/terms", "/privacy"]);
 
@@ -32,11 +33,27 @@ export function VerificationGate({ children }: { children: React.ReactNode }) {
     retry: false,
   });
 
+  const verificationPending = Boolean(
+    !authLoading &&
+      !isPublicPath &&
+      !canReviewWithoutVerification &&
+      isAuthenticated &&
+      user &&
+      !hasSkippedVerification() &&
+      location !== "/verify",
+  );
+  const statusLoading = ageStatus.isLoading || humanStatus.isLoading;
+  const verified = Boolean(ageStatus.data?.ageVerified && humanStatus.data?.isVerified);
+  const needsVerification = verificationPending && !statusLoading && !verified;
+
   useEffect(() => {
-    if (authLoading || isPublicPath || canReviewWithoutVerification || !isAuthenticated || !user || ageStatus.isLoading || humanStatus.isLoading) return;
-    const verified = Boolean(ageStatus.data?.ageVerified && humanStatus.data?.isVerified);
-    if (!verified && !hasSkippedVerification() && location !== "/verify") setLocation("/verify");
-  }, [ageStatus.data, ageStatus.isLoading, authLoading, canReviewWithoutVerification, humanStatus.data, humanStatus.isLoading, isAuthenticated, isPublicPath, location, setLocation, user]);
+    if (needsVerification) setLocation("/verify");
+  }, [needsVerification, setLocation]);
+
+  // Hold the page while verification status resolves (or while the
+  // redirect to /verify is in flight) so protected content does not
+  // flash first. Skipped verification and admins render immediately.
+  if (verificationPending && (statusLoading || needsVerification)) return <GateLoading />;
 
   return <>{children}</>;
 }

@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { liveStreamRouter } from "./liveStream.js";
 import * as dbModule from "../db.js";
 
@@ -17,7 +17,31 @@ function createDb() {
 }
 
 describe("live stream persistence", () => {
-  beforeEach(() => vi.clearAllMocks());
+  const originalRtmp = process.env.STREAM_RTMP_BASE_URL;
+  const originalHls = process.env.STREAM_HLS_BASE_URL;
+  beforeEach(() => {
+    vi.clearAllMocks();
+    process.env.STREAM_RTMP_BASE_URL = "rtmp://ingest.trillioner.test/live";
+    process.env.STREAM_HLS_BASE_URL = "https://playback.trillioner.test/live";
+  });
+  afterEach(() => {
+    if (originalRtmp === undefined) delete process.env.STREAM_RTMP_BASE_URL;
+    else process.env.STREAM_RTMP_BASE_URL = originalRtmp;
+    if (originalHls === undefined) delete process.env.STREAM_HLS_BASE_URL;
+    else process.env.STREAM_HLS_BASE_URL = originalHls;
+  });
+
+  it("refuses to invent a stream URL when no streaming server is connected", async () => {
+    delete process.env.STREAM_RTMP_BASE_URL;
+    delete process.env.STREAM_HLS_BASE_URL;
+    const db = createDb();
+    vi.mocked(dbModule.getRequiredDb).mockResolvedValue(db as never);
+    await expect(
+      liveStreamRouter.createCaller({ user: { id: 9 } } as any).startLiveStream({ title: "Science live", isPublic: true }),
+    ).rejects.toThrow("Live streaming server is not connected yet");
+    expect(db.values).not.toHaveBeenCalled();
+    await expect(liveStreamRouter.createCaller({} as any).getStreamingStatus()).resolves.toEqual({ configured: false });
+  });
 
   it("persists a creator stream with generated transport metadata", async () => {
     const db = createDb();

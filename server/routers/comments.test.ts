@@ -22,7 +22,7 @@ describe('Comments Router', () => {
       const caller = commentsRouter.createCaller({} as any);
       const result = await caller.getPostComments({ postId: 1, limit: 50 });
       
-      expect(result).toEqual(mockComments.map((c) => ({ ...c, authorName: null, authorHandle: null, authorAvatar: null })));
+      expect(result).toEqual(mockComments.map((c) => ({ ...c, authorName: null, authorHandle: null, authorAvatar: null, memberTierName: null })));
       expect(db.getCommentsByPostId).toHaveBeenCalledWith(1, 50);
     });
   });
@@ -47,7 +47,7 @@ describe('Comments Router', () => {
         postId: 1,
       });
       
-      expect(result).toEqual({ ...mockComment, authorName: null, authorHandle: null, authorAvatar: null });
+      expect(result).toEqual({ ...mockComment, authorName: null, authorHandle: null, authorAvatar: null, memberTierName: null });
       expect(db.createComment).toHaveBeenCalled();
     });
 
@@ -81,7 +81,7 @@ describe('Comments Router', () => {
       const caller = commentsRouter.createCaller({} as any);
       const result = await caller.getReplies({ commentId: 1 });
       
-      expect(result).toEqual(mockReplies.map((c) => ({ ...c, authorName: null, authorHandle: null, authorAvatar: null })));
+      expect(result).toEqual(mockReplies.map((c) => ({ ...c, authorName: null, authorHandle: null, authorAvatar: null, memberTierName: null })));
       expect(db.getReplies).toHaveBeenCalledWith(1);
     });
   });

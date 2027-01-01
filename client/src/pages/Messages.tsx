@@ -4,6 +4,7 @@ import { useWebSocket } from "@/hooks/useWebSocket";
 import { Button } from "@/components/ui/button";
 import { trpc } from "@/lib/trpc";
 import { useLocation } from "wouter";
+import { PenSquare } from "lucide-react";
 import "./Messages.css";
 
 export default function Messages() {
@@ -38,7 +39,7 @@ export default function Messages() {
       <div className="messages-container">
         <div className="loading">
           <p>Please log in to view messages</p>
-          <Button onClick={() => setLocation("/signup")} className="mt-4">Sign In</Button>
+          <Button onClick={() => setLocation("/signup")} className="mt-4 bg-[#0866ff] text-white hover:bg-[#0756d6]">Sign In</Button>
         </div>
       </div>
     );
@@ -71,7 +72,7 @@ export default function Messages() {
         <div className="chat-list">
           <div className="chat-list-header">
             <h2>Messages</h2>
-            <button className="new-chat-btn" title="New message" aria-label="New message" onClick={() => setLocation("/explore")}>✏️</button>
+            <button className="new-chat-btn" title="New message" aria-label="New message" onClick={() => setLocation("/explore")}><PenSquare size={18} /></button>
           </div>
           <div className="chat-search">
             <input type="text" placeholder="Search chats..." value={search} onChange={(e) => setSearch(e.target.value)} />
@@ -80,10 +81,12 @@ export default function Messages() {
             {conversationsQuery.isLoading ? (
               <p style={{ padding: 16 }}>Loading conversations…</p>
             ) : chats.length === 0 ? (
-              <div style={{ padding: 16 }}>
-                <p>No messages yet</p>
-                <p style={{ opacity: 0.7, fontSize: 14 }}>Find people to message from Explore.</p>
-                <Button className="mt-3" onClick={() => setLocation("/explore")}>Find people</Button>
+              <div className="grid min-h-[45vh] place-items-center p-6 text-center">
+                <div>
+                  <p className="font-semibold">No messages yet</p>
+                  <p className="mt-1 text-sm text-muted-foreground">Find people to message from Explore.</p>
+                  <Button className="mt-3 bg-[#0866ff] text-white hover:bg-[#0756d6]" onClick={() => setLocation("/explore")}>Find people</Button>
+                </div>
               </div>
             ) : chats.map((chat) => (
               <div key={chat.id} className={`chat-item ${selectedChatId === chat.id ? "active" : ""}`} onClick={() => setSelectedChatId(chat.id)}>
@@ -109,12 +112,12 @@ export default function Messages() {
               </div>
               <div className="messages-list">
                 {messagesQuery.isLoading ? <p style={{ padding: 16 }}>Loading messages…</p>
-                  : messages.length === 0 ? <p style={{ padding: 16 }}>No messages yet. Say hello!</p>
+                  : messages.length === 0 ? <div className="grid min-h-[40vh] place-items-center p-6 text-center"><p className="text-sm text-muted-foreground">No messages yet. Say hello!</p></div>
                   : messages.map((msg) => (
                     <div key={msg.id} className={`message ${msg.senderId === user?.id ? "own" : "other"}`}>
                       <div className="message-bubble">
                         {msg.senderId !== user?.id && (msg.senderName || msg.senderHandle) && (
-                          <p className="message-sender" style={{ margin: 0, fontSize: 12, fontWeight: 600, opacity: 0.75 }}>{msg.senderName || `@${msg.senderHandle}`}</p>
+                          <p className="message-sender" style={{ margin: 0, fontSize: 12, fontWeight: 600 }}>{msg.senderName || `@${msg.senderHandle}`}</p>
                         )}
                         <p className="message-text">{msg.content}</p>
                         <p className="message-time">{new Date(msg.createdAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}</p>

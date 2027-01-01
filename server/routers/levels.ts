@@ -1,9 +1,9 @@
 import { z } from "zod";
 import { TRPCError } from "@trpc/server";
-import { desc, eq } from "drizzle-orm";
+import { desc, eq, inArray } from "drizzle-orm";
 import { protectedProcedure, router } from "../_core/trpc.js";
 import { getRequiredDb } from "../db.js";
-import { userLevels } from "../../drizzle/schema.js";
+import { userLevels, users } from "../../drizzle/schema.js";
 
 export const LEVEL_THRESHOLDS: Record<number, number> = {
   1: 0,
@@ -34,6 +34,35 @@ export const calculateLevel = (followers: number): number => {
   }
   return 1;
 };
+
+/** Adds userName / userHandle / userAvatar to leaderboard rows in one batched query. */
+async function withUserIdentity<T extends { userId: number }>(
+  db: Awaited<ReturnType<typeof getRequiredDb>>,
+  rows: T[],
+) {
+  const enriched = rows.map((row) => ({
+    ...row,
+    userName: null as string | null,
+    userHandle: null as string | null,
+    userAvatar: null as string | null,
+  }));
+  const ids = [...new Set(rows.map((row) => row.userId))];
+  if (ids.length === 0) return enriched;
+  const identities = await db
+    .select({ id: users.id, name: users.name, handle: users.handle, profileImage: users.profileImage })
+    .from(users)
+    .where(inArray(users.id, ids));
+  const byId = new Map(identities.map((identity) => [identity.id, identity]));
+  return enriched.map((row) => {
+    const identity = byId.get(row.userId);
+    return {
+      ...row,
+      userName: identity?.name ?? null,
+      userHandle: identity?.handle ?? null,
+      userAvatar: identity?.profileImage ?? null,
+    };
+  });
+}
 
 export const levelsRouter = router({
   getUserLevel: protectedProcedure.query(async ({ ctx }) => {
@@ -145,11 +174,12 @@ export const levelsRouter = router({
     .query(async ({ input }) => {
       const db = await getRequiredDb();
       try {
-        return await db
+        const rows = await db
           .select()
           .from(userLevels)
           .orderBy(desc(userLevels.currentLevel), desc(userLevels.totalFollowers))
           .limit(input.limit);
+        return await withUserIdentity(db, rows);
       } catch (error) {
         console.error("Error getting top users:", error);
         throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Failed to get top users" });
@@ -166,14 +196,15 @@ export const levelsRouter = router({
     .query(async ({ input }) => {
       const db = await getRequiredDb();
       try {
-        const users = await db
+        const rows = await db
           .select()
           .from(userLevels)
           .orderBy(desc(userLevels.currentLevel), desc(userLevels.totalFollowers))
           .limit(input.limit)
           .offset(input.offset);
         const total = await db.select().from(userLevels);
-        return { users, total: total.length, limit: input.limit, offset: input.offset };
+        const leaderboardUsers = await withUserIdentity(db, rows);
+        return { users: leaderboardUsers, total: total.length, limit: input.limit, offset: input.offset };
       } catch (error) {
         console.error("Error getting leaderboard:", error);
         throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Failed to get leaderboard" });

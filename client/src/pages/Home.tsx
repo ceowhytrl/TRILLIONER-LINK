@@ -39,7 +39,12 @@ export default function Home() {
             <span className="whitespace-nowrap text-[15px] font-bold sm:text-xl">TRILLIONER LINK</span>
           </div>
           <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-            {isAuthenticated && user ? (
+            {loading ? (
+              <span className="flex items-center gap-2 sm:gap-3" aria-hidden="true">
+                <span className="h-9 w-[4.5rem] animate-pulse rounded-md bg-muted" />
+                <span className="h-9 w-[4.5rem] animate-pulse rounded-md bg-muted" />
+              </span>
+            ) : isAuthenticated && user ? (
               <>
                 <Button variant="ghost" size="sm" className="hidden md:inline-flex" onClick={() => setLocation("/family")}>
                   Family Circles
@@ -50,10 +55,10 @@ export default function Home() {
               </>
             ) : (
               <>
-                <Button variant="ghost" size="sm" className="border border-border bg-card/60" onClick={handleLogin}>
+                <Button variant="outline" size="sm" className="h-9 min-w-[4.5rem] border-border bg-card font-semibold text-foreground hover:bg-accent" onClick={handleLogin}>
                   Login
                 </Button>
-                <Button size="sm" onClick={handleSignUp}>
+                <Button size="sm" className="h-9 min-w-[4.5rem] bg-[#0866ff] font-semibold text-white hover:bg-[#0756d6]" onClick={handleSignUp}>
                   Sign Up
                 </Button>
               </>
@@ -71,8 +76,8 @@ export default function Home() {
           Connect, share, and create with the world. A comprehensive social media platform
           built for creators, communities, and businesses.
         </p>
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          {!isAuthenticated && (
+        <div className="flex min-h-11 flex-col sm:flex-row gap-4 justify-center">
+          {!loading && !isAuthenticated && (
             <>
               <Button size="lg" onClick={handleSignUp} className="gap-2">
                 Get Started <ArrowRight className="h-4 w-4" />
@@ -85,7 +90,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="container mx-auto max-w-6xl px-4 py-6 sm:py-10"><div className="mb-6 flex items-end justify-between gap-4"><div><p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-primary"><TrendingUp className="h-4 w-4" /> Discover now</p><h2 className="mt-2 text-3xl font-bold">Trending on TRILLIONER LINK</h2><p className="mt-2 text-muted-foreground">Popular public Creator videos, ranked by real view activity.</p></div><Button variant="outline" onClick={() => setLocation("/videos")}>View all <ArrowRight className="ml-2 h-4 w-4" /></Button></div>{trendingQuery.isLoading ? <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{[1, 2, 3].map((item) => <Card key={item} className="overflow-hidden"><div className="aspect-video animate-pulse bg-muted" /><CardContent className="space-y-2 p-4"><div className="h-4 w-4/5 animate-pulse rounded bg-muted" /><div className="h-3 w-2/5 animate-pulse rounded bg-muted" /></CardContent></Card>)}</div> : trendingQuery.data?.length ? <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{trendingQuery.data.map((video) => <Card key={video.id} className="group overflow-hidden transition hover:-translate-y-1 hover:shadow-lg"><button className="block w-full text-left" onClick={() => setLocation(`/videos?video=${video.id}`)}><div className="relative aspect-video bg-muted">{video.thumbnailUrl ? <img src={video.thumbnailUrl} alt="" className="h-full w-full object-cover" /> : <div className="grid h-full place-items-center"><Play className="h-10 w-10 text-primary" /></div>}<span className="absolute bottom-3 left-3 rounded-full bg-background/85 px-2 py-1 text-xs font-semibold backdrop-blur">{video.views.toLocaleString()} views</span></div><CardContent className="p-4"><h3 className="line-clamp-2 font-semibold group-hover:text-primary">{video.title}</h3><p className="mt-2 text-sm text-muted-foreground">Creator video · Watch the full story</p>{(watchProgress[`long:${video.id}`] ?? 0) > 0 && <div className="mt-3" aria-label={`${Math.round((watchProgress[`long:${video.id}`] ?? 0) * 100)} percent watched`}><div className="mb-1 flex justify-between text-[11px] text-muted-foreground"><span>Watched</span><span>{Math.round((watchProgress[`long:${video.id}`] ?? 0) * 100)}%</span></div><div className="h-1.5 overflow-hidden rounded-full bg-muted"><div className="h-full rounded-full bg-primary transition-all" style={{ width: `${Math.round((watchProgress[`long:${video.id}`] ?? 0) * 100)}%` }} /></div></div>}</CardContent></button></Card>)}</div> : <Card className="p-8 text-center text-muted-foreground">Trending videos will appear here as creators publish.</Card>}</section>
+      <section className="container mx-auto max-w-6xl px-4 py-6 sm:py-10"><div className="mb-6 flex flex-wrap items-end justify-between gap-4"><div className="min-w-0"><p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-primary"><TrendingUp className="h-4 w-4" /> Discover now</p><h2 className="mt-2 text-2xl font-bold sm:text-3xl">Trending on TRILLIONER LINK</h2><p className="mt-2 text-muted-foreground">Popular public Creator videos, ranked by real view activity.</p></div><Button variant="outline" className="shrink-0 border-border bg-card font-semibold text-foreground hover:bg-accent" onClick={() => setLocation("/videos")}>View all <ArrowRight className="ml-2 h-4 w-4" /></Button></div>{trendingQuery.isLoading ? <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{[1, 2, 3].map((item) => <Card key={item} className="overflow-hidden"><div className="aspect-video animate-pulse bg-muted" /><CardContent className="space-y-2 p-4"><div className="h-4 w-4/5 animate-pulse rounded bg-muted" /><div className="h-3 w-2/5 animate-pulse rounded bg-muted" /></CardContent></Card>)}</div> : trendingQuery.data?.length ? <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{trendingQuery.data.map((video) => <Card key={video.id} className="group overflow-hidden transition hover:-translate-y-1 hover:shadow-lg"><button className="block w-full text-left" onClick={() => setLocation(`/videos?video=${video.id}`)}><div className="relative aspect-video bg-muted">{video.thumbnailUrl ? <img src={video.thumbnailUrl} alt="" className="h-full w-full object-cover" /> : <div className="grid h-full place-items-center"><Play className="h-10 w-10 text-primary" /></div>}<span className="absolute bottom-3 left-3 rounded-full bg-background/85 px-2 py-1 text-xs font-semibold backdrop-blur">{video.views.toLocaleString()} views</span></div><CardContent className="p-4"><h3 className="line-clamp-2 font-semibold group-hover:text-primary">{video.title}</h3><p className="mt-2 text-sm text-muted-foreground">Creator video · Watch the full story</p>{(watchProgress[`long:${video.id}`] ?? 0) > 0 && <div className="mt-3" aria-label={`${Math.round((watchProgress[`long:${video.id}`] ?? 0) * 100)} percent watched`}><div className="mb-1 flex justify-between text-[11px] text-muted-foreground"><span>Watched</span><span>{Math.round((watchProgress[`long:${video.id}`] ?? 0) * 100)}%</span></div><div className="h-1.5 overflow-hidden rounded-full bg-muted"><div className="h-full rounded-full bg-primary transition-all" style={{ width: `${Math.round((watchProgress[`long:${video.id}`] ?? 0) * 100)}%` }} /></div></div>}</CardContent></button></Card>)}</div> : <Card className="mx-auto max-w-xl border-border bg-card px-4 py-5 text-center text-sm text-muted-foreground">Trending videos will appear here as creators publish.</Card>}</section>
 
       {/* Features Section */}
       <section className="container max-w-6xl mx-auto px-4 py-8 sm:py-14">
@@ -128,7 +133,7 @@ export default function Home() {
       </section>
 
       {/* CTA Section */}
-      {!isAuthenticated && (
+      {!loading && !isAuthenticated && (
         <section className="container max-w-4xl mx-auto px-4 py-8 text-center sm:py-14">
           <Card className="bg-primary/5 border-primary/20">
             <CardHeader>

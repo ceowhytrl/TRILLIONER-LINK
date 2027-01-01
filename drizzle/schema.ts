@@ -874,6 +874,12 @@ export const sponsoredPosts = mysqlTable("sponsoredPosts", {
   startDate: timestamp("startDate").notNull(),
   endDate: timestamp("endDate"),
   status: mysqlEnum("status", ["active", "paused", "ended"]).default("active").notNull(),
+  /** Optional call-to-action shown on served ad cards. */
+  ctaLabel: varchar("ctaLabel", { length: 40 }),
+  ctaUrl: varchar("ctaUrl", { length: 500 }),
+  /** Boost checkout order; campaign serves only after gateway verification. */
+  orderId: varchar("orderId", { length: 80 }).unique(),
+  paymentVerifiedAt: timestamp("paymentVerifiedAt"),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
 });
 
@@ -1372,3 +1378,96 @@ export const safetyAuditLogs = mysqlTable("safetyAuditLogs", {
 }));
 export type SafetyAuditLog = typeof safetyAuditLogs.$inferSelect;
 export type InsertSafetyAuditLog = typeof safetyAuditLogs.$inferInsert;
+
+/** YouTube-style channel membership tiers set by a creator (monthly, BDT). */
+export const membershipTiers = mysqlTable("membershipTiers", {
+  id: int("id").autoincrement().primaryKey(),
+  creatorId: int("creatorId").notNull().references(() => users.id, { onDelete: "cascade" }),
+  name: varchar("name", { length: 60 }).notNull(),
+  priceMinor: int("priceMinor").notNull(),
+  currency: varchar("currency", { length: 3 }).default("BDT").notNull(),
+  perks: text("perks"),
+  isActive: boolean("isActive").default(true).notNull(),
+  sortOrder: int("sortOrder").default(0).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+}, (table) => ({
+  creatorIdx: index("membership_tiers_creator_idx").on(table.creatorId, table.isActive),
+}));
+export type MembershipTier = typeof membershipTiers.$inferSelect;
+export type InsertMembershipTier = typeof membershipTiers.$inferInsert;
+
+/**
+ * A viewer's paid membership of one channel. Status stays "pending" until a
+ * payment is verified with the gateway — never activated without payment.
+ */
+export const channelMemberships = mysqlTable("channelMemberships", {
+  id: int("id").autoincrement().primaryKey(),
+  memberId: int("memberId").notNull().references(() => users.id, { onDelete: "cascade" }),
+  creatorId: int("creatorId").notNull().references(() => users.id, { onDelete: "cascade" }),
+  tierId: int("tierId").notNull().references(() => membershipTiers.id),
+  status: mysqlEnum("status", ["pending", "active", "cancelled", "expired"]).default("pending").notNull(),
+  priceMinor: int("priceMinor").notNull(),
+  currency: varchar("currency", { length: 3 }).default("BDT").notNull(),
+  paymentMethod: mysqlEnum("paymentMethod", ["bkash", "nagad", "rocket", "upay", "card", "bank"]),
+  orderId: varchar("orderId", { length: 80 }).unique(),
+  providerTransactionId: varchar("providerTransactionId", { length: 128 }),
+  periodStart: timestamp("periodStart"),
+  periodEnd: timestamp("periodEnd"),
+  cancelledAt: timestamp("cancelledAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+}, (table) => ({
+  memberCreatorUnique: uniqueIndex("channel_memberships_member_creator_unique").on(table.memberId, table.creatorId),
+  creatorStatusIdx: index("channel_memberships_creator_status_idx").on(table.creatorId, table.status),
+}));
+export type ChannelMembership = typeof channelMemberships.$inferSelect;
+export type InsertChannelMembership = typeof channelMemberships.$inferInsert;
+
+/** TRILLIONER Premium subscription (ad-free). Pending until payment verified. */
+export const premiumSubscriptions = mysqlTable("premiumSubscriptions", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull().references(() => users.id, { onDelete: "cascade" }),
+  status: mysqlEnum("status", ["pending", "active", "cancelled", "expired"]).default("pending").notNull(),
+  priceMinor: int("priceMinor").notNull(),
+  currency: varchar("currency", { length: 3 }).default("BDT").notNull(),
+  paymentMethod: mysqlEnum("paymentMethod", ["bkash", "nagad", "rocket", "upay", "card", "bank"]),
+  orderId: varchar("orderId", { length: 80 }).unique(),
+  providerTransactionId: varchar("providerTransactionId", { length: 128 }),
+  periodStart: timestamp("periodStart"),
+  periodEnd: timestamp("periodEnd"),
+  cancelledAt: timestamp("cancelledAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+}, (table) => ({
+  userUnique: uniqueIndex("premium_subscriptions_user_unique").on(table.userId),
+}));
+export type PremiumSubscription = typeof premiumSubscriptions.$inferSelect;
+export type InsertPremiumSubscription = typeof premiumSubscriptions.$inferInsert;
+
+/** Creator opt-in for ads shown alongside their videos (YouTube-style toggle). */
+export const creatorAdSettings = mysqlTable("creatorAdSettings", {
+  id: int("id").autoincrement().primaryKey(),
+  creatorId: int("creatorId").notNull().references(() => users.id, { onDelete: "cascade" }),
+  videoAdsEnabled: boolean("videoAdsEnabled").default(false).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+}, (table) => ({
+  creatorUnique: uniqueIndex("creator_ad_settings_creator_unique").on(table.creatorId),
+}));
+export type CreatorAdSettings = typeof creatorAdSettings.$inferSelect;
+
+/** Server-side ad impression/click log; hostCreatorId credits video-page ads. */
+export const adEvents = mysqlTable("adEvents", {
+  id: int("id").autoincrement().primaryKey(),
+  adId: int("adId").notNull().references(() => sponsoredPosts.id, { onDelete: "cascade" }),
+  viewerId: int("viewerId").references(() => users.id, { onDelete: "set null" }),
+  hostCreatorId: int("hostCreatorId").references(() => users.id, { onDelete: "set null" }),
+  eventType: mysqlEnum("eventType", ["impression", "click"]).notNull(),
+  placement: mysqlEnum("placement", ["feed", "videos"]).default("feed").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+}, (table) => ({
+  hostIdx: index("ad_events_host_idx").on(table.hostCreatorId, table.eventType),
+  adIdx: index("ad_events_ad_idx").on(table.adId, table.eventType),
+}));
+export type AdEvent = typeof adEvents.$inferSelect;

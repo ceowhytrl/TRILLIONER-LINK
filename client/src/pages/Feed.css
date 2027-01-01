@@ -2,8 +2,10 @@
   max-width: 600px;
   margin: 0 auto;
   background: var(--background);
-  min-height: 100vh;
-  padding-bottom: 100px;
+  min-height: 100dvh;
+  /* BottomNav renders its own safe-area spacer after the page, so the
+     feed only needs a small breathing gap here. */
+  padding-bottom: calc(24px + env(safe-area-inset-bottom));
   color: var(--foreground);
 }
 
@@ -264,7 +266,7 @@
 /* Mobile */
 @media (max-width: 480px) {
   .feed-container {
-    padding-bottom: 80px;
+    padding-bottom: calc(24px + env(safe-area-inset-bottom));
   }
 
   .create-post-section {

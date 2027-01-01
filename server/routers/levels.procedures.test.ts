@@ -21,7 +21,15 @@ function database(mode: "stats" | "leaderboard", record: unknown, users: unknown
           from: vi.fn(() => ({ orderBy: vi.fn(() => ({ limit: vi.fn(() => ({ offset: vi.fn().mockResolvedValue(users) })) })) })),
         };
       }
-      return { from: vi.fn().mockResolvedValue(users) };
+      if (selectCount === 2) {
+        return { from: vi.fn().mockResolvedValue(users) };
+      }
+      // Batched identity lookup for leaderboard rows.
+      return {
+        from: vi.fn(() => ({
+          where: vi.fn().mockResolvedValue([{ id: 1, name: "Ayesha Rahman", handle: "ayesha", profileImage: null }]),
+        })),
+      };
     }),
     insert: vi.fn(() => ({ values: vi.fn().mockResolvedValue({}) })),
     update: vi.fn(() => ({ set: vi.fn(() => ({ where: vi.fn().mockResolvedValue({}) })) })),
@@ -43,7 +51,10 @@ describe("levels router procedures", () => {
     const users = [{ userId: 1, currentLevel: 8, totalFollowers: 100000 }];
     const databaseStub = database("leaderboard", null, users);
     vi.mocked(db.getRequiredDb).mockResolvedValue(databaseStub as never);
-    await expect(caller().getLeaderboard({ limit: 10, offset: 20 })).resolves.toMatchObject({ users, total: 1, limit: 10, offset: 20 });
+    await expect(caller().getLeaderboard({ limit: 10, offset: 20 })).resolves.toMatchObject({
+      users: [{ ...users[0], userName: "Ayesha Rahman", userHandle: "ayesha", userAvatar: null }],
+      total: 1, limit: 10, offset: 20,
+    });
   });
 });
 
@@ -83,9 +94,20 @@ describe("levels router lifecycle procedures", () => {
 
   it("returns top users using the requested limit", async () => {
     const users = [{ userId: 2, currentLevel: 10, totalFollowers: 1_000_000 }];
-    const databaseStub = { select: vi.fn(() => ({ from: vi.fn(() => ({ orderBy: vi.fn(() => ({ limit: vi.fn().mockResolvedValue(users) })) })) })) };
+    let selectCount = 0;
+    const databaseStub = {
+      select: vi.fn(() => {
+        selectCount += 1;
+        if (selectCount === 1) {
+          return { from: vi.fn(() => ({ orderBy: vi.fn(() => ({ limit: vi.fn().mockResolvedValue(users) })) })) };
+        }
+        return { from: vi.fn(() => ({ where: vi.fn().mockResolvedValue([{ id: 2, name: "Rahim Uddin", handle: "rahim", profileImage: "https://example.test/a.png" }]) })) };
+      }),
+    };
     vi.mocked(db.getRequiredDb).mockResolvedValue(databaseStub as never);
-    await expect(caller().getTopUsersByLevel({ limit: 5 })).resolves.toEqual(users);
-    expect(databaseStub.select).toHaveBeenCalledTimes(1);
+    await expect(caller().getTopUsersByLevel({ limit: 5 })).resolves.toEqual([
+      { ...users[0], userName: "Rahim Uddin", userHandle: "rahim", userAvatar: "https://example.test/a.png" },
+    ]);
+    expect(databaseStub.select).toHaveBeenCalledTimes(2);
   });
 });

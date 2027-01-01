@@ -7,16 +7,31 @@ import { protectedProcedure, publicProcedure, router } from "../_core/trpc.js";
 
 const streamIdInput = z.object({ streamId: z.string().min(1).max(120) });
 const pageInput = z.object({ limit: z.number().int().min(1).max(50).default(20), offset: z.number().int().nonnegative().default(0) });
-const rtmpBase = () => (process.env.STREAM_RTMP_BASE_URL ?? "rtmp://stream.example.com/live").replace(/\/$/, "");
-const hlsBase = () => (process.env.STREAM_HLS_BASE_URL ?? "https://stream.example.com/live").replace(/\/$/, "");
+const configuredBase = (value: string | undefined) => {
+  const base = value?.trim().replace(/\/$/, "");
+  // Never hand out placeholder/example transport URLs as if they were real.
+  if (!base || /(^|\.)example\.(com|org|net)([/:]|$)/i.test(base)) return null;
+  return base;
+};
+const rtmpBase = () => configuredBase(process.env.STREAM_RTMP_BASE_URL);
+const hlsBase = () => configuredBase(process.env.STREAM_HLS_BASE_URL);
+export const liveStreamingConfigured = () => Boolean(rtmpBase() && hlsBase());
+const NOT_CONNECTED = "Live streaming server is not connected yet. Please try again later.";
+/** Hides placeholder playback URLs stored before a real streaming server was connected. */
+const publicStreamUrl = (url: string | null) => (url && !/(^|\.)example\.(com|org|net)([/:]|$)/i.test(url) ? url : null);
 
 export const liveStreamRouter = router({
+  getStreamingStatus: publicProcedure.query(() => ({ configured: liveStreamingConfigured() })),
+
   startLiveStream: protectedProcedure.input(z.object({ title: z.string().trim().min(1).max(200), description: z.string().trim().max(2000).optional(), thumbnail: z.string().url().optional(), isPublic: z.boolean().default(true) })).mutation(async ({ input, ctx }) => {
+    const rtmp = rtmpBase();
+    const hls = hlsBase();
+    if (!rtmp || !hls) throw new TRPCError({ code: "PRECONDITION_FAILED", message: NOT_CONNECTED });
     const db = await getRequiredDb();
     const streamId = `stream-${ctx.user.id}-${Date.now()}`;
     const streamKey = `${ctx.user.id}-${crypto.randomUUID()}`;
-    const rtmpUrl = `${rtmpBase()}/${streamKey}`;
-    const hlsUrl = `${hlsBase()}/${streamKey}/index.m3u8`;
+    const rtmpUrl = `${rtmp}/${streamKey}`;
+    const hlsUrl = `${hls}/${streamKey}/index.m3u8`;
     await db.insert(liveStreams).values({ streamId, creatorId: ctx.user.id, title: input.title, description: input.description || null, thumbnail: input.thumbnail || null, isPublic: input.isPublic, status: "ready", streamKey, rtmpUrl, hlsUrl });
     return { streamId, rtmpUrl, hlsUrl, streamKey, status: "ready", createdAt: new Date() };
   }),
@@ -33,21 +48,28 @@ export const liveStreamRouter = router({
     const db = await getRequiredDb();
     const streams = await db.select({ id: liveStreams.streamId, userId: liveStreams.creatorId, title: liveStreams.title, description: liveStreams.description, thumbnail: liveStreams.thumbnail, viewerCount: liveStreams.viewerCount, startedAt: liveStreams.startedAt, hlsUrl: liveStreams.hlsUrl, status: liveStreams.status, creatorName: users.name, creatorHandle: users.handle, creatorAvatar: users.profileImage }).from(liveStreams).leftJoin(users, eq(liveStreams.creatorId, users.id)).where(and(eq(liveStreams.isPublic, true), eq(liveStreams.status, "live"))).orderBy(desc(liveStreams.startedAt)).limit(input.limit).offset(input.offset);
     const totalRows = await db.select({ id: liveStreams.id }).from(liveStreams).where(and(eq(liveStreams.isPublic, true), eq(liveStreams.status, "live")));
-    return { streams, total: totalRows.length };
+    return { streams: streams.map((stream) => ({ ...stream, hlsUrl: publicStreamUrl(stream.hlsUrl) })), total: totalRows.length };
   }),
 
   getStreamDetails: publicProcedure.input(streamIdInput).query(async ({ input }) => {
     const db = await getRequiredDb();
     const [stream] = await db.select({ id: liveStreams.streamId, userId: liveStreams.creatorId, title: liveStreams.title, description: liveStreams.description, thumbnail: liveStreams.thumbnail, viewerCount: liveStreams.viewerCount, startedAt: liveStreams.startedAt, endedAt: liveStreams.endedAt, hlsUrl: liveStreams.hlsUrl, status: liveStreams.status, creatorName: users.name, creatorHandle: users.handle, creatorAvatar: users.profileImage }).from(liveStreams).leftJoin(users, eq(liveStreams.creatorId, users.id)).where(eq(liveStreams.streamId, input.streamId)).limit(1);
     if (!stream) throw new TRPCError({ code: "NOT_FOUND", message: "Live stream not found." });
-    return stream;
+    return { ...stream, hlsUrl: publicStreamUrl(stream.hlsUrl) };
   }),
 
   getUserLiveStreams: protectedProcedure.input(pageInput).query(async ({ input, ctx }) => {
     const db = await getRequiredDb();
     const streams = await db.select().from(liveStreams).where(eq(liveStreams.creatorId, ctx.user.id)).orderBy(desc(liveStreams.createdAt)).limit(input.limit).offset(input.offset);
     const totalRows = await db.select({ id: liveStreams.id }).from(liveStreams).where(eq(liveStreams.creatorId, ctx.user.id));
-    return { streams, total: totalRows.length };
+    return {
+      streams: streams.map((stream) => ({
+        ...stream,
+        rtmpUrl: publicStreamUrl(stream.rtmpUrl),
+        hlsUrl: publicStreamUrl(stream.hlsUrl),
+      })),
+      total: totalRows.length,
+    };
   }),
 
   addStreamViewer: publicProcedure.input(streamIdInput).mutation(async ({ input }) => {

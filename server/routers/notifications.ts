@@ -31,7 +31,7 @@ export const notificationsRouter = router({
 
   getBellFeed: protectedProcedure.input(z.object({ limit: z.number().int().min(1).max(30).default(8), category: notificationCategory.default("all") })).query(async ({ ctx, input }) => {
     const db = await getRequiredDb();
-    return db.select({ id: notifications.id, type: notifications.type, message: notifications.message, isRead: notifications.isRead, createdAt: notifications.createdAt, fromUserId: notifications.fromUserId, fromUserName: users.name, fromUserImage: users.profileImage, postId: notifications.postId, videoId: notifications.videoId, commentId: notifications.commentId })
+    return db.select({ id: notifications.id, type: notifications.type, message: notifications.message, isRead: notifications.isRead, createdAt: notifications.createdAt, fromUserId: notifications.fromUserId, fromUserName: users.name, fromUserHandle: users.handle, fromUserImage: users.profileImage, postId: notifications.postId, videoId: notifications.videoId, commentId: notifications.commentId })
       .from(notifications).leftJoin(users, eq(notifications.fromUserId, users.id))
       .where(categoryWhere(ctx.user.id, input.category)).orderBy(desc(notifications.createdAt)).limit(input.limit);
   }),

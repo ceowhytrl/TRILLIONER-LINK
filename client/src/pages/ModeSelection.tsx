@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -21,7 +21,7 @@ export default function ModeSelection() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-secondary via-secondary to-background flex items-center justify-center p-4">
+    <div className="relative min-h-dvh overflow-x-clip bg-background flex items-center justify-center p-4 text-foreground">
       {/* Background animations */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-0 right-0 w-96 h-96 bg-accent rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
@@ -30,8 +30,12 @@ export default function ModeSelection() {
 
       <div className="relative z-10 w-full max-w-6xl">
         <div className="text-center mb-12">
-          <h1 className="text-5xl font-bold bg-gradient-to-r from-[#0866ff] via-[#0866ff] to-blue-600 bg-clip-text text-transparent mb-4">
-            Choose Creator Mode
+          <img src="/icon.svg" alt="TRILLIONER LINK logo" className="mx-auto mb-4 h-16 w-16 rounded-3xl" />
+          <p className="mb-2 whitespace-nowrap text-lg font-extrabold tracking-tight text-foreground">
+            TRILLIONER<span className="text-[#0866ff]"> LINK</span>
+          </p>
+          <h1 className="text-3xl font-bold text-foreground mb-4 sm:text-5xl">
+            Choose Your Mode
           </h1>
           <p className="text-xl text-muted-foreground">
             Select how you want to use TRILLIONER LINK
@@ -40,7 +44,7 @@ export default function ModeSelection() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {/* Creator Mode */}
-          <Card className="p-8 shadow-2xl border-0 bg-card backdrop-blur hover:shadow-3xl transition transform hover:scale-105 cursor-pointer">
+          <Card className="p-8 shadow-2xl border-0 bg-card backdrop-blur transition transform md:hover:scale-[1.02] cursor-pointer">
             <div className="text-center">
               <div className="inline-block p-4 bg-red-500/15 rounded-full mb-6">
                 <Play className="w-12 h-12 text-red-600" />
@@ -72,7 +76,7 @@ export default function ModeSelection() {
               <Button
                 onClick={() => handleModeSelect("creator")}
                 disabled={setModeMutation.isPending}
-                className="w-full bg-red-600 hover:bg-red-700 text-white font-semibold py-3 rounded-lg transition"
+                className="w-full bg-red-600 hover:bg-red-700 text-white font-semibold py-3 rounded-lg transition disabled:opacity-60"
               >
                 {setModeMutation.isPending ? "Selecting..." : "Choose Creator Mode"}
               </Button>
@@ -80,7 +84,7 @@ export default function ModeSelection() {
           </Card>
 
           {/* Social Mode */}
-          <Card className="p-8 shadow-2xl border-0 bg-card backdrop-blur hover:shadow-3xl transition transform hover:scale-105 cursor-pointer">
+          <Card className="p-8 shadow-2xl border-0 bg-card backdrop-blur transition transform md:hover:scale-[1.02] cursor-pointer">
             <div className="text-center">
               <div className="inline-block p-4 bg-blue-500/15 rounded-full mb-6">
                 <Share2 className="w-12 h-12 text-blue-600" />
@@ -112,7 +116,7 @@ export default function ModeSelection() {
               <Button
                 onClick={() => handleModeSelect("social")}
                 disabled={setModeMutation.isPending}
-                className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg transition"
+                className="w-full bg-[#0866ff] hover:bg-[#0756d6] text-white font-semibold py-3 rounded-lg transition disabled:opacity-60"
               >
                 {setModeMutation.isPending ? "Selecting..." : "Choose Social Mode"}
               </Button>
@@ -123,6 +127,12 @@ export default function ModeSelection() {
         <div className="mt-12 text-center">
           <p className="text-muted-foreground mb-4">
             You can change your mode anytime in settings
+          </p>
+          <p className="text-muted-foreground mb-4">
+            Already have an account?{" "}
+            <a href="/login" className="font-semibold text-[#0866ff] hover:underline">
+              Sign in
+            </a>
           </p>
           <Button
             variant="outline"

@@ -43,7 +43,7 @@ export default function Level() {
   const currentLevel = stats?.currentLevel ?? 1;
 
   return (
-    <main className="min-h-screen bg-background px-4 py-6 text-foreground sm:px-6">
+    <main className="min-h-dvh bg-background px-4 pt-6 pb-[calc(2rem+env(safe-area-inset-bottom))] text-foreground sm:px-6">
       <div className="mx-auto max-w-2xl space-y-5">
         <header>
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#3ea6ff]">
@@ -64,7 +64,19 @@ export default function Level() {
               Please try again in a moment.
             </p>
           </Card>
-        ) : stats ? (
+        ) : (
+          <>
+            {/* Fallback while stats are missing: badge + progress stay
+                visible instead of an empty card. */}
+            {!stats && (
+              <Card className="border-border bg-card p-5">
+                <LevelBadge level={1} followers={0} size="lg" showDescription />
+                <div className="mt-4">
+                  <LevelProgressBar currentLevel={1} followers={0} showDetails />
+                </div>
+              </Card>
+            )}
+            {stats && (
           <>
             <Card className="border-border bg-card p-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
@@ -110,7 +122,9 @@ export default function Level() {
               </div>
             </Card>
           </>
-        ) : null}
+            )}
+          </>
+        )}
 
         <button
           type="button"

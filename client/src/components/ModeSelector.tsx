@@ -61,7 +61,7 @@ export const ModeSelector: React.FC<ModeSelectorProps> = ({
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Social Mode Card */}
         <Card
-          className={`p-8 cursor-pointer transition-all transform hover:scale-105 ${
+          className={`p-8 cursor-pointer transition-all transform md:hover:scale-[1.02] ${
             selectedMode === "social"
               ? "ring-2 ring-[#3ea6ff] bg-secondary"
               : "hover:shadow-lg"
@@ -105,11 +105,7 @@ export const ModeSelector: React.FC<ModeSelectorProps> = ({
                 handleModeSelect("social");
               }}
               disabled={isLoading}
-              className={`w-full ${
-                selectedMode === "social"
-                  ? "bg-[#0866ff] hover:bg-[#0866ff]"
-                  : "bg-secondary text-muted-foreground hover:bg-secondary"
-              }`}
+              className="w-full bg-[#0866ff] font-semibold text-white hover:bg-[#0756d6] disabled:opacity-60"
             >
               {selectedMode === "social" && isLoading ? "Setting up..." : "Choose Social Mode"}
             </Button>
@@ -118,9 +114,9 @@ export const ModeSelector: React.FC<ModeSelectorProps> = ({
 
         {/* Creator Mode Card */}
         <Card
-          className={`p-8 cursor-pointer transition-all transform hover:scale-105 ${
+          className={`p-8 cursor-pointer transition-all transform md:hover:scale-[1.02] ${
             selectedMode === "creator"
-              ? "ring-2 ring-red-500 bg-red-50"
+              ? "ring-2 ring-red-500 bg-red-500/10"
               : "hover:shadow-lg"
           }`}
           onClick={() => handleModeSelect("creator")}
@@ -162,11 +158,7 @@ export const ModeSelector: React.FC<ModeSelectorProps> = ({
                 handleModeSelect("creator");
               }}
               disabled={isLoading}
-              className={`w-full ${
-                selectedMode === "creator"
-                  ? "bg-red-600 hover:bg-red-700"
-                  : "bg-secondary text-muted-foreground hover:bg-secondary"
-              }`}
+              className="w-full bg-red-600 font-semibold text-white hover:bg-red-700 disabled:opacity-60"
             >
               {selectedMode === "creator" && isLoading ? "Setting up..." : "Choose Creator Mode"}
             </Button>

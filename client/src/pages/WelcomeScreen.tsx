@@ -25,12 +25,16 @@ export const WelcomeScreen: React.FC = () => {
     }, 1000);
   };
 
-  if (isLoading) {
+  // Hold while loading, and while the already-selected redirect to "/"
+  // is in flight, so the mode picker never flashes for returning users.
+  if (isLoading || currentMode?.modeSelected) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-background to-muted">
-        <div className="animate-pulse">
-          <div className="h-12 w-48 bg-muted rounded-lg mb-4" />
-          <div className="h-6 w-64 bg-muted rounded-lg" />
+      <div className="min-h-dvh flex items-center justify-center bg-background text-foreground" aria-busy="true" aria-label="Loading">
+        <div className="flex flex-col items-center gap-4">
+          <img src="/icon.svg" alt="" className="h-14 w-14 animate-pulse rounded-2xl" />
+          <p className="whitespace-nowrap text-lg font-extrabold tracking-tight">
+            TRILLIONER<span className="text-[#0866ff]"> LINK</span>
+          </p>
         </div>
       </div>
     );
@@ -41,9 +45,10 @@ export const WelcomeScreen: React.FC = () => {
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="text-center mb-12">
-          <div className="inline-block mb-4">
-            <div className="whitespace-nowrap text-3xl font-bold bg-gradient-to-r from-[#0866ff] to-blue-600 bg-clip-text text-transparent sm:text-5xl">
-              TRILLIONER LINK
+          <img src="/icon.svg" alt="TRILLIONER LINK logo" className="mx-auto mb-4 h-16 w-16 rounded-3xl" />
+          <div className="mb-4">
+            <div className="whitespace-nowrap text-2xl font-extrabold tracking-tight text-foreground min-[400px]:text-3xl sm:text-5xl">
+              TRILLIONER<span className="text-[#0866ff]"> LINK</span>
             </div>
           </div>
           <p className="text-muted-foreground text-lg">
@@ -56,6 +61,12 @@ export const WelcomeScreen: React.FC = () => {
 
         {/* Footer */}
         <div className="mt-16 text-center text-muted-foreground text-sm">
+          <p className="mb-3">
+            Already have an account?{" "}
+            <a href="/login" className="font-semibold text-[#0866ff] hover:underline">
+              Sign in
+            </a>
+          </p>
           <p>
             By choosing a mode, you agree to our{" "}
             <a href="/terms" className="text-[#3ea6ff] hover:underline">

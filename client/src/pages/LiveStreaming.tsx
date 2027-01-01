@@ -11,6 +11,8 @@ export default function LiveStreaming() {
   const { isAuthenticated, user } = useAuth();
   const utils = trpc.useUtils();
   const streamsQuery = trpc.liveStream.getActiveLiveStreams.useQuery({ limit: 20, offset: 0 }, { retry: false, refetchInterval: 30_000 });
+  const streamingStatus = trpc.liveStream.getStreamingStatus.useQuery(undefined, { retry: false, staleTime: 60_000 });
+  const streamingConfigured = streamingStatus.data?.configured ?? true;
   const activeStreams = streamsQuery.data?.streams ?? [];
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const selectedStream = activeStreams.find((s) => s.id === selectedId) ?? null;
@@ -66,10 +68,17 @@ export default function LiveStreaming() {
         <h1><Radio size={28} /> Live Streaming</h1>
         {isAuthenticated && (myStream
           ? <Button className="stop-btn" onClick={() => endStream.mutate({ streamId: myStream.streamId })} disabled={endStream.isPending}>Stop Stream</Button>
-          : <Button className="start-btn" onClick={handleStartStream} disabled={startStream.isPending}>Go live</Button>)}
+          : <Button className="start-btn" onClick={handleStartStream} disabled={startStream.isPending || !streamingConfigured}>Go live</Button>)}
       </div>
 
-      {isAuthenticated && !myStream && (
+      {isAuthenticated && !streamingConfigured && (
+        <div className="start-stream-form">
+          <div className="form-info" role="status">
+            <p>Live streaming server is not connected yet, so going live is unavailable right now. You can still watch streams below when someone is live.</p>
+          </div>
+        </div>
+      )}
+      {isAuthenticated && streamingConfigured && !myStream && (
         <div className="start-stream-form">
           <div className="form-group">
             <label>Stream Title</label>
@@ -161,7 +170,7 @@ export default function LiveStreaming() {
 
       <div className="streams-list-section">
         <h2>Active Live Streams</h2>
-        {activeStreams.length === 0 ? <p style={{ padding: 16 }}>No one is live right now. Check back later, or go live yourself.</p> : (
+        {activeStreams.length === 0 ? <div className="grid min-h-[30vh] place-items-center p-8 text-center"><p className="max-w-sm text-sm text-muted-foreground">No one is live right now. Check back later, or go live yourself.</p></div> : (
           <div className="streams-grid">
             {activeStreams.map((stream) => (
               <div key={stream.id} className={`stream-card ${selectedId === stream.id ? "active" : ""}`} onClick={() => setSelectedId(stream.id)}>

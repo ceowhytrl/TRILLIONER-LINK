@@ -519,3 +519,7 @@
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   }
 }
+
+.start-stream-form input::placeholder,
+.chat-input-form input::placeholder { color: var(--muted-foreground); }
+.no-stream-selected { min-height: 320px; }

@@ -13,6 +13,7 @@ import { KYCForm } from "@/components/KYCForm";
 import { SocialLinking } from "@/components/SocialLinking";
 import { VerificationStatusTracker } from "@/components/VerificationStatusTracker";
 import { trpc } from "@/lib/trpc";
+import { toast } from "sonner";
 import "./Settings.css";
 
 export default function Settings() {
@@ -22,6 +23,7 @@ export default function Settings() {
   const darkMode = theme === "dark";
   const { language, changeLanguage } = useTranslation();
   const [showModeSelector, setShowModeSelector] = useState(false);
+  const [showDeleteDialog, setShowDeleteDialog] = useState(false);
   const [activeTab, setActiveTab] = useState("account");
   const [verificationSection, setVerificationSection] = useState<"human" | "kyc" | "accounts">("human");
   const [notifications, setNotifications] = useState<Record<string, boolean>>(() => {
@@ -53,9 +55,9 @@ export default function Settings() {
   if (!isAuthenticated) {
     return (
       <div className="settings-container">
-        <div className="loading">
+        <div className="loading flex min-h-[70vh] flex-col items-center justify-center text-center">
           <p>Please log in to access settings</p>
-          <Button onClick={() => setLocation("/signup")} className="mt-4">
+          <Button onClick={() => setLocation("/signup")} className="mt-4 bg-[#0866ff] text-white hover:bg-[#0756d6]">
             Sign In
           </Button>
         </div>
@@ -251,9 +253,21 @@ export default function Settings() {
                 <LogOut size={18} />
                 Log Out
               </button>
-              <button className="danger-btn delete" onClick={() => { if (window.confirm("Delete your account permanently? This cannot be undone.")) window.alert("Account deletion is handled by support for safety. Please contact support to delete your account."); }}>Delete Account</button>
+              <button className="danger-btn delete" onClick={() => setShowDeleteDialog(true)}>Delete Account</button>
             </div>
           </div>
+          {showDeleteDialog && (
+            <div className="fixed inset-0 z-50 grid place-items-center bg-black/60 p-4" role="dialog" aria-modal="true" aria-labelledby="delete-account-title">
+              <div className="w-full max-w-sm rounded-2xl border border-border bg-card p-6 text-card-foreground shadow-2xl">
+                <h2 id="delete-account-title" className="text-lg font-bold">Delete your account?</h2>
+                <p className="mt-2 text-sm text-muted-foreground">This cannot be undone. For your safety, account deletion is handled by support — please contact support to delete your account.</p>
+                <div className="mt-5 flex gap-2">
+                  <Button variant="outline" className="flex-1 border-border bg-secondary text-foreground hover:bg-accent" onClick={() => setShowDeleteDialog(false)}>Cancel</Button>
+                  <Button variant="destructive" className="flex-1" onClick={() => { setShowDeleteDialog(false); toast.info("Please contact support to delete your account."); }}>Contact support</Button>
+                </div>
+              </div>
+            </div>
+          )}
         </>
       )}
 
@@ -269,9 +283,9 @@ export default function Settings() {
           </div>
           <div className="mb-6"><VerificationStatusTracker /></div>
           <div className="flex flex-wrap gap-2 border-b pb-4 mb-6">
-            <Button variant={verificationSection === "human" ? "default" : "outline"} onClick={() => setVerificationSection("human")}>Human Verification</Button>
-            <Button variant={verificationSection === "kyc" ? "default" : "outline"} onClick={() => setVerificationSection("kyc")}>Monetization KYC</Button>
-            <Button variant={verificationSection === "accounts" ? "default" : "outline"} onClick={() => setVerificationSection("accounts")}>Linked Accounts</Button>
+            <Button variant={verificationSection === "human" ? "default" : "outline"} className={verificationSection === "human" ? "bg-[#0866ff] text-white hover:bg-[#0756d6]" : undefined} onClick={() => setVerificationSection("human")}>Human Verification</Button>
+            <Button variant={verificationSection === "kyc" ? "default" : "outline"} className={verificationSection === "kyc" ? "bg-[#0866ff] text-white hover:bg-[#0756d6]" : undefined} onClick={() => setVerificationSection("kyc")}>Monetization KYC</Button>
+            <Button variant={verificationSection === "accounts" ? "default" : "outline"} className={verificationSection === "accounts" ? "bg-[#0866ff] text-white hover:bg-[#0756d6]" : undefined} onClick={() => setVerificationSection("accounts")}>Linked Accounts</Button>
           </div>
           {verificationSection === "human" && (
             <div className="space-y-4">

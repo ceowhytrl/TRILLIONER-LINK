@@ -16,6 +16,8 @@ export function AdsDashboard() {
     budget: "",
     startDate: new Date().toISOString().split("T")[0],
     phone: "",
+    ctaLabel: "",
+    ctaUrl: "",
     payMethod: "bkash" as "bkash" | "nagad" | "rocket" | "upay" | "card" | "bank",
   });
   const initiatePayment = trpc.payment.initiatePayment.useMutation();
@@ -45,22 +47,26 @@ export function AdsDashboard() {
     try {
       if (!/^01[3-9]\d{8}$/.test(formData.phone.trim())) { toast.error("Enter your real mobile number (01XXXXXXXXX) to pay for this boost."); return; }
       if (!user?.email) { toast.error("Add an email address to your account before paying."); return; }
+      const orderId = `BOOST-${user.id}-${Date.now()}`;
       await createAdMutation.mutateAsync({
         postId: formData.postId,
         budget: formData.budget,
         startDate: new Date(formData.startDate),
+        ctaLabel: formData.ctaLabel.trim() || undefined,
+        ctaUrl: formData.ctaUrl.trim() || undefined,
+        orderId,
       });
       const pay = await initiatePayment.mutateAsync({
         amount: Number(formData.budget), productName: `Boost post #${formData.postId}`,
         customerName: user.name || "User", customerEmail: user.email,
         customerPhone: formData.phone.trim(), paymentMethod: formData.payMethod,
-        orderId: `BOOST-${Date.now()}`, currency: "BDT",
+        orderId, currency: "BDT",
       });
       if (pay.GatewayPageURL || pay.redirectGatewayURL) { window.location.href = (pay.GatewayPageURL || pay.redirectGatewayURL) as string; return; }
       setFormData({
         postId: 0,
         budget: "",
-        startDate: new Date().toISOString().split("T")[0], phone: "", payMethod: "bkash",
+        startDate: new Date().toISOString().split("T")[0], phone: "", ctaLabel: "", ctaUrl: "", payMethod: "bkash",
       });
     } catch (error) {
       if (error instanceof Error && /gateway|mobile|email/i.test(error.message)) toast.error(error.message);
@@ -120,11 +126,11 @@ export function AdsDashboard() {
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-foreground mb-2">Budget</label>
+                <label className="block text-sm font-medium text-foreground mb-2">Budget (BDT)</label>
                 <Input
                   value={formData.budget}
                   onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
-                  placeholder="Enter budget amount"
+                  placeholder="Enter budget amount in BDT (৳50 per 1,000 impressions)"
                   className="bg-secondary border-border text-foreground"
                   required
                 />
@@ -139,6 +145,17 @@ export function AdsDashboard() {
                   required
                 />
               </div>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label className="block text-sm font-medium text-foreground mb-2">Button text (optional)</label>
+                  <Input value={formData.ctaLabel} onChange={(e) => setFormData({ ...formData, ctaLabel: e.target.value })} placeholder="Learn more" maxLength={40} className="bg-secondary border-border text-foreground" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-foreground mb-2">Button link (optional)</label>
+                  <Input value={formData.ctaUrl} onChange={(e) => setFormData({ ...formData, ctaUrl: e.target.value })} placeholder="https://your-site.example" className="bg-secondary border-border text-foreground" />
+                </div>
+              </div>
+              <p className="text-sm text-muted-foreground">Your sponsored card is labeled “Ad · Sponsored” in the feed and on opted-in video pages. The campaign goes live only after the boost payment is verified — if the payment gateway is not connected yet, it stays pending and no money is taken.</p>
               <div>
                 <label className="block text-sm font-medium text-foreground mb-2">Pay for boost with</label>
                 <div className="flex flex-wrap gap-2">
@@ -186,21 +203,22 @@ export function AdsDashboard() {
                               : "bg-red-600"
                         }`}
                       >
-                        {ad.status.toUpperCase()}
+                        {ad.status === "paused" && !ad.paymentVerifiedAt ? "PENDING PAYMENT" : ad.status.toUpperCase()}
                       </span>
                     </div>
 
                     <div className="space-y-2 text-sm text-foreground mb-4">
-                      <p>💰 Budget: ${ad.budget}</p>
-                      <p>💸 Spent: ${ad.spent}</p>
+                      <p>💰 Budget: ৳{ad.budget}</p>
+                      <p>💸 Spent: ৳{ad.spent}</p>
                       <p>👁️ Impressions: {ad.impressions}</p>
                       <p>🖱️ Clicks: {ad.clicks}</p>
                       <p>📊 CTR: {calculateCTR(ad)}%</p>
-                      <p>💵 CPC: ${calculateCPC(ad)}</p>
+                      <p>💵 CPC: ৳{calculateCPC(ad)}</p>
                     </div>
 
+                    {ad.status === "paused" && !ad.paymentVerifiedAt && <p className="mb-3 text-sm text-amber-700 dark:text-amber-300">Pending payment — this campaign is not live and no money was taken. It activates after the boost payment is verified with the payment gateway.</p>}
                     <div className="flex gap-2">
-                      {ad.status !== "active" && (
+                      {ad.status !== "active" && ad.paymentVerifiedAt && (
                         <Button
                           onClick={() => handleUpdateAdStatus(ad.id, "active")}
                           size="sm"

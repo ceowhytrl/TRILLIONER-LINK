@@ -1,7 +1,6 @@
 import React, { useMemo, useState } from 'react';
-import { Heart, MessageCircle, Share2, Settings, Edit2, UserPlus, UserCheck, ShieldCheck, Download, Clock3, History, Trophy } from 'lucide-react';
+import { Heart, Share2, Settings, Edit2, UserPlus, UserCheck, ShieldCheck, Download, Clock3, History, Trophy } from 'lucide-react';
 import { ModeIndicator } from '@/components/ModeIndicator';
-import { DualModeButton } from '@/components/DualModeButton';
 import { ModeStatistics } from '@/components/ModeStatistics';
 import { LevelBadge } from '@/components/LevelBadge';
 import { trpc } from '@/lib/trpc';
@@ -20,11 +19,98 @@ interface UserProfile {
   isFollowing: boolean;
 }
 
-interface Post {
+interface ProfilePost {
   id: number;
-  image: string;
+  content: string;
+  imageUrl: string | null;
+  videoUrl: string | null;
   likes: number;
   comments: number;
+  shares: number;
+  createdAt: Date | string;
+  authorName?: string | null;
+  authorHandle?: string | null;
+  authorAvatar?: string | null;
+  collectionName?: string;
+}
+
+interface ProfileVideo {
+  id: number;
+  title: string;
+  description: string | null;
+  videoUrl: string;
+  thumbnailUrl: string | null;
+  views: number;
+  likes: number;
+  comments: number;
+  createdAt: Date | string;
+}
+
+function PostCard({ post, fallbackName }: { post: ProfilePost; fallbackName: string }) {
+  const author = post.authorName || (post.authorHandle ? `@${post.authorHandle}` : fallbackName);
+  return (
+    <article className="overflow-hidden rounded-2xl border border-border bg-card text-card-foreground">
+      <div className="flex items-center gap-3 p-4 pb-0">
+        {post.authorAvatar ? (
+          <img src={post.authorAvatar} alt="" className="h-10 w-10 shrink-0 rounded-full object-cover" />
+        ) : (
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-secondary font-semibold text-foreground">
+            {author.replace(/^@/, "").trim().charAt(0).toUpperCase() || "?"}
+          </span>
+        )}
+        <div className="min-w-0">
+          <p className="truncate text-sm font-semibold text-foreground">
+            {author}
+            {post.authorName && post.authorHandle ? (
+              <span className="font-normal text-muted-foreground"> @{post.authorHandle}</span>
+            ) : null}
+          </p>
+          <p className="text-xs text-muted-foreground">
+            {new Date(post.createdAt).toLocaleDateString()}
+            {post.collectionName ? ` · Saved in ${post.collectionName}` : ""}
+          </p>
+        </div>
+      </div>
+      {post.content && <p className="whitespace-pre-wrap break-words p-4 pb-0 text-sm text-foreground">{post.content}</p>}
+      {post.imageUrl && <img src={post.imageUrl} alt="Post content" className="mt-4 max-h-96 w-full object-cover" />}
+      {post.videoUrl && <video src={post.videoUrl} controls playsInline className="mt-4 max-h-96 w-full bg-black" />}
+      <div className="flex gap-4 p-4 text-xs text-muted-foreground">
+        <span>{post.likes.toLocaleString()} likes</span>
+        <span>{post.comments.toLocaleString()} comments</span>
+        <span>{post.shares.toLocaleString()} shares</span>
+      </div>
+    </article>
+  );
+}
+
+function VideoCard({ video, onOpen }: { video: ProfileVideo; onOpen: () => void }) {
+  return (
+    <article className="overflow-hidden rounded-2xl border border-border bg-card text-card-foreground">
+      <video src={video.videoUrl} poster={video.thumbnailUrl ?? undefined} controls playsInline preload="metadata" className="aspect-video w-full bg-black object-contain" />
+      <div className="p-4">
+        <button type="button" onClick={onOpen} className="text-left font-semibold text-foreground hover:underline">
+          {video.title}
+        </button>
+        {video.description && <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">{video.description}</p>}
+        <p className="mt-2 text-xs text-muted-foreground">
+          {video.views.toLocaleString()} views · {video.likes.toLocaleString()} likes · {video.comments.toLocaleString()} comments · {new Date(video.createdAt).toLocaleDateString()}
+        </p>
+      </div>
+    </article>
+  );
+}
+
+function TabState({ message, actionLabel, onAction }: { message: string; actionLabel?: string; onAction?: () => void }) {
+  return (
+    <div className="col-span-full rounded-2xl border border-border bg-card p-10 text-center text-muted-foreground">
+      <p>{message}</p>
+      {actionLabel && onAction && (
+        <button type="button" onClick={onAction} className="mt-4 rounded-full bg-[#0866ff] px-5 py-2 text-sm font-semibold text-white">
+          {actionLabel}
+        </button>
+      )}
+    </div>
+  );
 }
 
 export default function Profile() {
@@ -51,10 +137,19 @@ export default function Profile() {
     isFollowing: false,
   };
 
-  const posts: Post[] = [];
-
-  const [isFollowing, setIsFollowing] = useState(user.isFollowing);
   const [activeTab, setActiveTab] = useState<'posts' | 'videos' | 'saved'>('posts');
+  const ownPosts = trpc.feed.getUserPosts.useQuery(
+    { userId: profile?.id ?? 0, limit: 30, offset: 0 },
+    { enabled: !!profile?.id, retry: false },
+  );
+  const ownVideos = trpc.videos.getUserVideos.useQuery(
+    { userId: profile?.id ?? 0, limit: 30, offset: 0 },
+    { enabled: !!profile?.id, retry: false },
+  );
+  const savedPosts = trpc.collections.getMySavedPosts.useQuery(
+    { limit: 30 },
+    { enabled: !!profile?.id, retry: false },
+  );
 
   return (
     <div className="profile-container">
@@ -108,14 +203,8 @@ export default function Profile() {
             {kycStatus && <div className="mt-4 rounded-xl border border-amber-300/20 bg-amber-300/5 px-3 py-2 text-xs text-foreground"><span className="font-semibold text-amber-700 dark:text-amber-200">Identity verification:</span> {kycStatus.status === "approved" ? "Approved" : kycStatus.status === "pending" ? "Under review" : kycStatus.status === "rejected" ? "Needs resubmission" : "Not submitted"}. KYC is only used for monetization and payouts.</div>}
             
             <div className="profile-actions">
-              {currentMode && (
-                <DualModeButton
-                  targetUserId={user.id}
-                  currentMode={currentMode.currentMode}
-                />
-              )}
-              <button type="button" className="action-btn secondary" onClick={() => setLocation("/messages")}>
-                <MessageCircle size={18} /> Message
+              <button type="button" className="action-btn secondary" onClick={() => setLocation("/profile-edit")}>
+                <Edit2 size={18} /> Edit profile
               </button>
               <button
                 type="button"
@@ -170,44 +259,47 @@ export default function Profile() {
       </div>
 
 
-      {/* Posts Grid */}
       {activeTab === 'posts' && (
-        <div className="posts-grid">
-          {posts.length === 0 && (
-            <div className="empty-state">
-              <p>No posts yet</p>
-              <button type="button" onClick={() => setLocation("/feed?create=1")} className="mt-3 rounded-full bg-[#0866ff] px-5 py-2 text-sm font-semibold text-white">Create your first post</button>
-            </div>
+        <div className="mx-auto grid max-w-[1200px] gap-4 px-5 py-10 sm:grid-cols-2 lg:grid-cols-3">
+          {!profile?.id || ownPosts.isLoading ? (
+            <TabState message="Loading your posts…" />
+          ) : ownPosts.isError ? (
+            <TabState message="Your posts could not be loaded. Please try again." actionLabel="Try again" onAction={() => void ownPosts.refetch()} />
+          ) : (ownPosts.data?.posts.length ?? 0) === 0 ? (
+            <TabState message="No posts yet" actionLabel="Create your first post" onAction={() => setLocation("/feed?create=1")} />
+          ) : (
+            ownPosts.data!.posts.map((post) => <PostCard key={post.id} post={post} fallbackName={user.name} />)
           )}
-          {posts.map((post) => (
-            <div key={post.id} className="post-thumbnail">
-              <div className="post-image">{post.image}</div>
-              <div className="post-overlay">
-                <div className="post-stats">
-                  <span>❤️ {post.likes.toLocaleString()}</span>
-                  <span>💬 {post.comments}</span>
-                </div>
-              </div>
-            </div>
-          ))}
         </div>
       )}
 
-      {/* Videos Tab */}
       {activeTab === 'videos' && (
-        <div className="posts-grid">
-          <div className="empty-state">
-            <p>🎬 No videos yet</p>
-          </div>
+        <div className="mx-auto grid max-w-[1200px] gap-4 px-5 py-10 sm:grid-cols-2 lg:grid-cols-3">
+          {!profile?.id || ownVideos.isLoading ? (
+            <TabState message="Loading your videos…" />
+          ) : ownVideos.isError ? (
+            <TabState message="Your videos could not be loaded. Please try again." actionLabel="Try again" onAction={() => void ownVideos.refetch()} />
+          ) : (ownVideos.data?.length ?? 0) === 0 ? (
+            <TabState message="No videos yet" actionLabel="Upload a video" onAction={() => setLocation("/creator-dashboard?tab=upload")} />
+          ) : (
+            ownVideos.data!.map((video) => (
+              <VideoCard key={video.id} video={video} onOpen={() => setLocation(`/videos?video=${video.id}`)} />
+            ))
+          )}
         </div>
       )}
 
-      {/* Saved Tab */}
       {activeTab === 'saved' && (
-        <div className="posts-grid">
-          <div className="empty-state">
-            <p>🔖 No saved posts yet</p>
-          </div>
+        <div className="mx-auto grid max-w-[1200px] gap-4 px-5 py-10 sm:grid-cols-2 lg:grid-cols-3">
+          {!profile?.id || savedPosts.isLoading ? (
+            <TabState message="Loading your saved posts…" />
+          ) : savedPosts.isError ? (
+            <TabState message="Your saved posts could not be loaded. Please try again." actionLabel="Try again" onAction={() => void savedPosts.refetch()} />
+          ) : (savedPosts.data?.length ?? 0) === 0 ? (
+            <TabState message="No saved posts yet. Posts you save into a collection will appear here." actionLabel="Browse collections" onAction={() => setLocation("/collections")} />
+          ) : (
+            savedPosts.data!.map((post) => <PostCard key={post.id} post={post} fallbackName="Community member" />)
+          )}
         </div>
       )}
     </div>

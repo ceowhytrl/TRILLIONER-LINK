@@ -8,6 +8,7 @@ import { getModerationToastMessage } from "@/lib/moderationFeedback";
 import { appendListItem, removeListItem } from "@/lib/optimisticCache";
 import { ModerationAppealDialog } from "@/components/ModerationAppealDialog";
 import { Loader } from "lucide-react";
+import AdCard from "@/components/memberships/AdCard";
 import "./Feed.css";
 
 function PostComments({ postId }: { postId: number }) {
@@ -24,7 +25,7 @@ function PostComments({ postId }: { postId: number }) {
         : (commentsQuery.data ?? []).length === 0 ? <p style={{ opacity: 0.7 }}>No comments yet. Be the first!</p>
         : commentsQuery.data!.map((c) => (
           <div key={c.id} style={{ background: "rgba(127,127,127,0.12)", borderRadius: 10, padding: "8px 12px" }}>
-            <p style={{ margin: 0, fontWeight: 600, fontSize: 13 }}>{c.authorAvatar ? <img src={c.authorAvatar} alt="" style={{ width: 20, height: 20, borderRadius: "50%", verticalAlign: -4, marginRight: 6, objectFit: "cover" }} /> : <span style={{ display: "inline-grid", placeItems: "center", width: 20, height: 20, borderRadius: "50%", background: "#0866ff", color: "#fff", fontSize: 11, verticalAlign: -4, marginRight: 6 }}>{(c.authorName || "?").charAt(0).toUpperCase()}</span>}{c.authorName || (c.authorHandle ? `@${c.authorHandle}` : `User #${c.userId}`)}{c.authorHandle && c.authorName ? <span style={{ opacity: 0.6, fontWeight: 400 }}> @{c.authorHandle}</span> : null}</p>
+            <p style={{ margin: 0, fontWeight: 600, fontSize: 13 }}>{c.authorAvatar ? <img src={c.authorAvatar} alt="" style={{ width: 20, height: 20, borderRadius: "50%", verticalAlign: -4, marginRight: 6, objectFit: "cover" }} /> : <span style={{ display: "inline-grid", placeItems: "center", width: 20, height: 20, borderRadius: "50%", background: "#0866ff", color: "#fff", fontSize: 11, verticalAlign: -4, marginRight: 6 }}>{(c.authorName || "?").charAt(0).toUpperCase()}</span>}{c.authorName || (c.authorHandle ? `@${c.authorHandle}` : `User #${c.userId}`)}{c.authorHandle && c.authorName ? <span style={{ opacity: 0.6, fontWeight: 400 }}> @{c.authorHandle}</span> : null}{c.memberTierName ? <span title={`Channel member: ${c.memberTierName}`} style={{ marginLeft: 6, padding: "1px 7px", borderRadius: 999, background: "rgba(62,166,255,0.15)", color: "#3ea6ff", fontSize: 11, fontWeight: 700 }}>Member · {c.memberTierName}</span> : null}</p>
             <p style={{ margin: 0 }}>{c.content}</p>
             <p style={{ margin: 0, fontSize: 12, opacity: 0.6 }}>{new Date(c.createdAt).toLocaleString()}</p>
           </div>
@@ -51,6 +52,8 @@ export default function Feed() {
 
   // Fetch feed posts
   const { data: feedData, isLoading: feedLoading } = trpc.feed.getFeed.useQuery({ limit: 20, offset: 0 }, { enabled: isAuthenticated });
+  // Sponsored cards: real paid campaigns only; empty for Premium / no campaigns.
+  const feedAds = trpc.ads.serveAds.useQuery({ placement: "feed", limit: 4 }, { enabled: isAuthenticated, retry: false, staleTime: 60_000, refetchOnWindowFocus: false });
   const { data: userCollections } = trpc.collections.getUserCollections.useQuery({ userId: user?.id ?? 0 }, { enabled: isAuthenticated && Boolean(user?.id) });
   const activeCollectionId = selectedCollectionId ?? userCollections?.[0]?.id;
   const { data: savedItems } = trpc.collections.getCollectionItems.useQuery({ collectionId: activeCollectionId ?? 0 }, { enabled: Boolean(activeCollectionId) });
@@ -199,11 +202,11 @@ export default function Feed() {
   return (
     <div className="feed-container">
       {/* YouTube-style search bar */}
-      <header className="sticky top-0 z-20 -mx-4 mb-4 flex items-center gap-3 bg-background/95 px-4 py-3 backdrop-blur">
-        <span className="shrink-0 text-lg font-extrabold tracking-tight">TRILLIONER<span className="text-[#0866ff]"> LINK</span></span>
+      <header className="sticky top-0 z-20 mb-4 flex w-full min-w-0 items-center gap-2 bg-background/95 px-4 py-3 backdrop-blur sm:gap-3">
+        <span className="min-w-0 shrink truncate whitespace-nowrap text-base font-extrabold tracking-tight sm:text-lg">TRILLIONER<span className="text-[#0866ff]"> LINK</span></span>
         <form className="flex min-w-0 flex-1" onSubmit={(e) => { e.preventDefault(); if (searchText.trim()) setLocation(`/explore?q=${encodeURIComponent(searchText.trim())}`); }}>
-          <input value={searchText} onChange={(e) => setSearchText(e.target.value)} placeholder="Search" aria-label="Search" className="min-w-0 flex-1 rounded-l-full border border-border bg-card px-4 py-2.5 outline-none focus:border-[#0866ff]" />
-          <button type="submit" aria-label="Search" className="shrink-0 rounded-r-full border border-l-0 border-border bg-muted px-5 text-lg">⌕</button>
+          <input value={searchText} onChange={(e) => setSearchText(e.target.value)} placeholder="Search" aria-label="Search" className="min-w-0 flex-1 rounded-l-full border border-border bg-card px-3 py-2.5 outline-none focus:border-[#0866ff] sm:px-4" />
+          <button type="submit" aria-label="Search" className="shrink-0 rounded-r-full border border-l-0 border-border bg-muted px-4 text-lg sm:px-5">⌕</button>
         </form>
       </header>
       {/* Create Post Section (opened from + Create post) */}
@@ -257,8 +260,9 @@ export default function Feed() {
             <p>No posts yet. Be the first to share something!</p>
           </div>
         ) : (
-          posts.map((post) => (
-            <div key={post.id} className="post-card">
+          posts.map((post, postIndex) => (
+            <React.Fragment key={post.id}>
+            <div className="post-card">
               {/* Post Header */}
               <div className="post-header">
                 <div className="post-author">
@@ -321,6 +325,10 @@ export default function Feed() {
               </div>
               {openCommentsId === post.id && <PostComments postId={post.id} />}
             </div>
+            {(postIndex + 1) % 5 === 0 && feedAds.data?.ads[Math.floor(postIndex / 5)] && (
+              <AdCard ad={feedAds.data.ads[Math.floor(postIndex / 5)]} placement="feed" />
+            )}
+            </React.Fragment>
           ))
         )}
       </div>

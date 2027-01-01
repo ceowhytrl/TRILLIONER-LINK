@@ -63,29 +63,41 @@ export const Leaderboard: React.FC<LeaderboardProps> = ({ limit = 20 }) => {
             <div
               key={user.id}
               className={`flex items-center gap-4 p-4 rounded-lg border transition-all ${
-                index < 3
-                  ? "bg-gradient-to-r from-yellow-50 to-amber-50 border-yellow-200"
+                offset + index < 3
+                  ? "bg-amber-500/10 border-amber-500/40"
                   : "bg-muted border-border hover:border-border"
               }`}
             >
               {/* Rank */}
               <div className="flex-shrink-0 w-10 h-10 flex items-center justify-center">
-                {index === 0 && <span className="text-2xl">🥇</span>}
-                {index === 1 && <span className="text-2xl">🥈</span>}
-                {index === 2 && <span className="text-2xl">🥉</span>}
-                {index >= 3 && (
-                  <span className="font-bold text-muted-foreground text-lg">#{index + 1}</span>
+                {offset + index === 0 && <span className="text-2xl">🥇</span>}
+                {offset + index === 1 && <span className="text-2xl">🥈</span>}
+                {offset + index === 2 && <span className="text-2xl">🥉</span>}
+                {offset + index >= 3 && (
+                  <span className="font-bold text-muted-foreground text-lg">#{offset + index + 1}</span>
                 )}
               </div>
 
               {/* User Info */}
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-2">
-                  <span className="font-semibold text-foreground">User #{user.userId}</span>
-                  <LevelBadge level={user.currentLevel} size="sm" />
-                </div>
-                <div className="text-sm text-muted-foreground">
-                  {formatFollowers(user.totalFollowers)} followers
+              <div className="flex min-w-0 flex-1 items-center gap-3">
+                {user.userAvatar ? (
+                  <img src={user.userAvatar} alt="" className="h-10 w-10 shrink-0 rounded-full object-cover" />
+                ) : (
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-secondary font-semibold text-foreground">
+                    {(user.userName || user.userHandle || "?").replace(/^@/, "").trim().charAt(0).toUpperCase()}
+                  </span>
+                )}
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2">
+                    <span className="truncate font-semibold text-foreground">
+                      {user.userName || (user.userHandle ? `@${user.userHandle}` : "Community member")}
+                    </span>
+                    <LevelBadge level={user.currentLevel} size="sm" />
+                  </div>
+                  <div className="truncate text-sm text-muted-foreground">
+                    {user.userName && user.userHandle ? `@${user.userHandle} · ` : ""}
+                    {formatFollowers(user.totalFollowers)} followers
+                  </div>
                 </div>
               </div>
 
