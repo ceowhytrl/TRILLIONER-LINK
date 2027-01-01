@@ -20,7 +20,7 @@ const CATEGORIES = ["Technology","Education","Music","Gaming","Comedy","Entertai
 const HASHTAG_SUGGESTIONS = ["#viral","#foryou","#foryoupage","#fyp","#trending","#bangladesh","#bangla","#dhaka","#video","#reels","#shorts","#creator","#technology","#tech","#coding","#programming","#ai","#tutorial","#education","#music","#song","#dance","#comedy","#funny","#gaming","#game","#cricket","#football","#sports","#travel","#food","#vlog","#dailyvlog","#motivation","#success","#business","#review","#unboxing","#nature","#love","#life","#happy","#new","#today","#live","#follow","#subscribe","#trillionerlink","#whytrl"];
 
 export default function CreatorVideoPublisher({ onPublished }: { onPublished?: () => void }) {
-  const [format, setFormat] = useState<"long" | "short">("long");
+  const [format, setFormat] = useState<"long" | "short">(() => (typeof window !== "undefined" && new URLSearchParams(window.location.search).get("format") === "short" ? "short" : "long"));
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [category, setCategory] = useState("");

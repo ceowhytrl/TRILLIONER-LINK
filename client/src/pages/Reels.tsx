@@ -81,8 +81,6 @@ export function ReelsPage() {
         {/* Header */}
         <div className="mb-6 flex items-center justify-between"><h1 className="text-2xl font-bold text-foreground">Reels</h1><Button onClick={() => setLocation("/videos")} variant="outline" className="rounded-full border-border bg-secondary text-foreground hover:bg-accent hover:text-foreground">Videos</Button></div>
 
-        {user && <Button onClick={() => setLocation("/creator-dashboard")} className="mb-6 rounded-full bg-foreground font-semibold text-background hover:opacity-90">+ Upload Reel</Button>}
-
         {/* Trending Reels */}
         <div>
           <h2 className="text-2xl font-bold text-foreground mb-4">Trending Reels</h2>
@@ -110,7 +108,7 @@ export function ReelsPage() {
               ))}
             </div>
           ) : (
-            <Card className="grid min-h-[320px] place-items-center border-border bg-card p-8 text-center"><div><p className="font-semibold text-foreground">No Reels yet.</p><p className="mt-2 text-sm text-muted-foreground">Be the first creator to publish a Reel.</p><Button className="mt-5 rounded-full bg-foreground font-semibold text-background hover:opacity-90" onClick={() => setLocation(user ? "/creator-dashboard" : "/login")}>Upload a Reel</Button></div></Card>
+            <Card className="grid min-h-[320px] place-items-center border-border bg-card p-8 text-center"><div><p className="font-semibold text-foreground">No Reels yet.</p><p className="mt-2 text-sm text-muted-foreground">Tap the + button below to publish the first Reel.</p></div></Card>
           )}
         </div>
       </div>
