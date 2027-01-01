@@ -114,10 +114,22 @@ export default function Profile() {
                   currentMode={currentMode.currentMode}
                 />
               )}
-              <button className="action-btn secondary">
+              <button type="button" className="action-btn secondary" onClick={() => setLocation("/messages")}>
                 <MessageCircle size={18} /> Message
               </button>
-              <button className="action-btn secondary">
+              <button
+                type="button"
+                className="action-btn secondary"
+                onClick={async () => {
+                  const url = window.location.href;
+                  try {
+                    if (navigator.share) await navigator.share({ title: "TRILLIONER LINK profile", url });
+                    else await navigator.clipboard.writeText(url);
+                  } catch {
+                    // User closed the share sheet; nothing to do.
+                  }
+                }}
+              >
                 <Share2 size={18} /> Share
               </button>
             </div>
