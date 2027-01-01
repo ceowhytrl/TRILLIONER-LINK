@@ -23,6 +23,7 @@ export const users = mysqlTable("users", {
   loginMethod: varchar("loginMethod", { length: 64 }),
   role: mysqlEnum("role", ["user", "admin"]).default("user").notNull(),
   profileImage: text("profileImage"),
+  coverImage: text("coverImage"),
   bio: text("bio"),
   website: varchar("website", { length: 255 }),
   /** Account mode: 'social' (Follow/Followers) or 'creator' (Subscribe/Subscribers) */

@@ -270,7 +270,7 @@ export default function Settings() {
                 <LogOut size={18} />
                 Log Out
               </button>
-              <button className="danger-btn delete">Delete Account</button>
+              <button className="danger-btn delete" onClick={() => { if (window.confirm("Delete your account permanently? This cannot be undone.")) window.alert("Account deletion is handled by support for safety. Please contact support to delete your account."); }}>Delete Account</button>
             </div>
           </div>
         </>

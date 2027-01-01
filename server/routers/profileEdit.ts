@@ -79,6 +79,7 @@ export const profileEditRouter = router({
         bio: z.string().max(500).optional(),
         website: z.string().url().optional(),
         profileImage: z.string().optional(),
+        coverImage: z.string().optional(),
         socialLinks: socialLinksSchema.optional(),
         socialLinkOrder: socialLinkOrderSchema.optional(),
         socialLinkVisibility: socialLinkVisibilitySchema.optional(),
@@ -94,6 +95,7 @@ export const profileEditRouter = router({
         if (input.bio) updateData.bio = input.bio;
         if (input.website) updateData.website = input.website;
         if (input.profileImage) updateData.profileImage = input.profileImage;
+        if (input.coverImage) updateData.coverImage = input.coverImage;
         if (input.socialLinks) {
           const [current] = await db.select({ linkedAccounts: users.linkedAccounts }).from(users).where(eq(users.id, ctx.user.id)).limit(1);
           const existingLinks = current?.linkedAccounts && typeof current.linkedAccounts === "object" ? (current.linkedAccounts as Record<string, unknown>) : {};

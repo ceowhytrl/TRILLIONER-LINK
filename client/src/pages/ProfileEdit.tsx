@@ -31,6 +31,7 @@ export default function ProfileEdit() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
   const [profileImage, setProfileImage] = useState<string | null>(null);
+  const [coverImage, setCoverImage] = useState<string | null>(null);
   const handleAvailability = trpc.profileEdit.checkHandleAvailability.useQuery({ handle: formData.handle }, { enabled: isAuthenticated && formData.handle.replace(/^@+/, "").trim().length > 0, retry: false, staleTime: 5_000 });
   const handleSuggestions = trpc.profileEdit.suggestHandles.useQuery({ handle: formData.handle, limit: 6 }, { enabled: isAuthenticated && handleAvailability.data?.available === false, retry: false, staleTime: 5_000 });
   const claimHandleMutation = trpc.profileEdit.claimHandle.useMutation({ onSuccess: () => { setSuccess("Handle saved successfully!"); setSaving(false); }, onError: (error) => { setError(error.message || "Could not save handle"); setSaving(false); } });
@@ -77,6 +78,9 @@ export default function ProfileEdit() {
       if (profile.profileImage) {
         setProfileImage(profile.profileImage);
       }
+      if ((profile as { coverImage?: string | null }).coverImage) {
+        setCoverImage((profile as { coverImage?: string | null }).coverImage ?? null);
+      }
       setLoading(false);
     }
   }, [profile]);
@@ -101,6 +105,15 @@ export default function ProfileEdit() {
     }
   };
 
+  const handleCoverUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => setCoverImage(reader.result as string);
+      reader.readAsDataURL(file);
+    }
+  };
+
   const moveSocialLink = (source: (typeof socialProviders)[number], target: (typeof socialProviders)[number]) => { if (source === target) return; setFormData((previous) => { const next = [...previous.socialLinkOrder]; const from = next.indexOf(source); const to = next.indexOf(target); if (from < 0 || to < 0) return previous; next.splice(from, 1); next.splice(to, 0, source); return { ...previous, socialLinkOrder: next }; }); };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -113,6 +126,7 @@ export default function ProfileEdit() {
         bio: formData.bio,
         website: formData.website,
         profileImage: profileImage || undefined,
+        coverImage: coverImage || undefined,
         socialLinks: { facebook: formData.facebook || undefined, instagram: formData.instagram || undefined, twitter: formData.twitter || undefined, youtube: formData.youtube || undefined, tiktok: formData.tiktok || undefined },
         socialLinkOrder: formData.socialLinkOrder,
         socialLinkVisibility: formData.socialLinkVisibility,
@@ -149,6 +163,20 @@ export default function ProfileEdit() {
         <div className="profile-edit-header">
           <h1>Edit Profile</h1>
           <p>Update your profile information</p>
+        </div>
+
+        {/* Cover Photo Section */}
+        <div className="relative mb-4 overflow-hidden rounded-2xl border border-white/10">
+          {coverImage ? (
+            <img src={coverImage} alt="Cover" className="h-40 w-full object-cover" />
+          ) : (
+            <div className="grid h-40 w-full place-items-center bg-gradient-to-r from-indigo-900 via-slate-900 to-cyan-900 text-sm text-slate-300">Cover photo</div>
+          )}
+          <label className="absolute bottom-3 right-3 flex cursor-pointer items-center gap-2 rounded-full bg-black/60 px-4 py-2 text-sm font-semibold text-white backdrop-blur hover:bg-black/80">
+            <Camera size={16} />
+            {coverImage ? "Change cover photo" : "Add cover photo"}
+            <input type="file" accept="image/*" onChange={handleCoverUpload} hidden />
+          </label>
         </div>
 
         {/* Profile Picture Section */}
@@ -298,11 +326,6 @@ export default function ProfileEdit() {
         </form>
 
         {/* Danger Zone */}
-        <div className="danger-zone">
-          <h3>Danger Zone</h3>
-          <p>Irreversible and destructive actions</p>
-          <Button className="delete-btn">Delete Account</Button>
-        </div>
       </div>
     </div>
   );
