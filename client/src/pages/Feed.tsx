@@ -45,6 +45,7 @@ export default function Feed() {
   const [selectedCollectionId, setSelectedCollectionId] = useState<number | undefined>();
   const [openCommentsId, setOpenCommentsId] = useState<number | null>(null);
   const [openMenuId, setOpenMenuId] = useState<number | null>(null);
+  const [searchText, setSearchText] = useState("");
   const utils = trpc.useUtils();
 
   // Fetch feed posts
@@ -192,7 +193,6 @@ export default function Feed() {
   };
 
   const posts = feedData?.posts || [];
-  const [searchText, setSearchText] = useState("");
   const showComposer = typeof window !== "undefined" && new URLSearchParams(window.location.search).get("create") === "1";
 
   return (
