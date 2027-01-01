@@ -98,7 +98,7 @@ export function ReelsPage() {
                   className="relative overflow-hidden rounded-2xl border border-[#272727] bg-[#0f0f0f] p-4 shadow-2xl  transition-colors hover:border-[#3d3d3d]" onDoubleClick={() => handleDoubleTapReel(reel.id)}
                 >
                   {heartBurstId === reel.id && <div className="pointer-events-none absolute inset-0 z-10 grid place-items-center" aria-hidden="true"><Heart className="h-24 w-24 animate-ping text-rose-400 drop-shadow-[0_0_20px_rgba(251,113,133,0.8)]" /></div>}
-                  <video src={reel.videoUrl} poster={reel.thumbnail || undefined} controls playsInline onPlay={() => recordReelPlayback(reel.id)} className="aspect-[9/16] max-h-[72vh] w-full rounded-xl mb-3 bg-black object-cover" aria-label={reel.caption || "Short video"} />
+                  <video src={reel.videoUrl} poster={reel.thumbnail || undefined} controls playsInline loop={!reel.clipStart && !reel.clipEnd} onLoadedMetadata={(e) => { if (reel.clipStart) e.currentTarget.currentTime = reel.clipStart; }} onTimeUpdate={(e) => { if (reel.clipEnd && e.currentTarget.currentTime >= reel.clipEnd) { e.currentTarget.currentTime = reel.clipStart ?? 0; void e.currentTarget.play().catch(() => {}); } }} onPlay={() => recordReelPlayback(reel.id)} className="aspect-[9/16] max-h-[72vh] w-full rounded-xl mb-3 bg-black object-cover" aria-label={reel.caption || "Short video"} />
                   <p className="text-[#f1f1f1] text-sm mb-3 line-clamp-2">{reel.caption}</p>
                   <div className="flex justify-between items-center text-xs text-[#aaaaaa] mb-3">
                     <span>👁️ {reel.views} views</span>

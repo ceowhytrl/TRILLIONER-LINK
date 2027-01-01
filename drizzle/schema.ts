@@ -618,6 +618,8 @@ export const reels = mysqlTable("reels", {
   backgroundMusicUrl: text("backgroundMusicUrl"),
   backgroundMusicTitle: varchar("backgroundMusicTitle", { length: 255 }),
   duration: int("duration"), // in seconds
+  clipStart: int("clipStart"), // seconds into source long video, null = full video
+  clipEnd: int("clipEnd"),
   likes: int("likes").notNull(),
   comments: int("comments").notNull(),
   shares: int("shares").notNull(),

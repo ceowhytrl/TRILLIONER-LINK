@@ -246,6 +246,13 @@
       "when": 1798793463229,
       "tag": "0034_cover_photo",
       "breakpoints": true
+    },
+    {
+      "idx": 35,
+      "version": "5",
+      "when": 1798879863229,
+      "tag": "0035_reel_clip",
+      "breakpoints": true
     }
   ]
 }

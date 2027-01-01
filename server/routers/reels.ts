@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { protectedProcedure, publicProcedure, router } from "../_core/trpc.js";
-import { reels, sounds } from "../../drizzle/schema.js";
+import { reels, sounds, videos } from "../../drizzle/schema.js";
 import { eq, desc, and } from "drizzle-orm";
 import { getDb } from "../db.js";
 import { assertPublishable } from "../contentModeration.js";
@@ -20,6 +20,8 @@ export const reelsRouter = router({
         backgroundMusicUrl: z.string().url().optional(),
         backgroundMusicTitle: z.string().trim().max(255).optional(),
         duration: z.number().int().min(0).max(600).optional(),
+        clipStart: z.number().int().min(0).optional(),
+        clipEnd: z.number().int().min(1).optional(),
         soundId: z.number().int().positive().optional(),
       })
     )
@@ -40,6 +42,8 @@ export const reelsRouter = router({
         backgroundMusicUrl: input.backgroundMusicUrl,
         backgroundMusicTitle: input.backgroundMusicTitle,
         duration: input.duration,
+        clipStart: input.clipStart,
+        clipEnd: input.clipEnd,
         soundId: input.soundId,
         likes: 0,
         comments: 0,
@@ -47,6 +51,46 @@ export const reelsRouter = router({
         views: 0,
       });
 
+      const reelId = Number(result[0].insertId);
+      const reel = await db.select().from(reels).where(eq(reels.id, reelId)).limit(1);
+      return reel[0] || null;
+    }),
+
+  // Make a Reel (clip) from your own long video
+  createReelFromVideo: protectedProcedure
+    .input(z.object({
+      videoId: z.number().int().positive(),
+      clipStart: z.number().int().min(0),
+      clipEnd: z.number().int().min(1),
+      caption: z.string().max(5000).optional(),
+      hashtags: z.array(z.string().regex(/^#[a-z0-9_]+$/i)).max(30).default([]),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      if (input.clipEnd <= input.clipStart) throw new Error("Clip end must be after clip start.");
+      if (input.clipEnd - input.clipStart > 180) throw new Error("A Reel clip can be at most 180 seconds (3 minutes).");
+      const db = await getDb();
+      if (!db) throw new Error("Database not available");
+      const rows = await db.select().from(videos).where(eq(videos.id, input.videoId)).limit(1);
+      const video = rows[0];
+      if (!video) throw new Error("Video not found.");
+      if (video.userId !== ctx.user.id) throw new Error("You can only make a Reel from your own long video.");
+      if (video.duration && input.clipEnd > video.duration) throw new Error("Clip end is past the end of the video.");
+      const caption = input.caption?.trim() || video.title;
+      await assertPublishable({ text: caption, mediaUrl: video.videoUrl, mediaType: "video" });
+      const result = await db.insert(reels).values({
+        userId: ctx.user.id,
+        videoUrl: video.videoUrl,
+        thumbnail: video.thumbnailUrl ?? undefined,
+        caption,
+        title: video.title,
+        description: video.description ?? undefined,
+        category: video.category ?? undefined,
+        hashtags: input.hashtags.length ? input.hashtags : (video.hashtags ?? []),
+        duration: input.clipEnd - input.clipStart,
+        clipStart: input.clipStart,
+        clipEnd: input.clipEnd,
+        likes: 0, comments: 0, shares: 0, views: 0,
+      });
       const reelId = Number(result[0].insertId);
       const reel = await db.select().from(reels).where(eq(reels.id, reelId)).limit(1);
       return reel[0] || null;
