@@ -28,7 +28,6 @@ import { ReelsPage } from "./pages/Reels";
 import { Collections } from "./pages/Collections";
 import CollectionDetail from "./pages/CollectionDetail";
 import { Challenges } from "./pages/Challenges";
-import { Verification } from "./pages/Verification";
 import { Polls } from "./pages/Polls";
 import { ARFiltersPage } from "./pages/ARFilters";
 import { SoundLibrary } from "./pages/SoundLibrary";
@@ -115,7 +114,7 @@ function Router() {
       <Route path="/collections" component={Collections} />
       <Route path="/collection/:collectionId" component={CollectionDetail} />
       <Route path={"/challenges"} component={Challenges} />
-      <Route path={"/verification"} component={Verification} />
+      <Route path={"/verification"} component={VerificationFlowPage} />
       <Route path={"/polls"} component={Polls} />
       <Route path={"/ar-filters"} component={ARFiltersPage} />
       <Route path={"/sound-library"} component={SoundLibrary} />

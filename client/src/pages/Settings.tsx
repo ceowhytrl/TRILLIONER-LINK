@@ -1,4 +1,6 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import { useTheme } from "@/contexts/ThemeContext";
+import { useTranslation } from "@/hooks/useTranslation";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -19,17 +21,17 @@ import "./Settings.css";
 export default function Settings() {
   const { isAuthenticated, user } = useAuth();
   const [, setLocation] = useLocation();
-  const [darkMode, setDarkMode] = useState(false);
-  const [language, setLanguage] = useState("en");
+  const { theme, setTheme } = useTheme();
+  const darkMode = theme === "dark";
+  const { language, changeLanguage } = useTranslation();
   const [showModeSelector, setShowModeSelector] = useState(false);
   const [activeTab, setActiveTab] = useState("account");
   const [verificationSection, setVerificationSection] = useState<"human" | "kyc" | "accounts">("human");
-  const [notifications, setNotifications] = useState({
-    likes: true,
-    comments: true,
-    messages: true,
-    follows: true,
+  const [notifications, setNotifications] = useState(() => {
+    try { return { likes: true, comments: true, messages: true, follows: true, ...JSON.parse(localStorage.getItem("notificationPreferences") || "{}") }; }
+    catch { return { likes: true, comments: true, messages: true, follows: true }; }
   });
+  useEffect(() => { localStorage.setItem("notificationPreferences", JSON.stringify(notifications)); }, [notifications]);
 
   // Queries
   const { data: currentMode, isLoading: modeLoading } =
@@ -65,45 +67,35 @@ export default function Settings() {
     );
   }
 
-  const settingsSections = [
+  const settingsSections: Array<{ title: string; icon: typeof Lock; items: Array<{ label: string; onClick: () => void }> }> = [
     {
       title: "Account",
       icon: Lock,
       items: [
-        { label: "Change Password", action: "password" },
-        { label: "Two-Factor Authentication", action: "2fa" },
-        { label: "Connected Accounts", action: "accounts" },
-        { label: "Session Management", action: "sessions" },
+        { label: "Edit Profile", onClick: () => setLocation("/profile-edit") },
+        { label: "Connected Accounts", onClick: () => { setActiveTab("verification"); setVerificationSection("accounts"); } },
+        { label: "Verification & KYC", onClick: () => setActiveTab("verification") },
+        { label: "Notifications", onClick: () => setLocation("/notifications") },
       ],
     },
     {
-      title: "Privacy & Safety",
-      icon: Lock,
-      items: [
-        { label: "Privacy Settings", action: "privacy" },
-        { label: "Blocked Users", action: "blocked" },
-        { label: "Muted Accounts", action: "muted" },
-        { label: "Report Settings", action: "report" },
-      ],
-    },
-    {
-      title: "Preferences",
+      title: "Your content",
       icon: Palette,
       items: [
-        { label: "Theme", action: "theme" },
-        { label: "Language", action: "language" },
-        { label: "Content Preferences", action: "content" },
-        { label: "Accessibility", action: "accessibility" },
+        { label: "Downloads (offline videos)", onClick: () => setLocation("/offline-videos") },
+        { label: "Watch Later", onClick: () => setLocation("/watch-later") },
+        { label: "Watch History", onClick: () => setLocation("/watch-history") },
+        { label: "Collections", onClick: () => setLocation("/collections") },
       ],
     },
     {
-      title: "Help & Support",
+      title: "Explore",
       icon: Globe,
       items: [
-        { label: "Help Center", action: "help" },
-        { label: "Contact Support", action: "support" },
-        { label: "Report a Bug", action: "bug" },
-        { label: "Feedback", action: "feedback" },
+        { label: "Groups", onClick: () => setLocation("/groups") },
+        { label: "Events", onClick: () => setLocation("/events") },
+        { label: "Marketplace", onClick: () => setLocation("/marketplace") },
+        { label: "Creator Dashboard", onClick: () => setLocation("/creator-dashboard") },
       ],
     },
   ];
@@ -213,7 +205,7 @@ export default function Settings() {
                   <input
                     type="checkbox"
                     checked={darkMode}
-                    onChange={(e) => setDarkMode(e.target.checked)}
+                    onChange={(e) => setTheme?.(e.target.checked ? "dark" : "light")}
                   />
                   <span className="toggle-slider"></span>
                 </label>
@@ -226,7 +218,7 @@ export default function Settings() {
                 </div>
                 <select
                   value={language}
-                  onChange={(e) => setLanguage(e.target.value)}
+                  onChange={(e) => changeLanguage(e.target.value)}
                   className="language-select"
                 >
                   <option value="en">English</option>
@@ -251,7 +243,7 @@ export default function Settings() {
                     <button
                       key={itemIndex}
                       className="setting-link"
-                      onClick={() => console.log(`Navigate to ${item.action}`)}
+                      onClick={item.onClick}
                     >
                       <span>{item.label}</span>
                       <ChevronRight size={18} />

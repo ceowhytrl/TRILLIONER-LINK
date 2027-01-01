@@ -1,219 +1,129 @@
 import React, { useState } from 'react';
 import { X, Plus } from 'lucide-react';
+import { useAuth } from "@/_core/hooks/useAuth";
+import { trpc } from "@/lib/trpc";
+import { toast } from "sonner";
 import './Stories.css';
 
-interface Story {
-  id: number;
-  userId: number;
-  userName: string;
-  userAvatar: string;
-  mediaUrl: string;
-  mediaType: 'image' | 'video';
-  caption?: string;
-  views: number;
-  createdAt: Date;
-  expiresAt: Date;
-}
+type StoryRow = { id: number; userId: number; mediaUrl: string; mediaType: 'image' | 'video'; caption: string | null; views: number; createdAt: Date | string };
 
 export default function Stories() {
-  const [stories] = useState<Story[]>([
-    {
-      id: 1,
-      userId: 1,
-      userName: 'Sarah Ahmed',
-      userAvatar: '👩',
-      mediaUrl: 'https://example.com/story1.jpg',
-      mediaType: 'image',
-      caption: 'Beautiful sunset at the beach 🌅',
-      views: 234,
-      createdAt: new Date(Date.now() - 3600000),
-      expiresAt: new Date(Date.now() + 82800000),
-    },
-    {
-      id: 2,
-      userId: 2,
-      userName: 'Alex Khan',
-      userAvatar: '👨',
-      mediaUrl: 'https://example.com/story2.jpg',
-      mediaType: 'image',
-      caption: 'Coffee time ☕',
-      views: 567,
-      createdAt: new Date(Date.now() - 7200000),
-      expiresAt: new Date(Date.now() + 79200000),
-    },
-    {
-      id: 3,
-      userId: 3,
-      userName: 'Priya Singh',
-      userAvatar: '👩‍🦰',
-      mediaUrl: 'https://example.com/story3.jpg',
-      mediaType: 'image',
-      caption: 'Workout done! 💪',
-      views: 892,
-      createdAt: new Date(Date.now() - 10800000),
-      expiresAt: new Date(Date.now() + 75600000),
-    },
-    {
-      id: 4,
-      userId: 4,
-      userName: 'Ravi Patel',
-      userAvatar: '👨‍💼',
-      mediaUrl: 'https://example.com/story4.jpg',
-      mediaType: 'image',
-      caption: 'New project launch 🚀',
-      views: 1203,
-      createdAt: new Date(Date.now() - 14400000),
-      expiresAt: new Date(Date.now() + 72000000),
-    },
-  ]);
-
-  const [selectedStory, setSelectedStory] = useState<Story | null>(null);
+  const { user, isAuthenticated } = useAuth();
+  const utils = trpc.useUtils();
+  const followingQuery = trpc.stories.getFollowingStories.useQuery(undefined, { enabled: isAuthenticated, retry: false });
+  const ownQuery = trpc.stories.getUserStories.useQuery({ userId: user?.id ?? 0 }, { enabled: isAuthenticated && !!user?.id, retry: false });
+  const viewStory = trpc.stories.viewStory.useMutation();
+  const createStory = trpc.stories.createStory.useMutation({
+    onSuccess: () => { toast.success("Story added"); setShowAdd(false); setMediaUrl(""); setCaption(""); utils.stories.getUserStories.invalidate(); utils.stories.getFollowingStories.invalidate(); },
+    onError: (e) => toast.error(e.message || "Could not add story"),
+  });
+  const [selectedStory, setSelectedStory] = useState<StoryRow | null>(null);
   const [storyProgress, setStoryProgress] = useState(0);
+  const [showAdd, setShowAdd] = useState(false);
+  const [mediaUrl, setMediaUrl] = useState("");
+  const [caption, setCaption] = useState("");
+
+  const seen = new Set<number>();
+  const stories: StoryRow[] = [...(ownQuery.data ?? []), ...(followingQuery.data ?? [])]
+    .filter((s) => (seen.has(s.id) ? false : (seen.add(s.id), true))) as StoryRow[];
+  const loading = followingQuery.isLoading || ownQuery.isLoading;
 
   React.useEffect(() => {
     if (!selectedStory) return;
-
     const interval = setInterval(() => {
       setStoryProgress((prev) => {
         if (prev >= 100) {
           const nextIndex = stories.findIndex((s) => s.id === selectedStory.id) + 1;
-          if (nextIndex < stories.length) {
-            setSelectedStory(stories[nextIndex]);
-            return 0;
-          } else {
-            setSelectedStory(null);
-            return 0;
-          }
+          if (nextIndex < stories.length) { setSelectedStory(stories[nextIndex]); return 0; }
+          setSelectedStory(null); return 0;
         }
         return prev + 2;
       });
     }, 50);
-
     return () => clearInterval(interval);
-  }, [selectedStory, stories]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedStory]);
+
+  const openStory = (story: StoryRow) => { setSelectedStory(story); setStoryProgress(0); viewStory.mutate({ storyId: story.id }); };
+  const submitStory = () => {
+    const url = mediaUrl.trim();
+    if (!/^https?:\/\//i.test(url)) { toast.error("Paste a valid image or video URL"); return; }
+    createStory.mutate({ mediaUrl: url, mediaType: /\.(mp4|webm|mov)(\?|$)/i.test(url) ? "video" : "image", caption: caption.trim() || undefined });
+  };
 
   return (
     <div className="stories-container">
       <div className="stories-header">
         <h1>Stories</h1>
-        <button className="upload-story-btn">
+        <button className="upload-story-btn" onClick={() => isAuthenticated ? setShowAdd((v) => !v) : toast.error("Please log in to add a story")}>
           <Plus size={20} /> Add Story
         </button>
       </div>
 
+      {showAdd && (
+        <div style={{ padding: 16, display: "grid", gap: 8 }}>
+          <input value={mediaUrl} onChange={(e) => setMediaUrl(e.target.value)} placeholder="Image or video URL (https://…)" style={{ padding: 10, borderRadius: 10 }} />
+          <input value={caption} onChange={(e) => setCaption(e.target.value)} placeholder="Caption (optional)" maxLength={500} style={{ padding: 10, borderRadius: 10 }} />
+          <button className="upload-story-btn" onClick={submitStory} disabled={createStory.isPending}>{createStory.isPending ? "Adding…" : "Publish story"}</button>
+        </div>
+      )}
+
       {selectedStory && (
         <div className="story-viewer">
-          <div className="story-progress-bar">
-            <div 
-              className="story-progress-fill"
-              style={{ width: `${storyProgress}%` }}
-            />
-          </div>
-
+          <div className="story-progress-bar"><div className="story-progress-fill" style={{ width: `${storyProgress}%` }} /></div>
           <div className="story-header">
             <div className="story-user-info">
-              <span className="story-avatar">{selectedStory.userAvatar}</span>
+              <span className="story-avatar">👤</span>
               <div>
-                <p className="story-username">{selectedStory.userName}</p>
-                <p className="story-time">2 hours ago</p>
+                <p className="story-username">{selectedStory.userId === user?.id ? "Your story" : `User #${selectedStory.userId}`}</p>
+                <p className="story-time">{new Date(selectedStory.createdAt).toLocaleString()}</p>
               </div>
             </div>
-            <button 
-              className="story-close-btn"
-              onClick={() => setSelectedStory(null)}
-            >
-              <X size={24} />
-            </button>
+            <button className="story-close-btn" onClick={() => setSelectedStory(null)}><X size={24} /></button>
           </div>
-
           <div className="story-content">
-            <div className="story-media">📸</div>
-            {selectedStory.caption && (
-              <div className="story-caption">{selectedStory.caption}</div>
-            )}
+            {selectedStory.mediaType === "video"
+              ? <video src={selectedStory.mediaUrl} controls autoPlay playsInline style={{ maxWidth: "100%" }} />
+              : <img src={selectedStory.mediaUrl} alt={selectedStory.caption ?? "Story"} style={{ maxWidth: "100%" }} />}
+            {selectedStory.caption && <div className="story-caption">{selectedStory.caption}</div>}
           </div>
-
-          <div className="story-footer">
-            <span className="story-views">👁️ {selectedStory.views} views</span>
-            <div className="story-actions">
-              <button className="story-action-btn">❤️</button>
-              <button className="story-action-btn">💬</button>
-              <button className="story-action-btn">↗️</button>
-            </div>
-          </div>
-
-          <button 
-            className="story-prev-btn"
-            onClick={() => {
-              const prevIndex = stories.findIndex((s) => s.id === selectedStory.id) - 1;
-              if (prevIndex >= 0) {
-                setSelectedStory(stories[prevIndex]);
-                setStoryProgress(0);
-              }
-            }}
-          >
-            ‹
-          </button>
-          <button 
-            className="story-next-btn"
-            onClick={() => {
-              const nextIndex = stories.findIndex((s) => s.id === selectedStory.id) + 1;
-              if (nextIndex < stories.length) {
-                setSelectedStory(stories[nextIndex]);
-                setStoryProgress(0);
-              }
-            }}
-          >
-            ›
-          </button>
+          <div className="story-footer"><span className="story-views">👁️ {selectedStory.views} views</span></div>
+          <button className="story-prev-btn" onClick={() => { const i = stories.findIndex((s) => s.id === selectedStory.id) - 1; if (i >= 0) { setSelectedStory(stories[i]); setStoryProgress(0); } }}>‹</button>
+          <button className="story-next-btn" onClick={() => { const i = stories.findIndex((s) => s.id === selectedStory.id) + 1; if (i < stories.length) { setSelectedStory(stories[i]); setStoryProgress(0); } }}>›</button>
         </div>
       )}
 
       <div className="stories-list">
-        <div className="story-item add-story">
-          <div className="story-add-placeholder">
-            <Plus size={32} />
-            <p>Your Story</p>
-          </div>
+        <div className="story-item add-story" onClick={() => isAuthenticated ? setShowAdd(true) : toast.error("Please log in to add a story")}>
+          <div className="story-add-placeholder"><Plus size={32} /><p>Your Story</p></div>
         </div>
-
         {stories.map((story) => (
-          <div 
-            key={story.id}
-            className="story-item"
-            onClick={() => {
-              setSelectedStory(story);
-              setStoryProgress(0);
-            }}
-          >
-            <div className="story-avatar-large">{story.userAvatar}</div>
+          <div key={story.id} className="story-item" onClick={() => openStory(story)}>
+            <div className="story-avatar-large">👤</div>
             <div className="story-border" />
-            <p className="story-name">{story.userName.split(' ')[0]}</p>
+            <p className="story-name">{story.userId === user?.id ? "You" : `User #${story.userId}`}</p>
           </div>
         ))}
       </div>
 
       <div className="stories-section">
         <h2>Recent Stories</h2>
-        <div className="stories-grid">
-          {stories.map((story) => (
-            <div 
-              key={story.id}
-              className="story-card"
-              onClick={() => {
-                setSelectedStory(story);
-                setStoryProgress(0);
-              }}
-            >
-              <div className="story-card-media">📸</div>
-              <div className="story-card-info">
-                <p className="story-card-username">{story.userName}</p>
-                <p className="story-card-time">2 hours ago</p>
-              </div>
-              <span className="story-card-views">👁️ {story.views}</span>
+        {loading ? <p style={{ padding: 16 }}>Loading stories…</p>
+          : stories.length === 0 ? <p style={{ padding: 16 }}>No stories yet. Add your first story or follow people to see theirs here.</p>
+          : (
+            <div className="stories-grid">
+              {stories.map((story) => (
+                <div key={story.id} className="story-card" onClick={() => openStory(story)}>
+                  <div className="story-card-media">{story.mediaType === "video" ? "🎬" : <img src={story.mediaUrl} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />}</div>
+                  <div className="story-card-info">
+                    <p className="story-card-username">{story.userId === user?.id ? "Your story" : `User #${story.userId}`}</p>
+                    <p className="story-card-time">{new Date(story.createdAt).toLocaleString()}</p>
+                  </div>
+                  <span className="story-card-views">👁️ {story.views}</span>
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
+          )}
       </div>
     </div>
   );

@@ -10,6 +10,32 @@ import { ModerationAppealDialog } from "@/components/ModerationAppealDialog";
 import { Loader } from "lucide-react";
 import "./Feed.css";
 
+function PostComments({ postId }: { postId: number }) {
+  const utils = trpc.useUtils();
+  const [text, setText] = useState("");
+  const commentsQuery = trpc.comments.getPostComments.useQuery({ postId, limit: 50 }, { retry: false });
+  const createComment = trpc.comments.createComment.useMutation({
+    onSuccess: () => { setText(""); utils.comments.getPostComments.invalidate({ postId }); utils.feed.getFeed.invalidate(); },
+    onError: (e) => toast.error(e.message || "Could not post comment"),
+  });
+  return (
+    <div style={{ padding: "8px 16px 16px", display: "grid", gap: 8 }}>
+      {commentsQuery.isLoading ? <p>Loading comments…</p>
+        : (commentsQuery.data ?? []).length === 0 ? <p style={{ opacity: 0.7 }}>No comments yet. Be the first!</p>
+        : commentsQuery.data!.map((c) => (
+          <div key={c.id} style={{ background: "rgba(127,127,127,0.12)", borderRadius: 10, padding: "8px 12px" }}>
+            <p style={{ margin: 0 }}>{c.content}</p>
+            <p style={{ margin: 0, fontSize: 12, opacity: 0.6 }}>{new Date(c.createdAt).toLocaleString()}</p>
+          </div>
+        ))}
+      <form onSubmit={(e) => { e.preventDefault(); if (text.trim()) createComment.mutate({ postId, content: text.trim() }); }} style={{ display: "flex", gap: 8 }}>
+        <input value={text} onChange={(e) => setText(e.target.value)} placeholder="Write a comment…" maxLength={1000} style={{ flex: 1, minWidth: 0, padding: "8px 12px", borderRadius: 999 }} />
+        <button type="submit" className="post-btn" disabled={!text.trim() || createComment.isPending}>Post</button>
+      </form>
+    </div>
+  );
+}
+
 export default function Feed() {
   const { user, isAuthenticated } = useAuth();
   const [, setLocation] = useLocation();
@@ -17,6 +43,8 @@ export default function Feed() {
   const [imageUrl, setImageUrl] = useState("");
   const [appealOpen, setAppealOpen] = useState(false);
   const [selectedCollectionId, setSelectedCollectionId] = useState<number | undefined>();
+  const [openCommentsId, setOpenCommentsId] = useState<number | null>(null);
+  const [openMenuId, setOpenMenuId] = useState<number | null>(null);
   const utils = trpc.useUtils();
 
   // Fetch feed posts
@@ -150,6 +178,19 @@ export default function Feed() {
     }
   };
 
+  const sharePost = async (post: { id: number; content: string }) => {
+    const url = `${window.location.origin}/feed?post=${post.id}`;
+    try {
+      if (navigator.share) await navigator.share({ title: "TRILLIONER LINK post", text: post.content.slice(0, 120), url });
+      else { await navigator.clipboard.writeText(url); toast.success("Post link copied"); }
+    } catch { /* share sheet closed */ }
+  };
+  const copyPostLink = async (postId: number) => {
+    try { await navigator.clipboard.writeText(`${window.location.origin}/feed?post=${postId}`); toast.success("Post link copied"); }
+    catch { toast.error("Could not copy link"); }
+    setOpenMenuId(null);
+  };
+
   const posts = feedData?.posts || [];
   const [searchText, setSearchText] = useState("");
   const showComposer = typeof window !== "undefined" && new URLSearchParams(window.location.search).get("create") === "1";
@@ -222,15 +263,22 @@ export default function Feed() {
                 <div className="post-author">
                   <div className="author-avatar">👤</div>
                   <div className="author-info">
-                    <p className="author-name">User #{post.userId}</p>
+                    <p className="author-name">{(post as { authorName?: string | null }).authorName || `User #${post.userId}`}</p>
                     <p className="post-time">
                       {new Date(post.createdAt).toLocaleDateString()}
                     </p>
                   </div>
                 </div>
-                <button className="post-menu" title="More options">
-                  ⋯
-                </button>
+                <div style={{ position: "relative" }}>
+                  <button className="post-menu" title="More options" aria-label="More options" onClick={() => setOpenMenuId(openMenuId === post.id ? null : post.id)}>⋯</button>
+                  {openMenuId === post.id && (
+                    <div style={{ position: "absolute", right: 0, top: "100%", zIndex: 10, background: "var(--card, #242526)", border: "1px solid rgba(127,127,127,0.3)", borderRadius: 10, padding: 6, display: "grid", minWidth: 160, boxShadow: "0 8px 24px rgba(0,0,0,0.35)" }}>
+                      <button type="button" style={{ textAlign: "left", padding: "8px 10px" }} onClick={() => void copyPostLink(post.id)}>Copy link</button>
+                      <button type="button" style={{ textAlign: "left", padding: "8px 10px" }} onClick={() => { setOpenMenuId(null); void handleSavePost(post.id); }}>Save post</button>
+                      <button type="button" style={{ textAlign: "left", padding: "8px 10px" }} onClick={() => { setOpenMenuId(null); void sharePost(post); }}>Share</button>
+                    </div>
+                  )}
+                </div>
               </div>
 
               {/* Post Content */}
@@ -262,10 +310,11 @@ export default function Feed() {
                 >
                   ❤️ Like
                 </button>
-                <button className="action-btn">💬 Comment</button>
+                <button className="action-btn" onClick={() => setOpenCommentsId(openCommentsId === post.id ? null : post.id)}>💬 Comment</button>
                 <button className="action-btn" onClick={() => void handleSavePost(post.id)} disabled={savePostMutation.isPending || removeSavedItemMutation.isPending}>{savedItems?.some((item) => item.postId === post.id) ? "🔖 Saved" : "🔖 Save"}</button>
-                <button className="action-btn">↗️ Share</button>
+                <button className="action-btn" onClick={() => void sharePost(post)}>↗️ Share</button>
               </div>
+              {openCommentsId === post.id && <PostComments postId={post.id} />}
             </div>
           ))
         )}

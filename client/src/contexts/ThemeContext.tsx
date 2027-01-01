@@ -50,7 +50,7 @@ export function ThemeProvider({
     : () => {};
 
   return (
-    <ThemeContext.Provider value={{ theme, toggleTheme: toggleTheme || undefined, switchable }}>
+    <ThemeContext.Provider value={{ theme, toggleTheme: toggleTheme || undefined, switchable, setTheme: switchable ? setTheme : undefined }}>
       {children}
     </ThemeContext.Provider>
   );

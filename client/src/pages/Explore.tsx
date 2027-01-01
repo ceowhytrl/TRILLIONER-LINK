@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { useLocation } from "wouter";
 import { trpc } from "@/lib/trpc";
 import { Loader } from "lucide-react";
+import { toast } from "sonner";
 import "./Explore.css";
 
 export default function Explore() {
@@ -32,6 +33,11 @@ export default function Explore() {
   const searchLoading = usersLoading || postsLoading || videosLoading || hashtagsLoading || handleLookup.isFetching;
   const searchError = postsError || videosError || hashtagsError;
   const searched = searchQuery.trim().length > 0;
+  const [followedIds, setFollowedIds] = useState<Set<number>>(new Set());
+  const followMutation = trpc.dualMode.followUser.useMutation({
+    onSuccess: (_data, vars) => { setFollowedIds((prev) => new Set(prev).add(vars.targetUserId)); toast.success("Following"); },
+    onError: (e) => toast.error(e.message || "Could not follow"),
+  });
 
   if (!isAuthenticated) {
     return (
@@ -57,7 +63,7 @@ export default function Explore() {
           value={searchQuery}
           onChange={(e) => { const value = e.target.value; setSearchQuery(value); if (value.trim().startsWith("@")) setActiveTab("suggested"); }}
         />
-        <button className="search-btn" title="Search">
+        <button className="search-btn" title="Search" aria-label="Search" onClick={() => { const q = searchQuery.trim(); setSearchQuery(q); if (q.startsWith("@")) setActiveTab("suggested"); }}>
           🔍
         </button>
       </div>
@@ -105,7 +111,7 @@ export default function Explore() {
                     <p className="trending-topic">#{topic.name}</p>
                     <p className="trending-posts">{topic.usageCount || 0} posts</p>
                   </div>
-                  <button className="follow-btn">Follow</button>
+                  <button className="follow-btn" onClick={() => setSearchQuery(`#${topic.name}`)}>View</button>
                 </div>
               ))
             )}
@@ -132,7 +138,7 @@ export default function Explore() {
                     <p className="user-username">@{user.id}</p>
                     <p className="user-followers">{user.followers || 0} followers</p>
                   </div>
-                  <button className="follow-btn">Follow</button>
+                  <button className="follow-btn" disabled={followMutation.isPending || followedIds.has(user.id)} onClick={() => followMutation.mutate({ targetUserId: user.id })}>{followedIds.has(user.id) ? "Following" : "Follow"}</button>
                 </div>
               ))
             )}

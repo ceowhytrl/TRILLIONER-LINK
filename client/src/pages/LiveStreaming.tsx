@@ -1,263 +1,177 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
-import { Play, Radio, MessageCircle, Share2, Heart } from "lucide-react";
+import { Radio, MessageCircle, Share2 } from "lucide-react";
 import { HlsVideoPlayer } from "@/components/HlsVideoPlayer";
+import { trpc } from "@/lib/trpc";
+import { toast } from "sonner";
 import "./LiveStreaming.css";
 
 export default function LiveStreaming() {
   const { isAuthenticated, user } = useAuth();
-  const [activeStreams, setActiveStreams] = useState<any[]>([]);
-  const [selectedStream, setSelectedStream] = useState<any>(null);
-  const [chatMessages, setChatMessages] = useState<any[]>([]);
+  const utils = trpc.useUtils();
+  const streamsQuery = trpc.liveStream.getActiveLiveStreams.useQuery({ limit: 20, offset: 0 }, { retry: false, refetchInterval: 30_000 });
+  const activeStreams = streamsQuery.data?.streams ?? [];
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const selectedStream = activeStreams.find((s) => s.id === selectedId) ?? null;
   const [messageInput, setMessageInput] = useState("");
-  const [isStreaming, setIsStreaming] = useState(false);
   const [streamTitle, setStreamTitle] = useState("");
-  const [loading, setLoading] = useState(true);
+  const [myStream, setMyStream] = useState<{ streamId: string; rtmpUrl: string } | null>(null);
 
-  useEffect(() => {
-    // Fetch active live streams
-    const fetchStreams = async () => {
-      try {
-        // Mock data for now
-        setActiveStreams([
-          {
-            id: "stream-1",
-            userId: 1,
-            title: "Gaming Session - New Game Release",
-            description: "Playing the latest game release",
-            thumbnail: "https://via.placeholder.com/400x225?text=Gaming",
-            viewerCount: 1234,
-            duration: 3600,
-            startedAt: new Date(),
-            hlsUrl: "https://stream.example.com/live/stream-1/index.m3u8",
-            creator: {
-              id: 1,
-              name: "Gaming Channel",
-              avatar: "https://via.placeholder.com/40x40?text=GC",
-            },
-          },
-          {
-            id: "stream-2",
-            userId: 2,
-            title: "Music Production Live",
-            description: "Creating music in real-time",
-            thumbnail: "https://via.placeholder.com/400x225?text=Music",
-            viewerCount: 567,
-            duration: 1800,
-            startedAt: new Date(),
-            hlsUrl: "https://stream.example.com/live/stream-2/index.m3u8",
-            creator: {
-              id: 2,
-              name: "Music Producer",
-              avatar: "https://via.placeholder.com/40x40?text=MP",
-            },
-          },
-        ]);
-        setLoading(false);
-      } catch (error) {
-        console.error("Error fetching streams:", error);
-        setLoading(false);
-      }
-    };
+  const chatQuery = trpc.liveStream.getStreamChatMessages.useQuery(
+    { streamId: selectedId ?? "", limit: 50, offset: 0 },
+    { enabled: !!selectedId, retry: false, refetchInterval: 5_000 },
+  );
+  const sendChat = trpc.liveStream.sendStreamChatMessage.useMutation({
+    onSuccess: () => { if (selectedId) utils.liveStream.getStreamChatMessages.invalidate({ streamId: selectedId }); },
+    onError: (e) => toast.error(e.message || "Could not send message"),
+  });
+  const startStream = trpc.liveStream.startLiveStream.useMutation({
+    onSuccess: (data) => { setMyStream({ streamId: data.streamId, rtmpUrl: data.rtmpUrl }); toast.success("Stream created. Point your encoder at the RTMP URL to go live."); },
+    onError: (e) => toast.error(e.message || "Could not start stream"),
+  });
+  const endStream = trpc.liveStream.endLiveStream.useMutation({
+    onSuccess: () => { setMyStream(null); setStreamTitle(""); utils.liveStream.getActiveLiveStreams.invalidate(); },
+    onError: (e) => toast.error(e.message || "Could not end stream"),
+  });
+  const followMutation = trpc.dualMode.followUser.useMutation({
+    onSuccess: () => toast.success("Following creator"),
+    onError: (e) => toast.error(e.message || "Could not follow"),
+  });
 
-    fetchStreams();
-  }, []);
-
-  const handleStartStream = async () => {
-    if (!streamTitle.trim()) {
-      alert("Please enter a stream title");
-      return;
-    }
-
-    setIsStreaming(true);
-    // Call API to start stream
-    // Get RTMP URL and stream key
-    // Start broadcasting
+  const handleStartStream = () => {
+    if (!streamTitle.trim()) { toast.error("Please enter a stream title"); return; }
+    startStream.mutate({ title: streamTitle.trim() });
   };
-
-  const handleStopStream = () => {
-    setIsStreaming(false);
-    setStreamTitle("");
-    // Call API to stop stream
-  };
-
   const handleSendMessage = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!messageInput.trim() || !selectedStream) return;
-
-    const newMessage = {
-      id: Date.now(),
-      username: user?.name || "Anonymous",
-              avatar: user?.profileImage || "https://via.placeholder.com/32x32?text=U",
-      message: messageInput,
-      timestamp: new Date(),
-    };
-
-    setChatMessages([...chatMessages, newMessage]);
+    if (!messageInput.trim() || !selectedId) return;
+    sendChat.mutate({ streamId: selectedId, message: messageInput.trim(), username: user?.name || undefined });
     setMessageInput("");
-    // Call API to send message
+  };
+  const shareStream = async () => {
+    if (!selectedStream) return;
+    const url = window.location.href;
+    try {
+      if (navigator.share) await navigator.share({ title: selectedStream.title, url });
+      else { await navigator.clipboard.writeText(url); toast.success("Link copied"); }
+    } catch { /* share sheet closed */ }
   };
 
-  if (loading) {
-    return (
-      <div className="livestream-container">
-        <div className="loading">Loading live streams...</div>
-      </div>
-    );
-  }
+  if (streamsQuery.isLoading) return <div className="livestream-container"><div className="loading">Loading live streams...</div></div>;
 
   return (
     <div className="livestream-container">
-      {/* Header */}
       <div className="livestream-header">
-        <h1>
-          <Radio size={28} /> Live Streaming
-        </h1>
-        {isAuthenticated && (
-          <Button
-            onClick={() => (isStreaming ? handleStopStream() : handleStartStream())}
-            className={isStreaming ? "stop-btn" : "start-btn"}
-          >
-            {isStreaming ? "Stop Stream" : "Start Live Stream"}
-          </Button>
-        )}
+        <h1><Radio size={28} /> Live Streaming</h1>
+        {isAuthenticated && (myStream
+          ? <Button className="stop-btn" onClick={() => endStream.mutate({ streamId: myStream.streamId })} disabled={endStream.isPending}>Stop Stream</Button>
+          : <Button className="start-btn" onClick={handleStartStream} disabled={startStream.isPending}>Go live</Button>)}
       </div>
 
-      {/* Start Stream Form */}
-      {isAuthenticated && isStreaming && (
+      {isAuthenticated && !myStream && (
         <div className="start-stream-form">
           <div className="form-group">
             <label>Stream Title</label>
-            <input
-              type="text"
-              value={streamTitle}
-              onChange={(e) => setStreamTitle(e.target.value)}
-              placeholder="Enter your stream title"
-              maxLength={200}
-            />
+            <input type="text" value={streamTitle} onChange={(e) => setStreamTitle(e.target.value)} placeholder="Enter your stream title" maxLength={200} />
           </div>
+        </div>
+      )}
+      {myStream && (
+        <div className="start-stream-form">
           <div className="form-info">
-            <p>RTMP URL: rtmp://stream.example.com/live/YOUR_STREAM_KEY</p>
-            <p>Stream Key: Copy from your dashboard</p>
+            <p>Your stream is ready. Send video from your encoder (e.g. OBS) to:</p>
+            <p style={{ wordBreak: "break-all" }}>{myStream.rtmpUrl}</p>
+            <p>Keep this URL private — anyone with it can stream to your channel.</p>
           </div>
         </div>
       )}
 
-      {/* Main Content */}
       <div className="livestream-content">
-        {/* Video Player */}
         <div className="video-section">
           {selectedStream ? (
             <div className="video-player">
               <div className="player-placeholder">
-                <HlsVideoPlayer src={selectedStream.hlsUrl} poster={selectedStream.thumbnail} title={selectedStream.title} />
+                {selectedStream.hlsUrl
+                  ? <HlsVideoPlayer src={selectedStream.hlsUrl} poster={selectedStream.thumbnail ?? undefined} title={selectedStream.title} />
+                  : <p style={{ padding: 24 }}>Stream playback is not available yet.</p>}
                 <div className="stream-info">
                   <span className="live-badge">● LIVE</span>
-                  <span className="viewers">{selectedStream.viewerCount} watching</span>
+                  <span className="viewers">{selectedStream.viewerCount ?? 0} watching</span>
                 </div>
               </div>
             </div>
           ) : (
             <div className="no-stream-selected">
               <Radio size={64} />
-              <p>Select a stream to watch</p>
+              <p>{activeStreams.length === 0 ? "No one is live right now" : "Select a stream to watch"}</p>
             </div>
           )}
 
-          {/* Stream Details */}
           {selectedStream && (
             <div className="stream-details">
               <div className="stream-header">
                 <div className="creator-info">
-                  <img src={selectedStream.creator.avatar || "https://via.placeholder.com/40x40?text=Creator"} alt={selectedStream.creator.name} />
                   <div>
-                    <h3>{selectedStream.creator.name}</h3>
-                    <p>{selectedStream.viewerCount} viewers</p>
+                    <h3>{selectedStream.creatorName || `User #${selectedStream.userId}`}</h3>
+                    <p>{selectedStream.viewerCount ?? 0} viewers</p>
                   </div>
                 </div>
-                <Button className="follow-btn">Follow</Button>
+                {isAuthenticated && selectedStream.userId !== user?.id && (
+                  <Button className="follow-btn" onClick={() => followMutation.mutate({ targetUserId: selectedStream.userId })} disabled={followMutation.isPending}>Follow</Button>
+                )}
               </div>
-
               <h2>{selectedStream.title}</h2>
               <p>{selectedStream.description}</p>
-
               <div className="stream-actions">
-                <Button className="action-btn">
-                  <Heart size={20} /> Like
-                </Button>
-                <Button className="action-btn">
-                  <Share2 size={20} /> Share
-                </Button>
+                <Button className="action-btn" onClick={() => void shareStream()}><Share2 size={20} /> Share</Button>
               </div>
             </div>
           )}
         </div>
 
-        {/* Chat Section */}
         <div className="chat-section">
-          <div className="chat-header">
-            <h3>
-              <MessageCircle size={20} /> Live Chat
-            </h3>
-          </div>
-
+          <div className="chat-header"><h3><MessageCircle size={20} /> Live Chat</h3></div>
           <div className="chat-messages">
-            {chatMessages.length === 0 ? (
-              <div className="no-messages">No messages yet. Be the first to chat!</div>
-            ) : (
-              chatMessages.map((msg) => (
+            {!selectedStream ? <div className="no-messages">Chat opens when you select a live stream.</div>
+              : (chatQuery.data?.messages ?? []).length === 0 ? <div className="no-messages">No messages yet. Be the first to chat!</div>
+              : chatQuery.data!.messages.map((msg) => (
                 <div key={msg.id} className="chat-message">
-                  <img src={msg.avatar || "https://via.placeholder.com/32x32?text=U"} alt={msg.username} className="avatar" />
                   <div className="message-content">
-                    <span className="username">{msg.username}</span>
+                    <span className="username">{msg.username || (msg.userId ? `User #${msg.userId}` : "Viewer")}</span>
                     <p>{msg.message}</p>
                   </div>
                 </div>
-              ))
-            )}
+              ))}
           </div>
-
-          {isAuthenticated && (
+          {isAuthenticated && selectedStream && (
             <form onSubmit={handleSendMessage} className="chat-input-form">
-              <input
-                type="text"
-                value={messageInput}
-                onChange={(e) => setMessageInput(e.target.value)}
-                placeholder="Send a message..."
-                maxLength={500}
-              />
-              <Button type="submit" className="send-btn">
-                Send
-              </Button>
+              <input type="text" value={messageInput} onChange={(e) => setMessageInput(e.target.value)} placeholder="Send a message..." maxLength={500} />
+              <Button type="submit" className="send-btn" disabled={!messageInput.trim() || sendChat.isPending}>Send</Button>
             </form>
           )}
         </div>
       </div>
 
-      {/* Active Streams List */}
       <div className="streams-list-section">
         <h2>Active Live Streams</h2>
-        <div className="streams-grid">
-          {activeStreams.map((stream) => (
-            <div
-              key={stream.id}
-              className={`stream-card ${selectedStream?.id === stream.id ? "active" : ""}`}
-              onClick={() => setSelectedStream(stream)}
-            >
-              <div className="stream-thumbnail">
-                <img src={stream.thumbnail} alt={stream.title} />
-                <div className="live-indicator">● LIVE</div>
-                <div className="viewers-badge">{stream.viewerCount} watching</div>
+        {activeStreams.length === 0 ? <p style={{ padding: 16 }}>No one is live right now. Check back later, or go live yourself.</p> : (
+          <div className="streams-grid">
+            {activeStreams.map((stream) => (
+              <div key={stream.id} className={`stream-card ${selectedId === stream.id ? "active" : ""}`} onClick={() => setSelectedId(stream.id)}>
+                <div className="stream-thumbnail">
+                  {stream.thumbnail ? <img src={stream.thumbnail} alt={stream.title} /> : <div style={{ display: "grid", placeItems: "center", height: "100%" }}><Radio size={32} /></div>}
+                  <div className="live-indicator">● LIVE</div>
+                  <div className="viewers-badge">{stream.viewerCount ?? 0} watching</div>
+                </div>
+                <div className="stream-info-card">
+                  <h4>{stream.title}</h4>
+                  <p className="creator-name">{stream.creatorName || `User #${stream.userId}`}</p>
+                </div>
               </div>
-              <div className="stream-info-card">
-                <h4>{stream.title}</h4>
-                <p className="creator-name">{stream.creator.name}</p>
-                <p className="duration">{Math.floor(stream.duration / 60)} min</p>
-              </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );

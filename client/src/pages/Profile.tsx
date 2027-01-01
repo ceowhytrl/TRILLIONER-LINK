@@ -37,8 +37,8 @@ export default function Profile() {
   const { data: livenessStatus } = trpc.humanVerification.getLivenessStatus.useQuery();
   const { data: kycStatus } = trpc.kyc.getKYCStatus.useQuery();
   const audiencePage = useMemo(() => ({ limit: 5, offset: 0 }), []);
-  const { data: followersPreview } = trpc.dualMode.getFollowers.useQuery({ userId: 1, ...audiencePage }, { enabled: currentMode?.currentMode === "social", retry: false });
-  const { data: subscribersPreview } = trpc.dualMode.getSubscribers.useQuery({ creatorId: 1, ...audiencePage }, { enabled: currentMode?.currentMode === "creator", retry: false });
+  const { data: followersPreview } = trpc.dualMode.getFollowers.useQuery({ userId: profile?.id ?? 0, ...audiencePage }, { enabled: currentMode?.currentMode === "social" && !!profile?.id, retry: false });
+  const { data: subscribersPreview } = trpc.dualMode.getSubscribers.useQuery({ creatorId: profile?.id ?? 0, ...audiencePage }, { enabled: currentMode?.currentMode === "creator" && !!profile?.id, retry: false });
 
   const user: UserProfile = {
     id: profile?.id ?? 0,
@@ -92,6 +92,14 @@ export default function Profile() {
               </a>
             )}
             
+            {(() => { const links = ((profile?.linkedAccounts as { customLinks?: Array<{ title: string; url: string }> } | null)?.customLinks ?? []).filter((l) => l?.title && l?.url); return links.length > 0 ? (
+              <div className="mb-4 flex flex-wrap gap-2">
+                {links.map((link, i) => (
+                  <a key={i} href={link.url} target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold">🔗 {link.title}</a>
+                ))}
+              </div>
+            ) : null; })()}
+
             <div className="mb-4"><ModeStatistics userId={user.id} currentMode={currentMode?.currentMode ?? "social"} /></div>
             <div className="profile-stats">
               <div className="stat"><span className="stat-value">{currentMode?.currentMode === "creator" ? (userStats?.videosCount ?? 0) : (userStats?.postsCount ?? user.posts)}</span><span className="stat-label">{currentMode?.currentMode === "creator" ? "Videos" : "Posts"}</span></div>
