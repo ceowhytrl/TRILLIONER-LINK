@@ -1,6 +1,6 @@
 .dashboard-container {
   min-height: 100vh;
-  background: linear-gradient(135deg, #0f0f1e 0%, #1a1a2e 100%);
+  background: linear-gradient(135deg, #0f0f0f 0%, #212121 100%);
   padding: 30px 20px;
   color: #fff;
 }
@@ -17,7 +17,7 @@
 .dashboard-header h1 {
   font-size: 32px;
   font-weight: 700;
-  background: linear-gradient(135deg, #00d4ff, #0099cc);
+  background: linear-gradient(135deg, #3ea6ff, #0866ff);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -48,11 +48,11 @@
 
 .range-btn:hover {
   border-color: rgba(0, 212, 255, 0.3);
-  color: #00d4ff;
+  color: #3ea6ff;
 }
 
 .range-btn.active {
-  background: linear-gradient(135deg, #00d4ff, #0099cc);
+  background: linear-gradient(135deg, #3ea6ff, #0866ff);
   color: #000;
   border-color: rgba(0, 212, 255, 0.5);
 }
@@ -84,12 +84,12 @@
 
 .stat-card.blue .stat-icon {
   background: rgba(0, 212, 255, 0.1);
-  color: #00d4ff;
+  color: #3ea6ff;
 }
 
 .stat-card.purple .stat-icon {
   background: rgba(156, 39, 176, 0.1);
-  color: #9c27b0;
+  color: #3ea6ff;
 }
 
 .stat-card.red .stat-icon {
@@ -185,7 +185,7 @@
 
 .bar {
   width: 100%;
-  background: linear-gradient(180deg, #00d4ff, #0099cc);
+  background: linear-gradient(180deg, #3ea6ff, #0866ff);
   border-radius: 6px 6px 0 0;
   min-height: 20px;
   transition: all 0.3s ease;
@@ -205,7 +205,7 @@
 .bar-value {
   font-size: 12px;
   font-weight: 600;
-  color: #00d4ff;
+  color: #3ea6ff;
   margin: 0;
 }
 
@@ -319,7 +319,7 @@
 .fund-amount {
   font-size: 32px;
   font-weight: 700;
-  background: linear-gradient(135deg, #00d4ff, #0099cc);
+  background: linear-gradient(135deg, #3ea6ff, #0866ff);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -334,7 +334,7 @@
 
 .view-btn {
   padding: 10px 20px;
-  background: linear-gradient(135deg, #00d4ff, #0099cc);
+  background: linear-gradient(135deg, #3ea6ff, #0866ff);
   border: none;
   color: #000;
   border-radius: 6px;
@@ -480,11 +480,11 @@ input:checked + .toggle-slider:before {
   background-color: rgb(255 255 255 / 1);
 }
 
-.creator-analytics-shell[data-analytics-theme="light"] [class~="text-slate-300"] {
+.creator-analytics-shell[data-analytics-theme="light"] [class~="text-[#f1f1f1]"] {
   color: rgb(71 85 105 / 1);
 }
 
-.creator-analytics-shell[data-analytics-theme="light"] [class~="text-slate-400"] {
+.creator-analytics-shell[data-analytics-theme="light"] [class~="text-[#aaaaaa]"] {
   color: rgb(100 116 139 / 1);
 }
 

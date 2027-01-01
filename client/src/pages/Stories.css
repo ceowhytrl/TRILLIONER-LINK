@@ -1,6 +1,6 @@
 .stories-container {
   min-height: 100vh;
-  background: linear-gradient(135deg, #0f0f1e 0%, #1a1a2e 100%);
+  background: linear-gradient(135deg, #0f0f0f 0%, #212121 100%);
   padding: 20px;
   color: #fff;
 }
@@ -16,7 +16,7 @@
 .stories-header h1 {
   font-size: 32px;
   font-weight: 700;
-  background: linear-gradient(135deg, #00d4ff, #0099cc);
+  background: linear-gradient(135deg, #3ea6ff, #0866ff);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -24,7 +24,7 @@
 
 .upload-story-btn {
   padding: 10px 20px;
-  background: linear-gradient(135deg, #00d4ff, #0099cc);
+  background: linear-gradient(135deg, #3ea6ff, #0866ff);
   border: none;
   color: #000;
   border-radius: 8px;
@@ -60,7 +60,7 @@
 
 .story-progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, #00d4ff, #0099cc);
+  background: linear-gradient(90deg, #3ea6ff, #0866ff);
   transition: width 0.05s linear;
 }
 
@@ -112,7 +112,7 @@
 }
 
 .story-close-btn:hover {
-  color: #00d4ff;
+  color: #3ea6ff;
 }
 
 .story-content {
@@ -132,7 +132,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  background: linear-gradient(135deg, #212121 0%, #212121 100%);
 }
 
 .story-caption {
@@ -269,7 +269,7 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  color: #00d4ff;
+  color: #3ea6ff;
   transition: all 0.3s ease;
 }
 
@@ -281,7 +281,7 @@
 .story-avatar-large {
   width: 100%;
   aspect-ratio: 9 / 16;
-  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  background: linear-gradient(135deg, #212121 0%, #212121 100%);
   border-radius: 12px;
   display: flex;
   align-items: center;
@@ -299,7 +299,7 @@
   position: absolute;
   inset: -2px;
   border: 2px solid transparent;
-  border-image: linear-gradient(135deg, #00d4ff, #0099cc) 1;
+  border-image: linear-gradient(135deg, #3ea6ff, #0866ff) 1;
   border-radius: 12px;
   opacity: 0;
   transition: opacity 0.3s ease;
@@ -363,7 +363,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  background: linear-gradient(135deg, #212121 0%, #212121 100%);
   border-radius: 8px;
   flex-shrink: 0;
 }
@@ -385,7 +385,7 @@
 
 .story-card-views {
   font-size: 12px;
-  color: #00d4ff;
+  color: #3ea6ff;
   white-space: nowrap;
 }
 

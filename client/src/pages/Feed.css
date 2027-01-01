@@ -1,7 +1,7 @@
 .feed-container {
   max-width: 600px;
   margin: 0 auto;
-  background: linear-gradient(135deg, #0f0f1e 0%, #1a1a2e 100%);
+  background: linear-gradient(135deg, #0f0f0f 0%, #212121 100%);
   min-height: 100vh;
   padding-bottom: 100px;
   color: #fff;
@@ -14,7 +14,7 @@
   justify-content: center;
   height: 100vh;
   font-size: 18px;
-  color: #00d4ff;
+  color: #3ea6ff;
 }
 
 /* Create Post Section */
@@ -81,7 +81,7 @@
 .tool-btn {
   background: rgba(0, 212, 255, 0.1);
   border: 1px solid rgba(0, 212, 255, 0.2);
-  color: #00d4ff;
+  color: #3ea6ff;
   padding: 8px 12px;
   border-radius: 6px;
   cursor: pointer;
@@ -95,7 +95,7 @@
 }
 
 .post-btn {
-  background: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%);
+  background: linear-gradient(135deg, #3ea6ff 0%, #0866ff 100%);
   color: #000;
   border: none;
   padding: 10px 24px;
@@ -249,11 +249,11 @@
 
 .action-btn:hover {
   background: rgba(0, 212, 255, 0.1);
-  color: #00d4ff;
+  color: #3ea6ff;
 }
 
 .action-btn.liked {
-  color: #00d4ff;
+  color: #3ea6ff;
   background: rgba(0, 212, 255, 0.1);
 }
 

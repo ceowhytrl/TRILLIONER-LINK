@@ -156,7 +156,7 @@ export default function Settings() {
       {/* Account Tab */}
       {activeTab === "account" && (
         <>
-          <div className="settings-section"><div className="section-header"><MailPlus size={20} /><div><h2>Invite your circle</h2><p>Share a secure, expiring link with friends.</p></div></div><Button onClick={() => setLocation("/invitations")} className="w-full justify-between bg-indigo-500 text-white hover:bg-indigo-400">Open invitation center<ChevronRight size={18} /></Button><Button onClick={() => setLocation("/profile-rewards")} variant="outline" className="mt-3 w-full justify-between border-cyan-300/25 bg-cyan-500/10 text-cyan-100 hover:bg-cyan-500/20">Open profile cosmetics<ChevronRight size={18} /></Button><Button onClick={() => setLocation("/subscription-topics")} variant="outline" className="mt-3 w-full justify-between border-emerald-300/25 bg-emerald-500/10 text-emerald-100 hover:bg-emerald-500/20">Organize subscriptions<ChevronRight size={18} /></Button>{user?.accountMode === "creator" && <Button onClick={() => setLocation("/creator-playlists")} variant="outline" className="mt-3 w-full justify-between border-indigo-300/25 bg-indigo-500/10 text-indigo-100 hover:bg-indigo-500/20">Manage creator playlists<ChevronRight size={18} /></Button>}</div>
+          <div className="settings-section"><div className="section-header"><MailPlus size={20} /><div><h2>Invite your circle</h2><p>Share a secure, expiring link with friends.</p></div></div><Button onClick={() => setLocation("/invitations")} className="w-full justify-between bg-[#0866ff] text-white hover:bg-[#0866ff]">Open invitation center<ChevronRight size={18} /></Button><Button onClick={() => setLocation("/profile-rewards")} variant="outline" className="mt-3 w-full justify-between border-white/10 bg-[#272727] text-[#3ea6ff] hover:bg-[#272727]">Open profile cosmetics<ChevronRight size={18} /></Button><Button onClick={() => setLocation("/subscription-topics")} variant="outline" className="mt-3 w-full justify-between border-emerald-300/25 bg-emerald-500/10 text-emerald-100 hover:bg-emerald-500/20">Organize subscriptions<ChevronRight size={18} /></Button>{user?.accountMode === "creator" && <Button onClick={() => setLocation("/creator-playlists")} variant="outline" className="mt-3 w-full justify-between border-white/10 bg-[#272727] text-[#3ea6ff] hover:bg-[#272727]">Manage creator playlists<ChevronRight size={18} /></Button>}</div>
 
           {/* Notification Settings */}
           <div className="settings-section">
@@ -304,9 +304,9 @@ export default function Settings() {
           )}
           {verificationSection === "accounts" && (
             <div className="space-y-4">
-              <Card className="p-5 border-purple-200 bg-purple-50/60">
-                <h3 className="font-semibold text-purple-950">Connect other platforms</h3>
-                <p className="text-sm text-purple-900/80 mt-1">Link YouTube, Google, Facebook, Instagram, or TikTok from a desktop browser using the provider’s OAuth consent screen. We do not collect your provider password.</p>
+              <Card className="p-5 border-white/10 bg-[#3f3f3f]">
+                <h3 className="font-semibold text-[#0866ff]">Connect other platforms</h3>
+                <p className="text-sm text-[#0866ff] mt-1">Link YouTube, Google, Facebook, Instagram, or TikTok from a desktop browser using the provider’s OAuth consent screen. We do not collect your provider password.</p>
               </Card>
               <SocialLinking />
             </div>

@@ -1,6 +1,6 @@
 .livestream-container {
   min-height: 100vh;
-  background: linear-gradient(135deg, #0f0f1e 0%, #1a1a2e 100%);
+  background: linear-gradient(135deg, #0f0f0f 0%, #212121 100%);
   padding: 20px;
   color: #fff;
 }
@@ -22,14 +22,14 @@
   font-size: 28px;
   font-weight: 700;
   margin: 0;
-  background: linear-gradient(135deg, #00d4ff, #0099cc);
+  background: linear-gradient(135deg, #3ea6ff, #0866ff);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
 .start-btn {
-  background: linear-gradient(135deg, #00d4ff, #0099cc);
+  background: linear-gradient(135deg, #3ea6ff, #0866ff);
   color: #000;
   padding: 10px 24px;
   border-radius: 8px;
@@ -99,7 +99,7 @@
 
 .form-info {
   background: rgba(0, 212, 255, 0.1);
-  border-left: 3px solid #00d4ff;
+  border-left: 3px solid #3ea6ff;
   padding: 12px;
   border-radius: 4px;
   font-size: 12px;
@@ -147,7 +147,7 @@
 }
 
 .player-placeholder svg {
-  color: #00d4ff;
+  color: #3ea6ff;
   opacity: 0.5;
 }
 
@@ -187,7 +187,7 @@
 }
 
 .no-stream-selected svg {
-  color: #00d4ff;
+  color: #3ea6ff;
   opacity: 0.3;
 }
 
@@ -234,7 +234,7 @@
 }
 
 .follow-btn {
-  background: linear-gradient(135deg, #00d4ff, #0099cc);
+  background: linear-gradient(135deg, #3ea6ff, #0866ff);
   color: #000;
   padding: 8px 16px;
   border-radius: 6px;
@@ -264,7 +264,7 @@
 .action-btn {
   flex: 1;
   background: rgba(0, 212, 255, 0.1);
-  color: #00d4ff;
+  color: #3ea6ff;
   border: 1px solid rgba(0, 212, 255, 0.3);
   padding: 10px;
   border-radius: 6px;
@@ -349,7 +349,7 @@
 .username {
   font-weight: 600;
   font-size: 12px;
-  color: #00d4ff;
+  color: #3ea6ff;
 }
 
 .message-content p {
@@ -382,7 +382,7 @@
 }
 
 .send-btn {
-  background: linear-gradient(135deg, #00d4ff, #0099cc);
+  background: linear-gradient(135deg, #3ea6ff, #0866ff);
   color: #000;
   border: none;
   padding: 8px 16px;

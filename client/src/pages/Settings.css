@@ -1,6 +1,6 @@
 .settings-container {
   min-height: 100vh;
-  background: linear-gradient(135deg, #0f0f1e 0%, #1a1a2e 100%);
+  background: linear-gradient(135deg, #0f0f0f 0%, #212121 100%);
   padding: 30px 20px;
   color: #fff;
 }
@@ -13,7 +13,7 @@
 .settings-header h1 {
   font-size: 32px;
   font-weight: 700;
-  background: linear-gradient(135deg, #00d4ff, #0099cc);
+  background: linear-gradient(135deg, #3ea6ff, #0866ff);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -50,7 +50,7 @@
 .account-avatar {
   width: 64px;
   height: 64px;
-  background: linear-gradient(135deg, #00d4ff, #0099cc);
+  background: linear-gradient(135deg, #3ea6ff, #0866ff);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -72,7 +72,7 @@
 
 .edit-profile-btn {
   padding: 10px 20px;
-  background: linear-gradient(135deg, #00d4ff, #0099cc);
+  background: linear-gradient(135deg, #3ea6ff, #0866ff);
   border: none;
   color: #000;
   border-radius: 6px;
@@ -103,7 +103,7 @@
   align-items: center;
   gap: 12px;
   margin-bottom: 20px;
-  color: #00d4ff;
+  color: #3ea6ff;
 }
 
 .section-header h2 {
@@ -232,7 +232,7 @@ input:checked + .toggle-slider:before {
 
 .setting-link:hover {
   background: rgba(0, 212, 255, 0.1);
-  color: #00d4ff;
+  color: #3ea6ff;
 }
 
 .setting-link svg {
@@ -241,7 +241,7 @@ input:checked + .toggle-slider:before {
 }
 
 .setting-link:hover svg {
-  color: #00d4ff;
+  color: #3ea6ff;
   transform: translateX(4px);
 }
 
@@ -333,7 +333,7 @@ input:checked + .toggle-slider:before {
   border: 1px solid rgba(0, 212, 255, 0.14);
   border-radius: 9px;
   background: rgba(15, 15, 30, 0.48);
-  color: #cbd5e1;
+  color: #f1f1f1;
   cursor: pointer;
   font-size: 14px;
   font-weight: 600;
@@ -349,8 +349,8 @@ input:checked + .toggle-slider:before {
 
 .tab-button.active {
   border-color: rgba(0, 212, 255, 0.7);
-  background: linear-gradient(135deg, #00d4ff, #0099cc);
-  color: #06111a;
+  background: linear-gradient(135deg, #3ea6ff, #0866ff);
+  color: #0f0f0f;
 }
 
 @media (max-width: 520px) {

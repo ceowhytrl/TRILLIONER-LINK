@@ -174,7 +174,7 @@ export default function ProfileEdit() {
           {coverImage ? (
             <img src={coverImage} alt="Cover" className="h-40 w-full object-cover" />
           ) : (
-            <div className="grid h-40 w-full place-items-center bg-gradient-to-r from-indigo-900 via-slate-900 to-cyan-900 text-sm text-slate-300">Cover photo</div>
+            <div className="grid h-40 w-full place-items-center bg-gradient-to-r from-[#0f0f0f] via-[#0f0f0f] to-[#0f0f0f] text-sm text-[#f1f1f1]">Cover photo</div>
           )}
           <label className="absolute bottom-3 right-3 flex cursor-pointer items-center gap-2 rounded-full bg-black/60 px-4 py-2 text-sm font-semibold text-white backdrop-blur hover:bg-black/80">
             <Camera size={16} />
@@ -237,9 +237,9 @@ export default function ProfileEdit() {
           {/* Handle Field */}
           <div className="form-group">
             <label htmlFor="handle">Unique handle</label>
-            <div className="relative"><span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">@</span><input type="text" id="handle" name="handle" value={formData.handle.replace(/^@+/, "")} onChange={handleInputChange} placeholder="your-unique-handle" maxLength={30} autoCapitalize="none" autoCorrect="off" spellCheck={false} style={{ paddingLeft: "2.25rem" }} /></div>
+            <div className="relative"><span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#aaaaaa]">@</span><input type="text" id="handle" name="handle" value={formData.handle.replace(/^@+/, "")} onChange={handleInputChange} placeholder="your-unique-handle" maxLength={30} autoCapitalize="none" autoCorrect="off" spellCheck={false} style={{ paddingLeft: "2.25rem" }} /></div>
             <span className={`hint ${handleAvailability.data?.available ? "text-emerald-600" : handleAvailability.data ? "text-rose-600" : ""}`}>{handleAvailability.isFetching ? "Checking availability…" : handleAvailability.data?.message ?? "3–30 lowercase letters, numbers, dots, underscores, or hyphens."}</span>
-            {handleAvailability.data?.available === false && <div className="mt-2 rounded-xl border border-amber-200/30 bg-amber-50/10 p-3"><p className="text-xs font-semibold text-amber-700">Try an available variation</p><div className="mt-2 flex flex-wrap gap-2">{handleSuggestions.isFetching ? <span className="text-xs text-slate-500">Finding available handles…</span> : handleSuggestions.data?.map((suggestion) => <button type="button" key={suggestion} onClick={() => setFormData((prev) => ({ ...prev, handle: suggestion }))} className="rounded-full border border-indigo-200/40 px-3 py-1 text-xs font-medium text-indigo-700 transition hover:bg-indigo-50">@{suggestion}</button>)}</div></div>}
+            {handleAvailability.data?.available === false && <div className="mt-2 rounded-xl border border-amber-200/30 bg-amber-50/10 p-3"><p className="text-xs font-semibold text-amber-700">Try an available variation</p><div className="mt-2 flex flex-wrap gap-2">{handleSuggestions.isFetching ? <span className="text-xs text-[#aaaaaa]">Finding available handles…</span> : handleSuggestions.data?.map((suggestion) => <button type="button" key={suggestion} onClick={() => setFormData((prev) => ({ ...prev, handle: suggestion }))} className="rounded-full border border-white/10 px-3 py-1 text-xs font-medium text-[#0866ff] transition hover:bg-white">@{suggestion}</button>)}</div></div>}
           </div>
 
           {/* Email Field */}
@@ -290,8 +290,8 @@ export default function ProfileEdit() {
             <label>Social links</label>
             <p className="hint">Add official profile URLs. They appear as a compact link rail on your public profile.</p>
             <div className="grid gap-3">
-              <p className="text-xs text-slate-500">Drag a row to choose the order visitors see on your public profile.</p>
-              {formData.socialLinkOrder.map((provider) => <div key={provider} draggable onDragOver={(event) => event.preventDefault()} onDrop={(event) => { event.preventDefault(); const source = event.dataTransfer.getData("text/social-provider"); moveSocialLink(source as (typeof socialProviders)[number], provider); }} onDragStart={(event) => event.dataTransfer.setData("text/social-provider", provider)} className="flex items-center gap-2 rounded-xl border border-white/10 bg-black/10 p-2"><GripVertical className="h-4 w-4 shrink-0 cursor-grab text-slate-500" aria-hidden="true" /><input type="url" name={provider} value={formData[provider]} onChange={handleInputChange} placeholder={`https://${provider === "twitter" ? "x.com" : provider}.com/your-profile`} aria-label={`${provider} profile URL`} className="min-w-0 flex-1" /><button type="button" onClick={() => setFormData((previous) => ({ ...previous, socialLinkVisibility: { ...previous.socialLinkVisibility, [provider]: !previous.socialLinkVisibility[provider] } }))} className={`rounded-lg px-2 py-1 text-[10px] font-semibold uppercase tracking-wider ${formData.socialLinkVisibility[provider] ? "bg-cyan-400/10 text-cyan-200" : "bg-white/10 text-slate-500"}`} aria-pressed={formData.socialLinkVisibility[provider]}>{formData.socialLinkVisibility[provider] ? "Visible" : "Hidden"}</button></div>)}
+              <p className="text-xs text-[#aaaaaa]">Drag a row to choose the order visitors see on your public profile.</p>
+              {formData.socialLinkOrder.map((provider) => <div key={provider} draggable onDragOver={(event) => event.preventDefault()} onDrop={(event) => { event.preventDefault(); const source = event.dataTransfer.getData("text/social-provider"); moveSocialLink(source as (typeof socialProviders)[number], provider); }} onDragStart={(event) => event.dataTransfer.setData("text/social-provider", provider)} className="flex items-center gap-2 rounded-xl border border-white/10 bg-black/10 p-2"><GripVertical className="h-4 w-4 shrink-0 cursor-grab text-[#aaaaaa]" aria-hidden="true" /><input type="url" name={provider} value={formData[provider]} onChange={handleInputChange} placeholder={`https://${provider === "twitter" ? "x.com" : provider}.com/your-profile`} aria-label={`${provider} profile URL`} className="min-w-0 flex-1" /><button type="button" onClick={() => setFormData((previous) => ({ ...previous, socialLinkVisibility: { ...previous.socialLinkVisibility, [provider]: !previous.socialLinkVisibility[provider] } }))} className={`rounded-lg px-2 py-1 text-[10px] font-semibold uppercase tracking-wider ${formData.socialLinkVisibility[provider] ? "bg-[#272727] text-[#3ea6ff]" : "bg-white/10 text-[#aaaaaa]"}`} aria-pressed={formData.socialLinkVisibility[provider]}>{formData.socialLinkVisibility[provider] ? "Visible" : "Hidden"}</button></div>)}
             </div>
           </div>
 
@@ -310,7 +310,7 @@ export default function ProfileEdit() {
                 </div>
               ))}
               {customLinks.length < 14 && (
-                <button type="button" onClick={() => setCustomLinks((prev) => [...prev, { title: "", url: "" }])} className="rounded-xl border border-dashed border-cyan-400/40 px-4 py-3 text-sm font-semibold text-cyan-300">+ Add link</button>
+                <button type="button" onClick={() => setCustomLinks((prev) => [...prev, { title: "", url: "" }])} className="rounded-xl border border-dashed border-white/10 px-4 py-3 text-sm font-semibold text-[#3ea6ff]">+ Add link</button>
               )}
             </div>
           </div>
