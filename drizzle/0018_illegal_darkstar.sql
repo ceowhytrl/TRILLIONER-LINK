@@ -1,4 +1,4 @@
-ALTER TABLE `subscriptionCollectionMembers` DROP FOREIGN KEY `subscriptionCollectionMembers_collectionId_subscriptionCollections_id_fk`;
+ALTER TABLE `subscriptionCollectionMembers` DROP FOREIGN KEY `subCollMembers_collection_fk`;
 --> statement-breakpoint
 ALTER TABLE `subscriptionCollectionMembers` DROP FOREIGN KEY `subscriptionCollectionMembers_subscriptionId_subscriptions_id_fk`;
 --> statement-breakpoint

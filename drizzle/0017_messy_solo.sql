@@ -18,6 +18,6 @@ CREATE TABLE `subscriptionCollections` (
 	CONSTRAINT `subscriptionCollections_id` PRIMARY KEY(`id`)
 );
 --> statement-breakpoint
-ALTER TABLE `subscriptionCollectionMembers` ADD CONSTRAINT `subscriptionCollectionMembers_collectionId_subscriptionCollections_id_fk` FOREIGN KEY (`collectionId`) REFERENCES `subscriptionCollections`(`id`) ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE `subscriptionCollectionMembers` ADD CONSTRAINT `subCollMembers_collection_fk` FOREIGN KEY (`collectionId`) REFERENCES `subscriptionCollections`(`id`) ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE `subscriptionCollectionMembers` ADD CONSTRAINT `subscriptionCollectionMembers_subscriptionId_subscriptions_id_fk` FOREIGN KEY (`subscriptionId`) REFERENCES `subscriptions`(`id`) ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE `subscriptionCollections` ADD CONSTRAINT `subscriptionCollections_userId_users_id_fk` FOREIGN KEY (`userId`) REFERENCES `users`(`id`) ON DELETE cascade ON UPDATE no action;
