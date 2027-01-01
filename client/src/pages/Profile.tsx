@@ -100,7 +100,6 @@ export default function Profile() {
               </div>
             ) : null; })()}
 
-            <div className="mb-4"><ModeStatistics userId={user.id} currentMode={currentMode?.currentMode ?? "social"} /></div>
             <div className="profile-stats">
               <div className="stat"><span className="stat-value">{currentMode?.currentMode === "creator" ? (userStats?.videosCount ?? 0) : (userStats?.postsCount ?? user.posts)}</span><span className="stat-label">{currentMode?.currentMode === "creator" ? "Videos" : "Posts"}</span></div>
               <div className="stat"><span className="stat-value">{(currentMode?.currentMode === "creator" ? (currentMode?.statistics?.subscribers ?? 0) : (userStats?.followersCount ?? user.followers)).toLocaleString()}</span><span className="stat-label">{currentMode?.currentMode === "creator" ? "Subscribers" : "Followers"}</span></div>
@@ -179,19 +178,6 @@ export default function Profile() {
         </button>
       </div>
 
-      {/* Level Info */}
-      {levelStats && (
-        <div className="level-info-section">
-          <div className="level-badge-large">
-            <LevelBadge 
-              level={levelStats.currentLevel} 
-              size="lg" 
-              showDescription={true}
-              followers={levelStats.totalFollowers}
-            />
-          </div>
-        </div>
-      )}
 
       {/* Posts Grid */}
       {activeTab === 'posts' && (
@@ -199,7 +185,7 @@ export default function Profile() {
           {posts.length === 0 && (
             <div className="empty-state">
               <p>No posts yet</p>
-              <button type="button" onClick={() => setLocation("/feed")} className="mt-3 rounded-full bg-[#0866ff] px-5 py-2 text-sm font-semibold text-white">Create your first post</button>
+              <button type="button" onClick={() => setLocation("/feed?create=1")} className="mt-3 rounded-full bg-[#0866ff] px-5 py-2 text-sm font-semibold text-white">Create your first post</button>
             </div>
           )}
           {posts.map((post) => (

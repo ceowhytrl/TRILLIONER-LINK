@@ -186,41 +186,41 @@
   animation: reward-confetti-fall 1.8s ease-out forwards;
 }
 
-/* Professional UI polish — Facebook/YouTube design language */
+/* YouTube color system */
 :root {
-  --background: #f0f2f5;
-  --foreground: #050505;
+  --background: #ffffff;
+  --foreground: #0f0f0f;
   --card: #ffffff;
-  --card-foreground: #050505;
+  --card-foreground: #0f0f0f;
   --popover: #ffffff;
-  --popover-foreground: #050505;
-  --primary: #0866ff;
+  --popover-foreground: #0f0f0f;
+  --primary: #0f0f0f;
   --primary-foreground: #ffffff;
-  --muted: #f0f2f5;
-  --muted-foreground: #65676b;
-  --secondary: #e4e6eb;
-  --secondary-foreground: #050505;
-  --border: #ced0d4;
-  --input: #ccd0d5;
-  --ring: #0866ff;
+  --muted: #f2f2f2;
+  --muted-foreground: #606060;
+  --secondary: #f2f2f2;
+  --secondary-foreground: #0f0f0f;
+  --border: #e5e5e5;
+  --input: #e5e5e5;
+  --ring: #3ea6ff;
   --radius: 0.75rem;
 }
 .dark {
-  --background: #18191a;
-  --foreground: #e4e6eb;
-  --card: #242526;
-  --card-foreground: #e4e6eb;
-  --popover: #242526;
-  --popover-foreground: #e4e6eb;
-  --primary: #2d88ff;
-  --primary-foreground: #ffffff;
-  --muted: #3a3b3c;
-  --muted-foreground: #b0b3b8;
-  --secondary: #3a3b3c;
-  --secondary-foreground: #e4e6eb;
+  --background: #0f0f0f;
+  --foreground: #f1f1f1;
+  --card: #212121;
+  --card-foreground: #f1f1f1;
+  --popover: #282828;
+  --popover-foreground: #f1f1f1;
+  --primary: #f1f1f1;
+  --primary-foreground: #0f0f0f;
+  --muted: #272727;
+  --muted-foreground: #aaaaaa;
+  --secondary: #272727;
+  --secondary-foreground: #f1f1f1;
   --border: rgba(255,255,255,0.12);
   --input: rgba(255,255,255,0.16);
-  --ring: #2d88ff;
+  --ring: #3ea6ff;
 }
 html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
 body {
