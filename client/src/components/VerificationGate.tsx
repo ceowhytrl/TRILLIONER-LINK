@@ -5,6 +5,19 @@ import { trpc } from "@/lib/trpc";
 
 const PUBLIC_PATHS = new Set(["/", "/login", "/signup", "/verify", "/welcome", "/mode-selection", "/settings"]);
 
+// Users may skip verification during onboarding ("Skip for now") and complete
+// it later; the choice is remembered on this device so the gate does not
+// bounce them back. Verification is still required for monetization/payouts.
+export const VERIFICATION_SKIPPED_KEY = "trillionerlink.verificationSkipped";
+
+export function hasSkippedVerification() {
+  try {
+    return window.localStorage.getItem(VERIFICATION_SKIPPED_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
 export function VerificationGate({ children }: { children: React.ReactNode }) {
   const { user, loading: authLoading, isAuthenticated } = useAuth();
   const [location, setLocation] = useLocation();
@@ -22,7 +35,7 @@ export function VerificationGate({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (authLoading || isPublicPath || canReviewWithoutVerification || !isAuthenticated || !user || ageStatus.isLoading || humanStatus.isLoading) return;
     const verified = Boolean(ageStatus.data?.ageVerified && humanStatus.data?.isVerified);
-    if (!verified && location !== "/verify") setLocation("/verify");
+    if (!verified && !hasSkippedVerification() && location !== "/verify") setLocation("/verify");
   }, [ageStatus.data, ageStatus.isLoading, authLoading, canReviewWithoutVerification, humanStatus.data, humanStatus.isLoading, isAuthenticated, isPublicPath, location, setLocation, user]);
 
   return <>{children}</>;

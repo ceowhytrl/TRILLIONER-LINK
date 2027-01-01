@@ -8,6 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { AgeVerificationForm } from "@/components/AgeVerificationForm";
 import { LivenessVerification } from "@/components/LivenessVerification";
 import { trpc } from "@/lib/trpc";
+import { VERIFICATION_SKIPPED_KEY } from "@/components/VerificationGate";
 
 type Step = "age" | "human" | "complete";
 
@@ -84,6 +85,26 @@ export default function VerificationFlowPage() {
             <CardHeader className="text-center"><CheckCircle2 className="mx-auto h-14 w-14 text-emerald-600" /><CardTitle className="mt-3">Verification complete</CardTitle><CardDescription>{age ? `Age ${age} confirmed and human verification completed.` : "Age and human verification completed."}</CardDescription></CardHeader>
             <CardContent><Button className="w-full" onClick={() => setLocation("/feed")}>Continue to TRILLIONER LINK</Button></CardContent>
           </Card>
+        )}
+
+        {step !== "complete" && (
+          <div className="space-y-2 text-center">
+            <Button
+              variant="outline"
+              className="border-white/20 bg-white/5 text-white hover:bg-white/10"
+              onClick={() => {
+                try {
+                  window.localStorage.setItem(VERIFICATION_SKIPPED_KEY, "1");
+                } catch {
+                  // Storage unavailable; continue anyway for this session.
+                }
+                setLocation("/feed");
+              }}
+            >
+              Skip for now
+            </Button>
+            <p className="text-xs text-slate-400">You can complete verification later. It is required before monetization or payouts.</p>
+          </div>
         )}
 
         <div className="text-center"><Button variant="ghost" className="text-slate-300 hover:text-white" onClick={() => setLocation("/")}>Return home</Button></div>
