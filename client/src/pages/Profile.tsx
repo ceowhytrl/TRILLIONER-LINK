@@ -6,6 +6,7 @@ import { ModeIndicator } from '@/components/ModeIndicator';
 import { DualModeButton } from '@/components/DualModeButton';
 import { ModeStatistics } from '@/components/ModeStatistics';
 import { trpc } from '@/lib/trpc';
+import { useLocation } from 'wouter';
 import './Profile.css';
 
 interface UserProfile {
@@ -28,6 +29,7 @@ interface Post {
 }
 
 export default function Profile() {
+  const [, setLocation] = useLocation();
   const { data: currentMode } = trpc.dualMode.getCurrentMode.useQuery();
   const { data: levelStats } = trpc.levels.getLevelStats.useQuery();
   const { data: userStats } = trpc.profileEdit.getUserStats.useQuery();
@@ -78,7 +80,7 @@ export default function Profile() {
                   <LevelBadge level={levelStats.currentLevel} size="md" />
                 )}
               </div>
-              <button className="settings-btn">
+              <button type="button" aria-label="Open settings" className="settings-btn" onClick={() => setLocation("/settings")}>
                 <Settings size={20} />
               </button>
             </div>

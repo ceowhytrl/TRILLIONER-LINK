@@ -64,6 +64,7 @@ import { shouldRedirectToWelcome } from "@/lib/modeOnboarding";
 import InstallAppPrompt from "./components/InstallAppPrompt";
 import UpdateAppPrompt from "./components/UpdateAppPrompt";
 import MiniPlayer, { MiniPlayerProvider } from "./components/MiniPlayer";
+import BottomNav from "./components/BottomNav";
 import "./App.css";
 
 // Facebook/YouTube-style top-right row: notification, theme, language,
@@ -186,6 +187,7 @@ function App() {
               <Router />
             </ModeSelectionGate>
           </VerificationGate>
+          <BottomNav />
           <InstallAppPrompt />
           <UpdateAppPrompt />
           <Toaster />
