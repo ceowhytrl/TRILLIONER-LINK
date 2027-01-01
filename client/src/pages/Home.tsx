@@ -33,7 +33,7 @@ export default function Home() {
     <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted">
       {/* Navigation */}
       <nav className="border-b border-muted bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-        <div className="container max-w-6xl mx-auto px-4 pr-60 sm:pr-64 h-16 flex items-center justify-between gap-2">
+        <div className="container max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-2">
             <Sparkles className="h-6 w-6 shrink-0 text-primary" />
             <span className="truncate text-base font-bold sm:text-xl">TRILLIONER LINK</span>

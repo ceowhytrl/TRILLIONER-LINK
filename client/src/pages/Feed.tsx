@@ -156,49 +156,36 @@ export default function Feed() {
     <div className="feed-container">
       {/* Create Post Section */}
       <div className="create-post-section">
-        <div className="create-post-header">
-          <h2>What's on your mind?</h2>
-        </div>
         <form onSubmit={handleCreatePost} className="create-post-form">
-          <textarea
-            className="post-input"
-            placeholder="Share your thoughts, ideas, or updates..."
-            value={newPost}
-            onChange={(e) => setNewPost(e.target.value)}
-            rows={3}
-          />
-          <input
-            type="text"
-            className="post-input"
-            placeholder="Image URL (optional)"
-            value={imageUrl}
-            onChange={(e) => setImageUrl(e.target.value)}
-          />
+          <div className="flex items-center gap-3">
+            <button type="button" aria-label="Open profile" onClick={() => setLocation("/profile")} className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#0866ff] text-sm font-bold text-white">
+              {(user?.name || user?.email || "T").trim().charAt(0).toUpperCase()}
+            </button>
+            <textarea
+              className="post-input flex-1 !rounded-full !py-2.5"
+              placeholder="What's on your mind?"
+              value={newPost}
+              onChange={(e) => setNewPost(e.target.value)}
+              rows={1}
+            />
+          </div>
+          {imageUrl !== "" && (
+            <input
+              type="text"
+              className="post-input"
+              placeholder="Image URL"
+              value={imageUrl}
+              onChange={(e) => setImageUrl(e.target.value)}
+            />
+          )}
           <div className="post-actions">
             <div className="post-tools">
-              <button type="button" className="tool-btn" title="Add image">
-                🖼️
-              </button>
-              <button type="button" className="tool-btn" title="Add video">
-                🎥
-              </button>
-              <button type="button" className="tool-btn" title="Add emoji">
-                😊
-              </button>
+              <button type="button" className="tool-btn" title="Photo" onClick={() => setImageUrl(imageUrl === "" ? " " : "")}>🖼️ Photo</button>
+              <button type="button" className="tool-btn" title="Video" onClick={() => setLocation("/creator-dashboard")}>🎥 Video</button>
+              <button type="button" className="tool-btn" title="Feeling" onClick={() => setNewPost((value) => `${value} 😊`)}>😊 Feeling</button>
             </div>
-            <button
-              type="submit"
-              className="post-btn"
-              disabled={!newPost.trim() || createPostMutation.isPending}
-            >
-              {createPostMutation.isPending ? (
-                <>
-                  <Loader size={16} className="inline animate-spin mr-2" />
-                  Posting...
-                </>
-              ) : (
-                "Post"
-              )}
+            <button type="submit" className="post-btn" disabled={!newPost.trim() || createPostMutation.isPending}>
+              {createPostMutation.isPending ? (<><Loader size={16} className="inline animate-spin mr-2" />Posting...</>) : "Post"}
             </button>
           </div>
         </form>
