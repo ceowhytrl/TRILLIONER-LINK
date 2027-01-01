@@ -1,5 +1,6 @@
 /* Top-right controls, Facebook/YouTube style: a clean row of circular
-   icon buttons with no surrounding pill/bar. */
+   grey icon buttons (notification, theme, language, profile avatar last),
+   with no surrounding pill/bar and no text labels. */
 .app-header {
   position: fixed;
   top: 0;
@@ -16,37 +17,53 @@
   gap: 8px;
 }
 
+.app-controls > div > button,
 .app-controls .theme-toggle,
-.app-controls .language-toggle {
+.app-controls .language-toggle,
+.app-controls .app-avatar {
   height: 40px;
+  min-width: 40px;
   border-radius: 999px;
   border: none;
-  background: rgba(255, 255, 255, 0.08);
-  color: inherit;
-}
-
-.app-controls .theme-toggle {
-  width: 40px;
+  background: #e4e6eb;
+  color: #050505;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
 }
 
 .app-controls .language-toggle {
   padding: 0 14px;
 }
 
+.app-controls .app-avatar {
+  width: 40px;
+  padding: 0;
+  background: #0866ff;
+  color: #ffffff;
+}
+
+.app-controls > div > button:hover,
 .app-controls .theme-toggle:hover,
 .app-controls .language-toggle:hover {
-  background: rgba(255, 255, 255, 0.16);
+  background: #d8dadf;
   transform: none;
 }
 
-.light .app-controls .theme-toggle,
-.light .app-controls .language-toggle {
-  background: rgba(15, 23, 42, 0.06);
+.dark .app-controls > div > button,
+.dark .app-controls .theme-toggle,
+.dark .app-controls .language-toggle {
+  background: #3a3b3c;
+  color: #e4e6eb;
 }
 
-.light .app-controls .theme-toggle:hover,
-.light .app-controls .language-toggle:hover {
-  background: rgba(15, 23, 42, 0.12);
+.dark .app-controls > div > button:hover,
+.dark .app-controls .theme-toggle:hover,
+.dark .app-controls .language-toggle:hover {
+  background: #4e4f50;
 }
 
 @media (max-width: 768px) {

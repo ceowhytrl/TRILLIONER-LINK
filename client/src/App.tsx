@@ -66,6 +66,32 @@ import UpdateAppPrompt from "./components/UpdateAppPrompt";
 import MiniPlayer, { MiniPlayerProvider } from "./components/MiniPlayer";
 import "./App.css";
 
+// Facebook/YouTube-style top-right row: notification, theme, language,
+ // then the profile avatar last. No email or text labels in the header.
+function AppControls() {
+  const { user, isAuthenticated } = useAuth();
+  const [, setLocation] = useLocation();
+  return (
+    <div className="app-header">
+      <div className="app-controls">
+        <NotificationBell />
+        <ThemeToggle />
+        <LanguageSelector />
+        {isAuthenticated && user && (
+          <button
+            type="button"
+            aria-label="Open profile"
+            onClick={() => setLocation("/profile")}
+            className="app-avatar"
+          >
+            {(user.name || user.email || "T").trim().charAt(0).toUpperCase()}
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
 function Router() {
   // make sure to consider if you need authentication for certain routes
   return (
@@ -154,13 +180,7 @@ function App() {
       >
         <MiniPlayerProvider>
         <TooltipProvider>
-          <div className="app-header">
-            <div className="app-controls">
-              <NotificationBell />
-              <ThemeToggle />
-              <LanguageSelector />
-            </div>
-          </div>
+          <AppControls />
           <VerificationGate>
             <ModeSelectionGate>
               <Router />
