@@ -33,32 +33,26 @@ export default function Profile() {
   const { data: currentMode } = trpc.dualMode.getCurrentMode.useQuery();
   const { data: levelStats } = trpc.levels.getLevelStats.useQuery();
   const { data: userStats } = trpc.profileEdit.getUserStats.useQuery();
+  const { data: profile } = trpc.profileEdit.getProfile.useQuery(undefined, { retry: false });
   const { data: livenessStatus } = trpc.humanVerification.getLivenessStatus.useQuery();
   const { data: kycStatus } = trpc.kyc.getKYCStatus.useQuery();
   const audiencePage = useMemo(() => ({ limit: 5, offset: 0 }), []);
   const { data: followersPreview } = trpc.dualMode.getFollowers.useQuery({ userId: 1, ...audiencePage }, { enabled: currentMode?.currentMode === "social", retry: false });
   const { data: subscribersPreview } = trpc.dualMode.getSubscribers.useQuery({ creatorId: 1, ...audiencePage }, { enabled: currentMode?.currentMode === "creator", retry: false });
 
-  const [user] = useState<UserProfile>({
-    id: 1,
-    name: 'Sarah Ahmed',
-    avatar: '👩',
-    bio: 'Travel enthusiast | Photography lover | Coffee addict ☕',
-    website: 'www.sarahahmed.com',
-    followers: 15420,
-    following: 892,
-    posts: 234,
+  const user: UserProfile = {
+    id: profile?.id ?? 0,
+    name: profile?.name || "Your profile",
+    avatar: (profile?.name || "T").trim().charAt(0).toUpperCase(),
+    bio: profile?.bio || "",
+    website: (profile?.website || "").replace(/^https?:\/\//, ""),
+    followers: 0,
+    following: 0,
+    posts: 0,
     isFollowing: false,
-  });
+  };
 
-  const [posts] = useState<Post[]>([
-    { id: 1, image: '🏖️', likes: 2341, comments: 456 },
-    { id: 2, image: '🏔️', likes: 3456, comments: 678 },
-    { id: 3, image: '🌅', likes: 1203, comments: 234 },
-    { id: 4, image: '🌴', likes: 4567, comments: 890 },
-    { id: 5, image: '🏝️', likes: 2890, comments: 567 },
-    { id: 6, image: '🌊', likes: 3210, comments: 645 },
-  ]);
+  const posts: Post[] = [];
 
   const [isFollowing, setIsFollowing] = useState(user.isFollowing);
   const [activeTab, setActiveTab] = useState<'posts' | 'videos' | 'saved'>('posts');
@@ -67,10 +61,10 @@ export default function Profile() {
     <div className="profile-container">
       {/* Profile Header */}
       <div className="profile-header">
-        <div className="profile-cover" />
+        <div className="profile-cover" style={(profile as { coverImage?: string | null } | undefined)?.coverImage ? { backgroundImage: `url(${(profile as { coverImage?: string | null }).coverImage})`, backgroundSize: "cover", backgroundPosition: "center" } : undefined} />
         
         <div className="profile-info">
-          <div className="profile-avatar">{user.avatar}</div>
+          <div className="profile-avatar">{profile?.profileImage ? <img src={profile.profileImage} alt="" className="h-full w-full rounded-full object-cover" /> : user.avatar}</div>
           
           <div className="profile-details">
             <div className="profile-name-section">
@@ -194,6 +188,12 @@ export default function Profile() {
       {/* Posts Grid */}
       {activeTab === 'posts' && (
         <div className="posts-grid">
+          {posts.length === 0 && (
+            <div className="empty-state">
+              <p>No posts yet</p>
+              <button type="button" onClick={() => setLocation("/feed")} className="mt-3 rounded-full bg-[#0866ff] px-5 py-2 text-sm font-semibold text-white">Create your first post</button>
+            </div>
+          )}
           {posts.map((post) => (
             <div key={post.id} className="post-thumbnail">
               <div className="post-image">{post.image}</div>
