@@ -45,19 +45,19 @@ export function Challenges() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 p-4">
+    <div className="min-h-screen bg-gradient-to-br from-[#0f0f0f] via-[#0f0f0f] to-[#0f0f0f] p-4">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="mb-8">
           <h1 className="text-4xl font-bold text-white mb-2">Challenges</h1>
-          <p className="text-purple-200">Participate in trending hashtag challenges</p>
+          <p className="text-[#f1f1f1]">Participate in trending hashtag challenges</p>
         </div>
 
         {/* Create Challenge Button */}
         {user && (
           <Button
             onClick={() => setShowCreateForm(!showCreateForm)}
-            className="mb-6 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700"
+            className="mb-6 bg-gradient-to-r from-[#0866ff] to-[#0866ff] hover:from-[#0866ff] hover:to-[#0866ff]"
           >
             {showCreateForm ? "Cancel" : "Create Challenge"}
           </Button>
@@ -65,40 +65,40 @@ export function Challenges() {
 
         {/* Create Challenge Form */}
         {showCreateForm && (
-          <Card className="mb-8 p-6 bg-slate-800 border-purple-500">
+          <Card className="mb-8 p-6 bg-[#272727] border-[#3f3f3f]">
             <form onSubmit={handleCreateChallenge} className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-purple-200 mb-2">Hashtag</label>
+                <label className="block text-sm font-medium text-[#f1f1f1] mb-2">Hashtag</label>
                 <Input
                   value={formData.hashtag}
                   onChange={(e) => setFormData({ ...formData, hashtag: e.target.value })}
                   placeholder="Enter hashtag (e.g., #DanceChallenge)"
-                  className="bg-slate-700 border-purple-500 text-white"
+                  className="bg-[#272727] border-[#3f3f3f] text-white"
                   required
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-purple-200 mb-2">Description</label>
+                <label className="block text-sm font-medium text-[#f1f1f1] mb-2">Description</label>
                 <textarea
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                   placeholder="Enter challenge description"
-                  className="w-full bg-slate-700 border border-purple-500 text-white rounded p-2"
+                  className="w-full bg-[#272727] border border-[#3f3f3f] text-white rounded p-2"
                   rows={3}
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-purple-200 mb-2">Cover Image URL</label>
+                <label className="block text-sm font-medium text-[#f1f1f1] mb-2">Cover Image URL</label>
                 <Input
                   value={formData.coverImage}
                   onChange={(e) => setFormData({ ...formData, coverImage: e.target.value })}
                   placeholder="Enter cover image URL"
-                  className="bg-slate-700 border-purple-500 text-white"
+                  className="bg-[#272727] border-[#3f3f3f] text-white"
                 />
               </div>
               <Button
                 type="submit"
-                className="w-full bg-gradient-to-r from-purple-600 to-pink-600"
+                className="w-full bg-gradient-to-r from-[#0866ff] to-[#0866ff]"
                 disabled={createChallengeMutation.isPending}
               >
                 {createChallengeMutation.isPending ? "Creating..." : "Create Challenge"}
@@ -111,13 +111,13 @@ export function Challenges() {
         <div>
           <h2 className="text-2xl font-bold text-white mb-4">Trending Challenges</h2>
           {loadingChallenges ? (
-            <p className="text-purple-200">Loading challenges...</p>
+            <p className="text-[#f1f1f1]">Loading challenges...</p>
           ) : trendingChallenges && trendingChallenges.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {trendingChallenges.map((challenge) => (
                 <Card
                   key={challenge.id}
-                  className="p-4 bg-slate-800 border-purple-500 hover:border-pink-500 transition-colors overflow-hidden"
+                  className="p-4 bg-[#272727] border-[#3f3f3f] hover:border-[#3f3f3f] transition-colors overflow-hidden"
                 >
                   {challenge.coverImage && (
                     <img
@@ -127,14 +127,14 @@ export function Challenges() {
                     />
                   )}
                   <h3 className="text-lg font-bold text-white mb-2">{challenge.hashtag}</h3>
-                  <p className="text-purple-200 text-sm mb-3 line-clamp-2">{challenge.description}</p>
-                  <div className="flex justify-between items-center text-xs text-purple-300 mb-3">
+                  <p className="text-[#f1f1f1] text-sm mb-3 line-clamp-2">{challenge.description}</p>
+                  <div className="flex justify-between items-center text-xs text-[#f1f1f1] mb-3">
                     <span>👥 {challenge.participants} participants</span>
                     <span>👁️ {challenge.views} views</span>
                   </div>
                   <Button
                     onClick={() => handleJoinChallenge(challenge.id)}
-                    className="w-full bg-gradient-to-r from-purple-600 to-pink-600"
+                    className="w-full bg-gradient-to-r from-[#0866ff] to-[#0866ff]"
                     disabled={joinChallengeMutation.isPending}
                   >
                     Join Challenge
@@ -143,7 +143,7 @@ export function Challenges() {
               ))}
             </div>
           ) : (
-            <p className="text-purple-200">No challenges available</p>
+            <p className="text-[#f1f1f1]">No challenges available</p>
           )}
         </div>
       </div>

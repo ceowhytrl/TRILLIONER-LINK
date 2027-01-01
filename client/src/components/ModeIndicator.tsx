@@ -27,7 +27,7 @@ export const ModeIndicator: React.FC<ModeIndicatorProps> = ({
     <Badge
       className={`gap-2 font-semibold transition-all ${sizeClasses[size]} ${
         isSocial
-          ? "bg-purple-100 text-purple-700 border border-purple-300"
+          ? "bg-[#f2f2f2] text-[#3ea6ff] border border-[#3f3f3f]"
           : "bg-red-100 text-red-700 border border-red-300"
       }`}
     >

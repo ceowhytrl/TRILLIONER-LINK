@@ -41,7 +41,7 @@
 
 .start-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 16px rgba(0, 212, 255, 0.3);
+  box-shadow: 0 8px 16px rgba(62,166,255, 0.3);
 }
 
 .stop-btn {
@@ -65,7 +65,7 @@
   margin: 0 auto 30px;
   background: rgba(26, 26, 46, 0.6);
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(0, 212, 255, 0.2);
+  border: 1px solid rgba(62,166,255, 0.2);
   border-radius: 12px;
   padding: 20px;
 }
@@ -85,7 +85,7 @@
   width: 100%;
   padding: 10px 12px;
   background: rgba(0, 0, 0, 0.3);
-  border: 1px solid rgba(0, 212, 255, 0.2);
+  border: 1px solid rgba(62,166,255, 0.2);
   border-radius: 6px;
   color: #fff;
   font-size: 14px;
@@ -93,12 +93,12 @@
 
 .form-group input:focus {
   outline: none;
-  border-color: rgba(0, 212, 255, 0.5);
+  border-color: rgba(62,166,255, 0.5);
   background: rgba(0, 0, 0, 0.5);
 }
 
 .form-info {
-  background: rgba(0, 212, 255, 0.1);
+  background: rgba(62,166,255, 0.1);
   border-left: 3px solid #3ea6ff;
   padding: 12px;
   border-radius: 4px;
@@ -129,7 +129,7 @@
 .video-player {
   background: rgba(26, 26, 46, 0.6);
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(0, 212, 255, 0.2);
+  border: 1px solid rgba(62,166,255, 0.2);
   border-radius: 12px;
   overflow: hidden;
   aspect-ratio: 16 / 9;
@@ -175,7 +175,7 @@
 .no-stream-selected {
   background: rgba(26, 26, 46, 0.6);
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(0, 212, 255, 0.2);
+  border: 1px solid rgba(62,166,255, 0.2);
   border-radius: 12px;
   aspect-ratio: 16 / 9;
   display: flex;
@@ -194,7 +194,7 @@
 .stream-details {
   background: rgba(26, 26, 46, 0.6);
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(0, 212, 255, 0.2);
+  border: 1px solid rgba(62,166,255, 0.2);
   border-radius: 12px;
   padding: 20px;
 }
@@ -205,7 +205,7 @@
   align-items: center;
   margin-bottom: 16px;
   padding-bottom: 16px;
-  border-bottom: 1px solid rgba(0, 212, 255, 0.1);
+  border-bottom: 1px solid rgba(62,166,255, 0.1);
 }
 
 .creator-info {
@@ -263,9 +263,9 @@
 
 .action-btn {
   flex: 1;
-  background: rgba(0, 212, 255, 0.1);
+  background: rgba(62,166,255, 0.1);
   color: #3ea6ff;
-  border: 1px solid rgba(0, 212, 255, 0.3);
+  border: 1px solid rgba(62,166,255, 0.3);
   padding: 10px;
   border-radius: 6px;
   font-weight: 600;
@@ -279,15 +279,15 @@
 }
 
 .action-btn:hover {
-  background: rgba(0, 212, 255, 0.2);
-  border-color: rgba(0, 212, 255, 0.5);
+  background: rgba(62,166,255, 0.2);
+  border-color: rgba(62,166,255, 0.5);
 }
 
 /* Chat Section */
 .chat-section {
   background: rgba(26, 26, 46, 0.6);
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(0, 212, 255, 0.2);
+  border: 1px solid rgba(62,166,255, 0.2);
   border-radius: 12px;
   display: flex;
   flex-direction: column;
@@ -296,7 +296,7 @@
 
 .chat-header {
   padding: 16px;
-  border-bottom: 1px solid rgba(0, 212, 255, 0.1);
+  border-bottom: 1px solid rgba(62,166,255, 0.1);
 }
 
 .chat-header h3 {
@@ -363,13 +363,13 @@
   display: flex;
   gap: 8px;
   padding: 12px;
-  border-top: 1px solid rgba(0, 212, 255, 0.1);
+  border-top: 1px solid rgba(62,166,255, 0.1);
 }
 
 .chat-input-form input {
   flex: 1;
   background: rgba(0, 0, 0, 0.3);
-  border: 1px solid rgba(0, 212, 255, 0.2);
+  border: 1px solid rgba(62,166,255, 0.2);
   border-radius: 6px;
   color: #fff;
   padding: 8px 12px;
@@ -378,7 +378,7 @@
 
 .chat-input-form input:focus {
   outline: none;
-  border-color: rgba(0, 212, 255, 0.5);
+  border-color: rgba(62,166,255, 0.5);
 }
 
 .send-btn {
@@ -413,7 +413,7 @@
 .stream-card {
   background: rgba(26, 26, 46, 0.6);
   backdrop-filter: blur(10px);
-  border: 2px solid rgba(0, 212, 255, 0.1);
+  border: 2px solid rgba(62,166,255, 0.1);
   border-radius: 12px;
   overflow: hidden;
   cursor: pointer;
@@ -421,13 +421,13 @@
 }
 
 .stream-card:hover {
-  border-color: rgba(0, 212, 255, 0.3);
+  border-color: rgba(62,166,255, 0.3);
   transform: translateY(-4px);
 }
 
 .stream-card.active {
-  border-color: rgba(0, 212, 255, 0.6);
-  box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+  border-color: rgba(62,166,255, 0.6);
+  box-shadow: 0 0 20px rgba(62,166,255, 0.2);
 }
 
 .stream-thumbnail {

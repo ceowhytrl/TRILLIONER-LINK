@@ -1,6 +1,6 @@
 .videos-container {
   min-height: 100vh;
-  background: linear-gradient(135deg, #0f0f1e 0%, #1a1a2e 100%);
+  background: linear-gradient(135deg, #0f0f0f 0%, #212121 100%);
   padding: 20px;
   color: #fff;
 }
@@ -14,7 +14,7 @@
   font-size: 32px;
   font-weight: 700;
   margin-bottom: 20px;
-  background: linear-gradient(135deg, #00d4ff, #0099cc);
+  background: linear-gradient(135deg, #3ea6ff, #0866ff);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -23,7 +23,7 @@
 .videos-tabs {
   display: flex;
   gap: 10px;
-  border-bottom: 2px solid rgba(0, 212, 255, 0.2);
+  border-bottom: 2px solid rgba(62,166,255, 0.2);
   padding-bottom: 15px;
 }
 
@@ -40,11 +40,11 @@
 }
 
 .tab-btn:hover {
-  color: #00d4ff;
+  color: #3ea6ff;
 }
 
 .tab-btn.active {
-  color: #00d4ff;
+  color: #3ea6ff;
 }
 
 .tab-btn.active::after {
@@ -54,7 +54,7 @@
   left: 0;
   right: 0;
   height: 2px;
-  background: linear-gradient(90deg, #00d4ff, #0099cc);
+  background: linear-gradient(90deg, #3ea6ff, #0866ff);
 }
 
 .video-player-section {
@@ -62,7 +62,7 @@
   margin: 0 auto 40px;
   background: rgba(26, 26, 46, 0.8);
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(0, 212, 255, 0.2);
+  border: 1px solid rgba(62,166,255, 0.2);
   border-radius: 16px;
   overflow: hidden;
   display: grid;
@@ -86,7 +86,7 @@
   align-items: center;
   justify-content: center;
   flex-direction: column;
-  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  background: linear-gradient(135deg, #212121 0%, #212121 100%);
   font-size: 48px;
   gap: 10px;
 }
@@ -94,7 +94,7 @@
 .play-icon {
   width: 64px;
   height: 64px;
-  color: #00d4ff;
+  color: #3ea6ff;
   opacity: 0.7;
 }
 
@@ -120,8 +120,8 @@
   display: flex;
   gap: 20px;
   padding: 15px 0;
-  border-top: 1px solid rgba(0, 212, 255, 0.1);
-  border-bottom: 1px solid rgba(0, 212, 255, 0.1);
+  border-top: 1px solid rgba(62,166,255, 0.1);
+  border-bottom: 1px solid rgba(62,166,255, 0.1);
   font-size: 14px;
 }
 
@@ -135,9 +135,9 @@
   flex: 1;
   min-width: 100px;
   padding: 10px 16px;
-  background: rgba(0, 212, 255, 0.1);
-  border: 1px solid rgba(0, 212, 255, 0.3);
-  color: #00d4ff;
+  background: rgba(62,166,255, 0.1);
+  border: 1px solid rgba(62,166,255, 0.3);
+  color: #3ea6ff;
   border-radius: 8px;
   cursor: pointer;
   font-size: 14px;
@@ -150,8 +150,8 @@
 }
 
 .action-btn:hover {
-  background: rgba(0, 212, 255, 0.2);
-  border-color: rgba(0, 212, 255, 0.5);
+  background: rgba(62,166,255, 0.2);
+  border-color: rgba(62,166,255, 0.5);
   transform: translateY(-2px);
 }
 
@@ -161,9 +161,9 @@
   right: 20px;
   width: 32px;
   height: 32px;
-  background: rgba(0, 212, 255, 0.1);
-  border: 1px solid rgba(0, 212, 255, 0.3);
-  color: #00d4ff;
+  background: rgba(62,166,255, 0.1);
+  border: 1px solid rgba(62,166,255, 0.3);
+  color: #3ea6ff;
   border-radius: 50%;
   cursor: pointer;
   font-size: 18px;
@@ -174,7 +174,7 @@
 }
 
 .close-btn:hover {
-  background: rgba(0, 212, 255, 0.2);
+  background: rgba(62,166,255, 0.2);
   transform: rotate(90deg);
 }
 
@@ -189,7 +189,7 @@
 .video-card {
   background: rgba(26, 26, 46, 0.6);
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(0, 212, 255, 0.1);
+  border: 1px solid rgba(62,166,255, 0.1);
   border-radius: 12px;
   overflow: hidden;
   cursor: pointer;
@@ -197,16 +197,16 @@
 }
 
 .video-card:hover {
-  border-color: rgba(0, 212, 255, 0.3);
+  border-color: rgba(62,166,255, 0.3);
   transform: translateY(-4px);
-  box-shadow: 0 8px 32px rgba(0, 212, 255, 0.1);
+  box-shadow: 0 8px 32px rgba(62,166,255, 0.1);
 }
 
 .video-thumbnail {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  background: linear-gradient(135deg, #212121 0%, #212121 100%);
   overflow: hidden;
 }
 
@@ -237,8 +237,8 @@
 .play-btn-icon {
   width: 48px;
   height: 48px;
-  color: #00d4ff;
-  filter: drop-shadow(0 0 8px rgba(0, 212, 255, 0.5));
+  color: #3ea6ff;
+  filter: drop-shadow(0 0 8px rgba(62,166,255, 0.5));
 }
 
 .duration-badge {
@@ -278,7 +278,7 @@
   display: flex;
   gap: 12px;
   font-size: 12px;
-  color: #00d4ff;
+  color: #3ea6ff;
 }
 
 @media (max-width: 768px) {

@@ -15,10 +15,10 @@
 /* Chat List */
 .chat-list {
   width: 320px;
-  border-right: 1px solid rgba(0, 212, 255, 0.2);
+  border-right: 1px solid rgba(62,166,255, 0.2);
   display: flex;
   flex-direction: column;
-  background: rgba(0, 212, 255, 0.02);
+  background: rgba(62,166,255, 0.02);
 }
 
 .chat-list-header {
@@ -26,7 +26,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 20px;
-  border-bottom: 1px solid rgba(0, 212, 255, 0.1);
+  border-bottom: 1px solid rgba(62,166,255, 0.1);
 }
 
 .chat-list-header h2 {
@@ -48,19 +48,19 @@
 
 .new-chat-btn:hover {
   transform: scale(1.1);
-  box-shadow: 0 0 10px rgba(0, 212, 255, 0.4);
+  box-shadow: 0 0 10px rgba(62,166,255, 0.4);
 }
 
 .chat-search {
   padding: 12px 15px;
-  border-bottom: 1px solid rgba(0, 212, 255, 0.1);
+  border-bottom: 1px solid rgba(62,166,255, 0.1);
 }
 
 .chat-search input {
   width: 100%;
   padding: 10px;
   background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(0, 212, 255, 0.2);
+  border: 1px solid rgba(62,166,255, 0.2);
   border-radius: 20px;
   color: #fff;
   font-size: 13px;
@@ -86,11 +86,11 @@
 }
 
 .chat-item:hover {
-  background: rgba(0, 212, 255, 0.05);
+  background: rgba(62,166,255, 0.05);
 }
 
 .chat-item.active {
-  background: rgba(0, 212, 255, 0.1);
+  background: rgba(62,166,255, 0.1);
   border-left-color: #3ea6ff;
 }
 
@@ -101,7 +101,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(0, 212, 255, 0.1);
+  background: rgba(62,166,255, 0.1);
   border-radius: 50%;
   flex-shrink: 0;
 }
@@ -185,7 +185,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 20px;
-  border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+  border-bottom: 1px solid rgba(62,166,255, 0.2);
 }
 
 .chat-header-info {
@@ -219,8 +219,8 @@
 }
 
 .icon-btn {
-  background: rgba(0, 212, 255, 0.1);
-  border: 1px solid rgba(0, 212, 255, 0.2);
+  background: rgba(62,166,255, 0.1);
+  border: 1px solid rgba(62,166,255, 0.2);
   color: #3ea6ff;
   width: 36px;
   height: 36px;
@@ -231,8 +231,8 @@
 }
 
 .icon-btn:hover {
-  background: rgba(0, 212, 255, 0.2);
-  border-color: rgba(0, 212, 255, 0.4);
+  background: rgba(62,166,255, 0.2);
+  border-color: rgba(62,166,255, 0.4);
 }
 
 /* Messages List */
@@ -272,9 +272,9 @@
 }
 
 .message.other .message-bubble {
-  background: rgba(0, 212, 255, 0.1);
+  background: rgba(62,166,255, 0.1);
   color: #fff;
-  border: 1px solid rgba(0, 212, 255, 0.2);
+  border: 1px solid rgba(62,166,255, 0.2);
   border-radius: 4px 12px 12px 12px;
 }
 
@@ -295,13 +295,13 @@
   display: flex;
   gap: 10px;
   padding: 15px 20px;
-  border-top: 1px solid rgba(0, 212, 255, 0.2);
-  background: rgba(0, 212, 255, 0.02);
+  border-top: 1px solid rgba(62,166,255, 0.2);
+  background: rgba(62,166,255, 0.02);
 }
 
 .attach-btn {
-  background: rgba(0, 212, 255, 0.1);
-  border: 1px solid rgba(0, 212, 255, 0.2);
+  background: rgba(62,166,255, 0.1);
+  border: 1px solid rgba(62,166,255, 0.2);
   color: #3ea6ff;
   width: 40px;
   height: 40px;
@@ -313,14 +313,14 @@
 }
 
 .attach-btn:hover {
-  background: rgba(0, 212, 255, 0.2);
+  background: rgba(62,166,255, 0.2);
 }
 
 .message-input {
   flex: 1;
   padding: 10px 16px;
   background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(0, 212, 255, 0.2);
+  border: 1px solid rgba(62,166,255, 0.2);
   border-radius: 20px;
   color: #fff;
   font-size: 14px;
@@ -330,8 +330,8 @@
 .message-input:focus {
   outline: none;
   background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(0, 212, 255, 0.4);
-  box-shadow: 0 0 10px rgba(0, 212, 255, 0.2);
+  border-color: rgba(62,166,255, 0.4);
+  box-shadow: 0 0 10px rgba(62,166,255, 0.2);
 }
 
 .message-input::placeholder {
@@ -353,7 +353,7 @@
 
 .send-btn:hover {
   transform: scale(1.05);
-  box-shadow: 0 0 10px rgba(0, 212, 255, 0.4);
+  box-shadow: 0 0 10px rgba(62,166,255, 0.4);
 }
 
 .messages-bottom-padding {

@@ -74,19 +74,19 @@ export function AdsDashboard() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 p-4">
+    <div className="min-h-screen bg-gradient-to-br from-[#0f0f0f] via-[#0f0f0f] to-[#0f0f0f] p-4">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="mb-8">
           <h1 className="text-4xl font-bold text-white mb-2">Ads Dashboard</h1>
-          <p className="text-purple-200">Manage your sponsored posts and campaigns</p>
+          <p className="text-[#f1f1f1]">Manage your sponsored posts and campaigns</p>
         </div>
 
         {/* Create Ad Button */}
         {user && (
           <Button
             onClick={() => setShowCreateForm(!showCreateForm)}
-            className="mb-6 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700"
+            className="mb-6 bg-gradient-to-r from-[#0866ff] to-[#0866ff] hover:from-[#0866ff] hover:to-[#0866ff]"
           >
             {showCreateForm ? "Cancel" : "Create Ad"}
           </Button>
@@ -94,42 +94,42 @@ export function AdsDashboard() {
 
         {/* Create Ad Form */}
         {showCreateForm && (
-          <Card className="mb-8 p-6 bg-slate-800 border-purple-500">
+          <Card className="mb-8 p-6 bg-[#272727] border-[#3f3f3f]">
             <form onSubmit={handleCreateAd} className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-purple-200 mb-2">Post ID</label>
+                <label className="block text-sm font-medium text-[#f1f1f1] mb-2">Post ID</label>
                 <Input
                   type="number"
                   value={formData.postId}
                   onChange={(e) => setFormData({ ...formData, postId: parseInt(e.target.value) })}
                   placeholder="Enter post ID"
-                  className="bg-slate-700 border-purple-500 text-white"
+                  className="bg-[#272727] border-[#3f3f3f] text-white"
                   required
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-purple-200 mb-2">Budget</label>
+                <label className="block text-sm font-medium text-[#f1f1f1] mb-2">Budget</label>
                 <Input
                   value={formData.budget}
                   onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
                   placeholder="Enter budget amount"
-                  className="bg-slate-700 border-purple-500 text-white"
+                  className="bg-[#272727] border-[#3f3f3f] text-white"
                   required
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-purple-200 mb-2">Start Date</label>
+                <label className="block text-sm font-medium text-[#f1f1f1] mb-2">Start Date</label>
                 <Input
                   type="date"
                   value={formData.startDate}
                   onChange={(e) => setFormData({ ...formData, startDate: e.target.value })}
-                  className="bg-slate-700 border-purple-500 text-white"
+                  className="bg-[#272727] border-[#3f3f3f] text-white"
                   required
                 />
               </div>
               <Button
                 type="submit"
-                className="w-full bg-gradient-to-r from-purple-600 to-pink-600"
+                className="w-full bg-gradient-to-r from-[#0866ff] to-[#0866ff]"
                 disabled={createAdMutation.isPending}
               >
                 {createAdMutation.isPending ? "Creating..." : "Create Ad"}
@@ -143,13 +143,13 @@ export function AdsDashboard() {
           <div>
             <h2 className="text-2xl font-bold text-white mb-4">Your Ads</h2>
             {loadingAds ? (
-              <Card className="p-6 bg-slate-800 border-purple-500 text-purple-200">Loading campaigns…</Card>
+              <Card className="p-6 bg-[#272727] border-[#3f3f3f] text-[#f1f1f1]">Loading campaigns…</Card>
             ) : adsError ? (
-              <Card className="p-6 bg-slate-800 border-red-400/40 text-red-200">Could not load campaigns. Please refresh and try again.</Card>
+              <Card className="p-6 bg-[#272727] border-red-400/40 text-red-200">Could not load campaigns. Please refresh and try again.</Card>
             ) : userAds && userAds.length > 0 ? (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {userAds.map((ad) => (
-                  <Card key={ad.id} className="p-4 bg-slate-800 border-purple-500">
+                  <Card key={ad.id} className="p-4 bg-[#272727] border-[#3f3f3f]">
                     <div className="mb-3">
                       <h3 className="text-lg font-bold text-white mb-1">Post #{ad.postId}</h3>
                       <span
@@ -165,7 +165,7 @@ export function AdsDashboard() {
                       </span>
                     </div>
 
-                    <div className="space-y-2 text-sm text-purple-200 mb-4">
+                    <div className="space-y-2 text-sm text-[#f1f1f1] mb-4">
                       <p>💰 Budget: ${ad.budget}</p>
                       <p>💸 Spent: ${ad.spent}</p>
                       <p>👁️ Impressions: {ad.impressions}</p>
@@ -210,7 +210,7 @@ export function AdsDashboard() {
                 ))}
               </div>
             ) : (
-              <p className="text-purple-200">You don't have any ads yet</p>
+              <p className="text-[#f1f1f1]">You don't have any ads yet</p>
             )}
           </div>
         )}

@@ -26,7 +26,7 @@ export function HlsVideoPlayer({ src, poster, title, className = "" }: Props) {
 
   if (!supported) {
     return (
-      <div className={`flex aspect-video items-center justify-center bg-slate-950 px-6 text-center text-sm text-slate-300 ${className}`} role="status">
+      <div className={`flex aspect-video items-center justify-center bg-[#0f0f0f] px-6 text-center text-sm text-[#f1f1f1] ${className}`} role="status">
         This browser cannot play the live HLS stream natively. Try Safari or use a compatible streaming client.
       </div>
     );

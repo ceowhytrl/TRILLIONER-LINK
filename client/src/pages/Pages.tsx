@@ -76,19 +76,19 @@ export function PagesPage() {
   const isLoading = searchQuery ? loadingSearch : loadingPopular;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 p-4">
+    <div className="min-h-screen bg-gradient-to-br from-[#0f0f0f] via-[#0f0f0f] to-[#0f0f0f] p-4">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="mb-8">
           <h1 className="text-4xl font-bold text-white mb-2">Pages & Channels</h1>
-          <p className="text-purple-200">Discover and follow popular pages</p>
+          <p className="text-[#f1f1f1]">Discover and follow popular pages</p>
         </div>
 
         {/* Create Page Button */}
         {user && (
           <Button
             onClick={() => setShowCreateForm(!showCreateForm)}
-            className="mb-6 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700"
+            className="mb-6 bg-gradient-to-r from-[#0866ff] to-[#0866ff] hover:from-[#0866ff] hover:to-[#0866ff]"
           >
             {showCreateForm ? "Cancel" : "Create Page"}
           </Button>
@@ -96,30 +96,30 @@ export function PagesPage() {
 
         {/* Create Page Form */}
         {showCreateForm && (
-          <Card className="mb-8 p-6 bg-slate-800 border-purple-500">
+          <Card className="mb-8 p-6 bg-[#272727] border-[#3f3f3f]">
             <form onSubmit={handleCreatePage} className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-purple-200 mb-2">Page Name</label>
+                <label className="block text-sm font-medium text-[#f1f1f1] mb-2">Page Name</label>
                 <Input
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   placeholder="Enter page name"
-                  className="bg-slate-700 border-purple-500 text-white"
+                  className="bg-[#272727] border-[#3f3f3f] text-white"
                   required
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-purple-200 mb-2">Description</label>
+                <label className="block text-sm font-medium text-[#f1f1f1] mb-2">Description</label>
                 <Input
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                   placeholder="Enter page description"
-                  className="bg-slate-700 border-purple-500 text-white"
+                  className="bg-[#272727] border-[#3f3f3f] text-white"
                 />
               </div>
               <Button
                 type="submit"
-                className="w-full bg-gradient-to-r from-purple-600 to-pink-600"
+                className="w-full bg-gradient-to-r from-[#0866ff] to-[#0866ff]"
                 disabled={createPageMutation.isPending}
               >
                 {createPageMutation.isPending ? "Creating..." : "Create Page"}
@@ -130,12 +130,12 @@ export function PagesPage() {
 
         {/* Search */}
         <div className="mb-8">
-          <label className="block text-sm font-medium text-purple-200 mb-2">Search Pages</label>
+          <label className="block text-sm font-medium text-[#f1f1f1] mb-2">Search Pages</label>
           <Input
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search by page name..."
-            className="bg-slate-700 border-purple-500 text-white"
+            className="bg-[#272727] border-[#3f3f3f] text-white"
           />
         </div>
 
@@ -145,27 +145,27 @@ export function PagesPage() {
             {searchQuery ? "Search Results" : "Popular Pages"}
           </h2>
           {isLoading ? (
-            <p className="text-purple-200">Loading pages...</p>
+            <p className="text-[#f1f1f1]">Loading pages...</p>
           ) : displayPages && displayPages.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {displayPages.map((page: any) => (
                 <Card
                   key={page.id}
-                  className="p-4 bg-slate-800 border-purple-500 hover:border-pink-500 transition-colors"
+                  className="p-4 bg-[#272727] border-[#3f3f3f] hover:border-[#3f3f3f] transition-colors"
                 >
                   <div className="mb-3">
                     <h3 className="text-lg font-bold text-white truncate">{page.name}</h3>
-                    <p className="text-purple-300 text-sm line-clamp-2">{page.description}</p>
+                    <p className="text-[#f1f1f1] text-sm line-clamp-2">{page.description}</p>
                   </div>
 
-                  <div className="space-y-2 text-sm text-purple-200 mb-4">
+                  <div className="space-y-2 text-sm text-[#f1f1f1] mb-4">
                     <p>👥 {page.followers} followers</p>
                     {page.isVerified && <p>✅ Verified</p>}
                   </div>
 
                   <Button
                     onClick={() => handleFollowPage(page.id)}
-                    className="w-full bg-gradient-to-r from-purple-600 to-pink-600"
+                    className="w-full bg-gradient-to-r from-[#0866ff] to-[#0866ff]"
                     disabled={followPageMutation.isPending}
                   >
                     Follow
@@ -174,14 +174,14 @@ export function PagesPage() {
               ))}
             </div>
           ) : (
-            <p className="text-purple-200">No pages found</p>
+            <p className="text-[#f1f1f1]">No pages found</p>
           )}
         </div>
 
         {/* Info */}
-        <Card className="mt-8 p-6 bg-slate-800 border-purple-500">
+        <Card className="mt-8 p-6 bg-[#272727] border-[#3f3f3f]">
           <h2 className="text-2xl font-bold text-white mb-4">About Pages</h2>
-          <div className="space-y-3 text-purple-200">
+          <div className="space-y-3 text-[#f1f1f1]">
             <p>
               <strong>Create Page:</strong> Start your own page to share content with followers.
             </p>

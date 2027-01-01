@@ -63,7 +63,7 @@ export const ModeSelector: React.FC<ModeSelectorProps> = ({
         <Card
           className={`p-8 cursor-pointer transition-all transform hover:scale-105 ${
             selectedMode === "social"
-              ? "ring-2 ring-purple-500 bg-purple-50"
+              ? "ring-2 ring-[#3ea6ff] bg-[#f2f2f2]"
               : "hover:shadow-lg"
           }`}
           onClick={() => handleModeSelect("social")}
@@ -71,30 +71,30 @@ export const ModeSelector: React.FC<ModeSelectorProps> = ({
           <div className="text-center">
             {selectedMode === "social" && (
               <div className="flex justify-center mb-4">
-                <CheckCircle className="w-8 h-8 text-purple-500" />
+                <CheckCircle className="w-8 h-8 text-[#3ea6ff]" />
               </div>
             )}
-            <Users className="w-16 h-16 text-purple-500 mx-auto mb-4" />
+            <Users className="w-16 h-16 text-[#3ea6ff] mx-auto mb-4" />
             <h3 className="text-2xl font-bold text-white mb-2">Social Mode</h3>
-            <p className="text-slate-300 mb-4">
+            <p className="text-[#f1f1f1] mb-4">
               Connect with friends and communities
             </p>
 
             <div className="bg-white rounded-lg p-4 mb-6 text-left space-y-2">
               <div className="flex items-center gap-2">
-                <span className="text-purple-500 font-bold">•</span>
+                <span className="text-[#3ea6ff] font-bold">•</span>
                 <span className="text-sm text-gray-700">Follow & Followers</span>
               </div>
               <div className="flex items-center gap-2">
-                <span className="text-purple-500 font-bold">•</span>
+                <span className="text-[#3ea6ff] font-bold">•</span>
                 <span className="text-sm text-gray-700">Share Posts & Photos</span>
               </div>
               <div className="flex items-center gap-2">
-                <span className="text-purple-500 font-bold">•</span>
+                <span className="text-[#3ea6ff] font-bold">•</span>
                 <span className="text-sm text-gray-700">Stories & Reels</span>
               </div>
               <div className="flex items-center gap-2">
-                <span className="text-purple-500 font-bold">•</span>
+                <span className="text-[#3ea6ff] font-bold">•</span>
                 <span className="text-sm text-gray-700">Like & Comment</span>
               </div>
             </div>
@@ -107,7 +107,7 @@ export const ModeSelector: React.FC<ModeSelectorProps> = ({
               disabled={isLoading}
               className={`w-full ${
                 selectedMode === "social"
-                  ? "bg-purple-600 hover:bg-purple-700"
+                  ? "bg-[#0866ff] hover:bg-[#0866ff]"
                   : "bg-gray-200 text-gray-700 hover:bg-gray-300"
               }`}
             >
@@ -133,7 +133,7 @@ export const ModeSelector: React.FC<ModeSelectorProps> = ({
             )}
             <Video className="w-16 h-16 text-red-500 mx-auto mb-4" />
             <h3 className="text-2xl font-bold text-white mb-2">Creator Mode</h3>
-            <p className="text-slate-300 mb-4">
+            <p className="text-[#f1f1f1] mb-4">
               Publish videos and build your audience
             </p>
 

@@ -37,19 +37,19 @@ export function Collections() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 p-4">
+    <div className="min-h-screen bg-gradient-to-br from-[#0f0f0f] via-[#0f0f0f] to-[#0f0f0f] p-4">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="mb-8">
           <h1 className="text-4xl font-bold text-white mb-2">Collections</h1>
-          <p className="text-purple-200">Save and organize your favorite content</p>
+          <p className="text-[#f1f1f1]">Save and organize your favorite content</p>
         </div>
 
         {/* Create Collection Button */}
         {user && (
           <Button
             onClick={() => setShowCreateForm(!showCreateForm)}
-            className="mb-6 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700"
+            className="mb-6 bg-gradient-to-r from-[#0866ff] to-[#0866ff] hover:from-[#0866ff] hover:to-[#0866ff]"
           >
             {showCreateForm ? "Cancel" : "Create Collection"}
           </Button>
@@ -57,25 +57,25 @@ export function Collections() {
 
         {/* Create Collection Form */}
         {showCreateForm && (
-          <Card className="mb-8 p-6 bg-slate-800 border-purple-500">
+          <Card className="mb-8 p-6 bg-[#272727] border-[#3f3f3f]">
             <form onSubmit={handleCreateCollection} className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-purple-200 mb-2">Collection Name</label>
+                <label className="block text-sm font-medium text-[#f1f1f1] mb-2">Collection Name</label>
                 <Input
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   placeholder="Enter collection name"
-                  className="bg-slate-700 border-purple-500 text-white"
+                  className="bg-[#272727] border-[#3f3f3f] text-white"
                   required
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-purple-200 mb-2">Description</label>
+                <label className="block text-sm font-medium text-[#f1f1f1] mb-2">Description</label>
                 <textarea
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                   placeholder="Enter collection description"
-                  className="w-full bg-slate-700 border border-purple-500 text-white rounded p-2"
+                  className="w-full bg-[#272727] border border-[#3f3f3f] text-white rounded p-2"
                   rows={3}
                 />
               </div>
@@ -86,11 +86,11 @@ export function Collections() {
                   onChange={(e) => setFormData({ ...formData, isPublic: e.target.checked })}
                   className="mr-2"
                 />
-                <label className="text-purple-200">Make Public</label>
+                <label className="text-[#f1f1f1]">Make Public</label>
               </div>
               <Button
                 type="submit"
-                className="w-full bg-gradient-to-r from-purple-600 to-pink-600"
+                className="w-full bg-gradient-to-r from-[#0866ff] to-[#0866ff]"
                 disabled={createCollectionMutation.isPending}
               >
                 {createCollectionMutation.isPending ? "Creating..." : "Create Collection"}
@@ -104,21 +104,21 @@ export function Collections() {
           <div>
             <h2 className="text-2xl font-bold text-white mb-4">Your Collections</h2>
             {loadingCollections ? (
-              <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">{[1, 2, 3].map((item) => <Card key={item} className="h-32 animate-pulse border-purple-500/30 bg-slate-800" />)}</div>
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">{[1, 2, 3].map((item) => <Card key={item} className="h-32 animate-pulse border-white/10 bg-[#272727]" />)}</div>
             ) : userCollections && userCollections.length > 0 ? (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {userCollections.map((collection) => (
                   <Card
                     key={collection.id}
-                    className="p-4 bg-slate-800 border-purple-500 hover:border-pink-500 transition-colors cursor-pointer"
+                    className="p-4 bg-[#272727] border-[#3f3f3f] hover:border-[#3f3f3f] transition-colors cursor-pointer"
                   >
                     <h3 className="text-lg font-bold text-white mb-2">{collection.name}</h3>
-                    <p className="text-purple-200 text-sm mb-3">{collection.description}</p>
+                    <p className="text-[#f1f1f1] text-sm mb-3">{collection.description}</p>
                     <div className="flex justify-between items-center">
-                      <span className="text-xs text-purple-300">
+                      <span className="text-xs text-[#f1f1f1]">
                         {collection.isPublic ? "🌐 Public" : "🔒 Private"}
                       </span>
-                      <Button size="sm" onClick={() => setLocation(`/collection/${collection.id}`)} className="bg-purple-600 hover:bg-purple-700">
+                      <Button size="sm" onClick={() => setLocation(`/collection/${collection.id}`)} className="bg-[#0866ff] hover:bg-[#0866ff]">
                         View
                       </Button>
                     </div>
@@ -126,7 +126,7 @@ export function Collections() {
                 ))}
               </div>
             ) : (
-              <Card className="border-white/10 bg-white/5 p-8 text-center"><p className="text-purple-200">You haven't created any collections yet.</p><p className="mt-2 text-sm text-slate-400">Create a private or public space to organize saved content.</p></Card>
+              <Card className="border-white/10 bg-white/5 p-8 text-center"><p className="text-[#f1f1f1]">You haven't created any collections yet.</p><p className="mt-2 text-sm text-[#aaaaaa]">Create a private or public space to organize saved content.</p></Card>
             )}
           </div>
         )}

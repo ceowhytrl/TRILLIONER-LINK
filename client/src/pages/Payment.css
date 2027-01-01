@@ -1,6 +1,6 @@
 .payment-container {
   min-height: 100vh;
-  background: linear-gradient(135deg, #0f0f1e 0%, #1a1a2e 100%);
+  background: linear-gradient(135deg, #0f0f0f 0%, #212121 100%);
   padding: 40px 20px;
   color: #fff;
 }
@@ -14,7 +14,7 @@
 .payment-header h1 {
   font-size: 40px;
   font-weight: 700;
-  background: linear-gradient(135deg, #00d4ff, #0099cc);
+  background: linear-gradient(135deg, #3ea6ff, #0866ff);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -40,7 +40,7 @@
   position: relative;
   background: rgba(26, 26, 46, 0.6);
   backdrop-filter: blur(10px);
-  border: 2px solid rgba(0, 212, 255, 0.1);
+  border: 2px solid rgba(62,166,255, 0.1);
   border-radius: 16px;
   padding: 40px 30px;
   text-align: center;
@@ -49,19 +49,19 @@
 }
 
 .plan-card:hover {
-  border-color: rgba(0, 212, 255, 0.3);
+  border-color: rgba(62,166,255, 0.3);
   transform: translateY(-8px);
-  box-shadow: 0 20px 40px rgba(0, 212, 255, 0.1);
+  box-shadow: 0 20px 40px rgba(62,166,255, 0.1);
 }
 
 .plan-card.selected {
-  border-color: rgba(0, 212, 255, 0.6);
+  border-color: rgba(62,166,255, 0.6);
   background: rgba(26, 26, 46, 0.8);
-  box-shadow: 0 0 30px rgba(0, 212, 255, 0.2);
+  box-shadow: 0 0 30px rgba(62,166,255, 0.2);
 }
 
 .plan-card.popular {
-  border-color: rgba(0, 212, 255, 0.4);
+  border-color: rgba(62,166,255, 0.4);
   transform: scale(1.05);
 }
 
@@ -70,7 +70,7 @@
   top: -12px;
   left: 50%;
   transform: translateX(-50%);
-  background: linear-gradient(135deg, #00d4ff, #0099cc);
+  background: linear-gradient(135deg, #3ea6ff, #0866ff);
   color: #000;
   padding: 6px 16px;
   border-radius: 20px;
@@ -83,7 +83,7 @@
 .plan-icon {
   width: 64px;
   height: 64px;
-  background: linear-gradient(135deg, #00d4ff, #0099cc);
+  background: linear-gradient(135deg, #3ea6ff, #0866ff);
   border-radius: 12px;
   display: flex;
   align-items: center;
@@ -108,7 +108,7 @@
 
 .currency {
   font-size: 20px;
-  color: #00d4ff;
+  color: #3ea6ff;
 }
 
 .amount {
@@ -137,7 +137,7 @@
   padding: 12px 0;
   font-size: 14px;
   color: #aaa;
-  border-bottom: 1px solid rgba(0, 212, 255, 0.05);
+  border-bottom: 1px solid rgba(62,166,255, 0.05);
 }
 
 .features-list li:last-child {
@@ -165,24 +165,24 @@
 }
 
 .subscribe-btn.primary {
-  background: linear-gradient(135deg, #00d4ff, #0099cc);
+  background: linear-gradient(135deg, #3ea6ff, #0866ff);
   color: #000;
 }
 
 .subscribe-btn.primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 16px rgba(0, 212, 255, 0.3);
+  box-shadow: 0 8px 16px rgba(62,166,255, 0.3);
 }
 
 .subscribe-btn.secondary {
-  background: rgba(0, 212, 255, 0.1);
-  color: #00d4ff;
-  border: 1px solid rgba(0, 212, 255, 0.3);
+  background: rgba(62,166,255, 0.1);
+  color: #3ea6ff;
+  border: 1px solid rgba(62,166,255, 0.3);
 }
 
 .subscribe-btn.secondary:hover {
-  background: rgba(0, 212, 255, 0.2);
-  border-color: rgba(0, 212, 255, 0.5);
+  background: rgba(62,166,255, 0.2);
+  border-color: rgba(62,166,255, 0.5);
 }
 
 .subscribe-btn:disabled {
@@ -212,7 +212,7 @@
 .method-card {
   background: rgba(26, 26, 46, 0.6);
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(0, 212, 255, 0.1);
+  border: 1px solid rgba(62,166,255, 0.1);
   border-radius: 12px;
   padding: 30px;
   text-align: center;
@@ -220,12 +220,12 @@
 }
 
 .method-card:hover {
-  border-color: rgba(0, 212, 255, 0.3);
+  border-color: rgba(62,166,255, 0.3);
   background: rgba(26, 26, 46, 0.8);
 }
 
 .method-card svg {
-  color: #00d4ff;
+  color: #3ea6ff;
   margin-bottom: 12px;
 }
 
@@ -256,14 +256,14 @@
 .faq-item {
   background: rgba(26, 26, 46, 0.6);
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(0, 212, 255, 0.1);
+  border: 1px solid rgba(62,166,255, 0.1);
   border-radius: 12px;
   padding: 24px;
   transition: all 0.3s ease;
 }
 
 .faq-item:hover {
-  border-color: rgba(0, 212, 255, 0.3);
+  border-color: rgba(62,166,255, 0.3);
   background: rgba(26, 26, 46, 0.8);
 }
 
@@ -271,7 +271,7 @@
   font-size: 16px;
   font-weight: 700;
   margin: 0 0 12px;
-  color: #00d4ff;
+  color: #3ea6ff;
 }
 
 .faq-item p {

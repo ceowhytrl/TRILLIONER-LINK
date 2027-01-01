@@ -19,8 +19,8 @@
 
 /* Create Post Section */
 .create-post-section {
-  background: rgba(0, 212, 255, 0.05);
-  border: 1px solid rgba(0, 212, 255, 0.2);
+  background: rgba(62,166,255, 0.05);
+  border: 1px solid rgba(62,166,255, 0.2);
   border-radius: 12px;
   margin: 20px;
   padding: 20px;
@@ -47,7 +47,7 @@
   width: 100%;
   padding: 12px;
   background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(0, 212, 255, 0.2);
+  border: 1px solid rgba(62,166,255, 0.2);
   border-radius: 8px;
   color: #fff;
   font-family: inherit;
@@ -59,8 +59,8 @@
 .post-input:focus {
   outline: none;
   background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(0, 212, 255, 0.4);
-  box-shadow: 0 0 10px rgba(0, 212, 255, 0.2);
+  border-color: rgba(62,166,255, 0.4);
+  box-shadow: 0 0 10px rgba(62,166,255, 0.2);
 }
 
 .post-input::placeholder {
@@ -79,8 +79,8 @@
 }
 
 .tool-btn {
-  background: rgba(0, 212, 255, 0.1);
-  border: 1px solid rgba(0, 212, 255, 0.2);
+  background: rgba(62,166,255, 0.1);
+  border: 1px solid rgba(62,166,255, 0.2);
   color: #3ea6ff;
   padding: 8px 12px;
   border-radius: 6px;
@@ -90,8 +90,8 @@
 }
 
 .tool-btn:hover {
-  background: rgba(0, 212, 255, 0.2);
-  border-color: rgba(0, 212, 255, 0.4);
+  background: rgba(62,166,255, 0.2);
+  border-color: rgba(62,166,255, 0.4);
 }
 
 .post-btn {
@@ -107,7 +107,7 @@
 
 .post-btn:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 5px 15px rgba(0, 212, 255, 0.4);
+  box-shadow: 0 5px 15px rgba(62,166,255, 0.4);
 }
 
 .post-btn:disabled {
@@ -127,8 +127,8 @@
 }
 
 .post-card {
-  background: rgba(0, 212, 255, 0.05);
-  border: 1px solid rgba(0, 212, 255, 0.2);
+  background: rgba(62,166,255, 0.05);
+  border: 1px solid rgba(62,166,255, 0.2);
   border-radius: 12px;
   margin-bottom: 15px;
   overflow: hidden;
@@ -136,9 +136,9 @@
 }
 
 .post-card:hover {
-  background: rgba(0, 212, 255, 0.08);
-  border-color: rgba(0, 212, 255, 0.3);
-  box-shadow: 0 0 20px rgba(0, 212, 255, 0.1);
+  background: rgba(62,166,255, 0.08);
+  border-color: rgba(62,166,255, 0.3);
+  box-shadow: 0 0 20px rgba(62,166,255, 0.1);
 }
 
 .post-header {
@@ -146,7 +146,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 15px;
-  border-bottom: 1px solid rgba(0, 212, 255, 0.1);
+  border-bottom: 1px solid rgba(62,166,255, 0.1);
 }
 
 .post-author {
@@ -161,12 +161,12 @@
   height: 40px;
   border-radius: 50%;
   object-fit: cover;
-  border: 2px solid rgba(0, 212, 255, 0.3);
+  border: 2px solid rgba(62,166,255, 0.3);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 20px;
-  background: rgba(0, 212, 255, 0.1);
+  background: rgba(62,166,255, 0.1);
 }
 
 .author-info {
@@ -223,8 +223,8 @@
   display: flex;
   justify-content: space-around;
   padding: 12px 15px;
-  border-top: 1px solid rgba(0, 212, 255, 0.1);
-  border-bottom: 1px solid rgba(0, 212, 255, 0.1);
+  border-top: 1px solid rgba(62,166,255, 0.1);
+  border-bottom: 1px solid rgba(62,166,255, 0.1);
   font-size: 12px;
   color: rgba(255, 255, 255, 0.6);
 }
@@ -248,13 +248,13 @@
 }
 
 .action-btn:hover {
-  background: rgba(0, 212, 255, 0.1);
+  background: rgba(62,166,255, 0.1);
   color: #3ea6ff;
 }
 
 .action-btn.liked {
   color: #3ea6ff;
-  background: rgba(0, 212, 255, 0.1);
+  background: rgba(62,166,255, 0.1);
 }
 
 .feed-bottom-padding {

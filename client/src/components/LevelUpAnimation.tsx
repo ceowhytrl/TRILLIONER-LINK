@@ -91,13 +91,13 @@ export const LevelUpAnimation: React.FC<LevelUpAnimationProps> = ({
       {showConfetti && renderConfetti()}
 
       <Dialog open={isOpen} onOpenChange={onClose}>
-        <DialogContent className="sm:max-w-md bg-gradient-to-br from-purple-50 to-pink-50 border-2 border-purple-300">
+        <DialogContent className="sm:max-w-md bg-gradient-to-br from-[#f2f2f2] to-[#f2f2f2] border-2 border-[#3f3f3f]">
           <div className="text-center space-y-6 py-8">
             {/* Trophy Icon */}
             <div className="flex justify-center">
               <div className="relative">
                 <Trophy className="w-24 h-24 text-yellow-500 animate-bounce" />
-                <Sparkles className="w-8 h-8 text-pink-500 absolute -top-2 -right-2 animate-spin" />
+                <Sparkles className="w-8 h-8 text-[#3ea6ff] absolute -top-2 -right-2 animate-spin" />
               </div>
             </div>
 
@@ -114,7 +114,7 @@ export const LevelUpAnimation: React.FC<LevelUpAnimationProps> = ({
               <div className="text-lg text-gray-700">
                 You've advanced from <span className="font-bold">Level {previousLevel}</span> to
               </div>
-              <div className="text-5xl font-bold text-transparent bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text">
+              <div className="text-5xl font-bold text-transparent bg-gradient-to-r from-[#0866ff] to-[#0866ff] bg-clip-text">
                 Level {newLevel}
               </div>
               <div className="text-2xl">
@@ -123,7 +123,7 @@ export const LevelUpAnimation: React.FC<LevelUpAnimationProps> = ({
             </div>
 
             {/* Achievement Description */}
-            <div className="bg-white rounded-lg p-4 border border-purple-200">
+            <div className="bg-white rounded-lg p-4 border border-[#3f3f3f]">
               <p className="text-sm text-gray-700">
                 {getAchievementMessage(newLevel)}
               </p>
@@ -132,7 +132,7 @@ export const LevelUpAnimation: React.FC<LevelUpAnimationProps> = ({
             {/* Close Button */}
             <Button
               onClick={onClose}
-              className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-bold py-2 rounded-lg transition-all"
+              className="w-full bg-gradient-to-r from-[#0866ff] to-[#0866ff] hover:from-[#0866ff] hover:to-[#0866ff] text-white font-bold py-2 rounded-lg transition-all"
             >
               Awesome! Continue
             </Button>

@@ -1,7 +1,7 @@
 .theme-toggle {
-  background: rgba(0, 212, 255, 0.1);
-  border: 1px solid rgba(0, 212, 255, 0.3);
-  color: #00d4ff;
+  background: rgba(62,166,255, 0.1);
+  border: 1px solid rgba(62,166,255, 0.3);
+  color: #3ea6ff;
   width: 40px;
   height: 40px;
   border-radius: 8px;
@@ -14,8 +14,8 @@
 }
 
 .theme-toggle:hover {
-  background: rgba(0, 212, 255, 0.2);
-  border-color: rgba(0, 212, 255, 0.5);
+  background: rgba(62,166,255, 0.2);
+  border-color: rgba(62,166,255, 0.5);
   transform: scale(1.05);
 }
 
@@ -24,9 +24,9 @@
 }
 
 .dark .theme-toggle {
-  background: rgba(0, 212, 255, 0.1);
-  border-color: rgba(0, 212, 255, 0.3);
-  color: #00d4ff;
+  background: rgba(62,166,255, 0.1);
+  border-color: rgba(62,166,255, 0.3);
+  color: #3ea6ff;
 }
 
 .light .theme-toggle {

@@ -57,7 +57,7 @@ export const LevelProgressBar: React.FC<LevelProgressBarProps> = ({
         {/* Progress Bar */}
         <div className="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
           <div
-            className="bg-gradient-to-r from-purple-500 to-pink-500 h-full rounded-full transition-all duration-500"
+            className="bg-gradient-to-r from-[#0866ff] to-[#0866ff] h-full rounded-full transition-all duration-500"
             style={{ width: `${progress}%` }}
           />
         </div>
@@ -73,7 +73,7 @@ export const LevelProgressBar: React.FC<LevelProgressBarProps> = ({
             </div>
             <div className="text-center">
               <div className="text-gray-600">Until Next</div>
-              <div className="font-semibold text-purple-600 flex items-center justify-center gap-1">
+              <div className="font-semibold text-[#3ea6ff] flex items-center justify-center gap-1">
                 <ChevronUp className="w-3 h-3" />
                 {formatFollowers(followersUntilNextLevel)}
               </div>

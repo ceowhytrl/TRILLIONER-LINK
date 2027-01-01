@@ -31,22 +31,22 @@ export function Verification() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 p-4">
+    <div className="min-h-screen bg-gradient-to-br from-[#0f0f0f] via-[#0f0f0f] to-[#0f0f0f] p-4">
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="mb-8">
           <h1 className="text-4xl font-bold text-white mb-2">Verification Badges</h1>
-          <p className="text-purple-200">Get verified to increase credibility and trust</p>
+          <p className="text-[#f1f1f1]">Get verified to increase credibility and trust</p>
         </div>
 
         {/* Current Verification Status */}
         {user && (
-          <Card className="mb-8 p-6 bg-slate-800 border-purple-500">
+          <Card className="mb-8 p-6 bg-[#272727] border-[#3f3f3f]">
             <h2 className="text-2xl font-bold text-white mb-4">Your Verification Status</h2>
             {userVerification ? (
               <div className="space-y-3">
-                <p className="text-purple-200">
-                  Badge Type: <span className="text-pink-400 font-bold">{userVerification.badgeType}</span>
+                <p className="text-[#f1f1f1]">
+                  Badge Type: <span className="text-[#3ea6ff] font-bold">{userVerification.badgeType}</span>
                 </p>
                 {userVerification.verifiedAt ? (
                   <div>
@@ -57,7 +57,7 @@ export function Verification() {
                 )}
               </div>
             ) : (
-              <p className="text-purple-200">You don't have a verification badge yet</p>
+              <p className="text-[#f1f1f1]">You don't have a verification badge yet</p>
             )}
           </Card>
         )}
@@ -71,13 +71,13 @@ export function Verification() {
                 key={badgeType}
                 className={`p-4 cursor-pointer transition-colors ${
                   selectedBadgeType === badgeType
-                    ? "bg-gradient-to-r from-purple-600 to-pink-600 border-pink-400"
-                    : "bg-slate-800 border-purple-500 hover:border-pink-500"
+                    ? "bg-gradient-to-r from-[#0866ff] to-[#0866ff] border-[#3f3f3f]"
+                    : "bg-[#272727] border-[#3f3f3f] hover:border-[#3f3f3f]"
                 }`}
                 onClick={() => setSelectedBadgeType(badgeType)}
               >
                 <h3 className="text-lg font-bold text-white mb-2 capitalize">{badgeType} Badge</h3>
-                <p className="text-purple-200 text-sm">{badgeDescriptions[badgeType]}</p>
+                <p className="text-[#f1f1f1] text-sm">{badgeDescriptions[badgeType]}</p>
               </Card>
             ))}
           </div>
@@ -85,11 +85,11 @@ export function Verification() {
 
         {/* Request Verification */}
         {user && !userVerification && (
-          <Card className="p-6 bg-slate-800 border-purple-500">
+          <Card className="p-6 bg-[#272727] border-[#3f3f3f]">
             <h2 className="text-2xl font-bold text-white mb-4">Request Verification</h2>
             <div className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-purple-200 mb-2">Select Badge Type</label>
+                <label className="block text-sm font-medium text-[#f1f1f1] mb-2">Select Badge Type</label>
                 <div className="grid grid-cols-2 gap-2">
                   {(["verified", "creator", "business", "media"] as const).map((badgeType) => (
                     <Button
@@ -97,8 +97,8 @@ export function Verification() {
                       onClick={() => setSelectedBadgeType(badgeType)}
                       className={`${
                         selectedBadgeType === badgeType
-                          ? "bg-gradient-to-r from-purple-600 to-pink-600"
-                          : "bg-slate-700 hover:bg-slate-600"
+                          ? "bg-gradient-to-r from-[#0866ff] to-[#0866ff]"
+                          : "bg-[#272727] hover:bg-[#3f3f3f]"
                       }`}
                     >
                       {badgeType}
@@ -106,8 +106,8 @@ export function Verification() {
                   ))}
                 </div>
               </div>
-              <div className="bg-slate-700 p-4 rounded">
-                <p className="text-purple-200 text-sm">
+              <div className="bg-[#272727] p-4 rounded">
+                <p className="text-[#f1f1f1] text-sm">
                   <strong>Selected:</strong> {selectedBadgeType} - {badgeDescriptions[selectedBadgeType]}
                 </p>
               </div>
@@ -118,7 +118,7 @@ export function Verification() {
               >
                 {requestVerificationMutation.isPending ? "Requesting..." : "Request Verification"}
               </Button>
-              <p className="text-xs text-purple-300">
+              <p className="text-xs text-[#f1f1f1]">
                 Your request will be reviewed by our team. This may take a few days.
               </p>
             </div>
@@ -126,9 +126,9 @@ export function Verification() {
         )}
 
         {/* Verification Requirements */}
-        <Card className="mt-8 p-6 bg-slate-800 border-purple-500">
+        <Card className="mt-8 p-6 bg-[#272727] border-[#3f3f3f]">
           <h2 className="text-2xl font-bold text-white mb-4">Verification Requirements</h2>
-          <div className="space-y-3 text-purple-200">
+          <div className="space-y-3 text-[#f1f1f1]">
             <div>
               <h3 className="font-bold text-white mb-1">For All Badges:</h3>
               <ul className="list-disc list-inside text-sm space-y-1">

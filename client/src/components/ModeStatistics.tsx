@@ -46,7 +46,7 @@ export const ModeStatistics: React.FC<ModeStatisticsProps> = ({
         {/* Followers */}
         <Card className="p-4 text-center hover:shadow-lg transition-shadow">
           <div className="flex justify-center mb-2">
-            <Users className="w-6 h-6 text-purple-500" />
+            <Users className="w-6 h-6 text-[#3ea6ff]" />
           </div>
           <div className="text-2xl font-bold text-gray-900">{stats.followers}</div>
           <div className="text-sm text-gray-600">Followers</div>
@@ -64,7 +64,7 @@ export const ModeStatistics: React.FC<ModeStatisticsProps> = ({
         {/* Posts */}
         <Card className="p-4 text-center hover:shadow-lg transition-shadow">
           <div className="flex justify-center mb-2">
-            <Video className="w-6 h-6 text-pink-500" />
+            <Video className="w-6 h-6 text-[#3ea6ff]" />
           </div>
           <div className="text-2xl font-bold text-gray-900">{stats.totalPosts}</div>
           <div className="text-sm text-gray-600">Posts</div>

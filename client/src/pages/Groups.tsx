@@ -47,19 +47,19 @@ export function Groups() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 p-4">
+    <div className="min-h-screen bg-gradient-to-br from-[#0f0f0f] via-[#0f0f0f] to-[#0f0f0f] p-4">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="mb-8">
           <h1 className="text-4xl font-bold text-white mb-2">Groups</h1>
-          <p className="text-purple-200">Join communities and connect with people</p>
+          <p className="text-[#f1f1f1]">Join communities and connect with people</p>
         </div>
 
         {/* Create Group Button */}
         {user && (
           <Button
             onClick={() => setShowCreateForm(!showCreateForm)}
-            className="mb-6 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700"
+            className="mb-6 bg-gradient-to-r from-[#0866ff] to-[#0866ff] hover:from-[#0866ff] hover:to-[#0866ff]"
           >
             {showCreateForm ? "Cancel" : "Create Group"}
           </Button>
@@ -67,25 +67,25 @@ export function Groups() {
 
         {/* Create Group Form */}
         {showCreateForm && (
-          <Card className="mb-8 p-6 bg-slate-800 border-purple-500">
+          <Card className="mb-8 p-6 bg-[#272727] border-[#3f3f3f]">
             <form onSubmit={handleCreateGroup} className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-purple-200 mb-2">Group Name</label>
+                <label className="block text-sm font-medium text-[#f1f1f1] mb-2">Group Name</label>
                 <Input
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   placeholder="Enter group name"
-                  className="bg-slate-700 border-purple-500 text-white"
+                  className="bg-[#272727] border-[#3f3f3f] text-white"
                   required
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-purple-200 mb-2">Description</label>
+                <label className="block text-sm font-medium text-[#f1f1f1] mb-2">Description</label>
                 <textarea
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                   placeholder="Enter group description"
-                  className="w-full bg-slate-700 border border-purple-500 text-white rounded p-2"
+                  className="w-full bg-[#272727] border border-[#3f3f3f] text-white rounded p-2"
                   rows={3}
                 />
               </div>
@@ -96,11 +96,11 @@ export function Groups() {
                   onChange={(e) => setFormData({ ...formData, isPrivate: e.target.checked })}
                   className="mr-2"
                 />
-                <label className="text-purple-200">Private Group</label>
+                <label className="text-[#f1f1f1]">Private Group</label>
               </div>
               <Button
                 type="submit"
-                className="w-full bg-gradient-to-r from-purple-600 to-pink-600"
+                className="w-full bg-gradient-to-r from-[#0866ff] to-[#0866ff]"
                 disabled={createGroupMutation.isPending}
               >
                 {createGroupMutation.isPending ? "Creating..." : "Create Group"}
@@ -115,7 +115,7 @@ export function Groups() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search groups..."
-            className="bg-slate-800 border-purple-500 text-white"
+            className="bg-[#272727] border-[#3f3f3f] text-white"
           />
         </div>
 
@@ -124,19 +124,19 @@ export function Groups() {
           <div className="mb-12">
             <h2 className="text-2xl font-bold text-white mb-4">Your Groups</h2>
             {loadingGroups ? (
-              <p className="text-purple-200">Loading groups...</p>
+              <p className="text-[#f1f1f1]">Loading groups...</p>
             ) : userGroups && userGroups.length > 0 ? (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {userGroups.map((group) => (
                   <Card
                     key={group.id}
-                    className="p-4 bg-slate-800 border-purple-500 hover:border-pink-500 transition-colors cursor-pointer"
+                    className="p-4 bg-[#272727] border-[#3f3f3f] hover:border-[#3f3f3f] transition-colors cursor-pointer"
                   >
                     <h3 className="text-lg font-bold text-white mb-2">{group.name}</h3>
-                    <p className="text-purple-200 text-sm mb-3">{group.description}</p>
+                    <p className="text-[#f1f1f1] text-sm mb-3">{group.description}</p>
                     <div className="flex justify-between items-center">
-                      <span className="text-xs text-purple-300">{group.memberCount} members</span>
-                      <span className="text-xs px-2 py-1 bg-purple-600 text-white rounded">
+                      <span className="text-xs text-[#f1f1f1]">{group.memberCount} members</span>
+                      <span className="text-xs px-2 py-1 bg-[#0866ff] text-white rounded">
                         {group.isPrivate ? "Private" : "Public"}
                       </span>
                     </div>
@@ -144,7 +144,7 @@ export function Groups() {
                 ))}
               </div>
             ) : (
-              <p className="text-purple-200">You haven't joined any groups yet</p>
+              <p className="text-[#f1f1f1]">You haven't joined any groups yet</p>
             )}
           </div>
         )}
@@ -157,16 +157,16 @@ export function Groups() {
               {searchResults.map((group) => (
                 <Card
                   key={group.id}
-                  className="p-4 bg-slate-800 border-purple-500 hover:border-pink-500 transition-colors"
+                  className="p-4 bg-[#272727] border-[#3f3f3f] hover:border-[#3f3f3f] transition-colors"
                 >
                   <h3 className="text-lg font-bold text-white mb-2">{group.name}</h3>
-                  <p className="text-purple-200 text-sm mb-3">{group.description}</p>
+                  <p className="text-[#f1f1f1] text-sm mb-3">{group.description}</p>
                   <div className="flex justify-between items-center">
-                    <span className="text-xs text-purple-300">{group.memberCount} members</span>
+                    <span className="text-xs text-[#f1f1f1]">{group.memberCount} members</span>
                     <Button
                       onClick={() => handleJoinGroup(group.id)}
                       size="sm"
-                      className="bg-gradient-to-r from-purple-600 to-pink-600"
+                      className="bg-gradient-to-r from-[#0866ff] to-[#0866ff]"
                       disabled={joinGroupMutation.isPending}
                     >
                       Join

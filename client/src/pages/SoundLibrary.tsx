@@ -46,18 +46,18 @@ export function SoundLibrary() {
   const isLoading = searchQuery ? loadingSearch : selectedArtist ? loadingArtist : loadingTrending;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 p-4">
+    <div className="min-h-screen bg-gradient-to-br from-[#0f0f0f] via-[#0f0f0f] to-[#0f0f0f] p-4">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="mb-8">
           <h1 className="text-4xl font-bold text-white mb-2">Sound Library</h1>
-          <p className="text-purple-200">Discover trending sounds and music</p>
+          <p className="text-[#f1f1f1]">Discover trending sounds and music</p>
         </div>
 
         {/* Search and Filter */}
         <div className="mb-8 space-y-4">
           <div>
-            <label className="block text-sm font-medium text-purple-200 mb-2">Search Sounds</label>
+            <label className="block text-sm font-medium text-[#f1f1f1] mb-2">Search Sounds</label>
             <Input
               value={searchQuery}
               onChange={(e) => {
@@ -65,11 +65,11 @@ export function SoundLibrary() {
                 setSelectedArtist("");
               }}
               placeholder="Search by title..."
-              className="bg-slate-700 border-purple-500 text-white"
+              className="bg-[#272727] border-[#3f3f3f] text-white"
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-purple-200 mb-2">Filter by Artist</label>
+            <label className="block text-sm font-medium text-[#f1f1f1] mb-2">Filter by Artist</label>
             <Input
               value={selectedArtist}
               onChange={(e) => {
@@ -77,7 +77,7 @@ export function SoundLibrary() {
                 setSearchQuery("");
               }}
               placeholder="Search by artist..."
-              className="bg-slate-700 border-purple-500 text-white"
+              className="bg-[#272727] border-[#3f3f3f] text-white"
             />
           </div>
         </div>
@@ -88,17 +88,17 @@ export function SoundLibrary() {
             {searchQuery ? "Search Results" : selectedArtist ? "Artist Sounds" : "Trending Sounds"}
           </h2>
           {isLoading ? (
-            <p className="text-purple-200">Loading sounds...</p>
+            <p className="text-[#f1f1f1]">Loading sounds...</p>
           ) : displaySounds && displaySounds.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {displaySounds.map((sound: any) => (
-                <Card key={sound.id} className="p-4 bg-slate-800 border-purple-500 hover:border-pink-500 transition-colors">
+                <Card key={sound.id} className="p-4 bg-[#272727] border-[#3f3f3f] hover:border-[#3f3f3f] transition-colors">
                   <div className="mb-3">
                     <h3 className="text-lg font-bold text-white truncate">{sound.title}</h3>
-                    <p className="text-purple-300 text-sm">{sound.artist || "Unknown Artist"}</p>
+                    <p className="text-[#f1f1f1] text-sm">{sound.artist || "Unknown Artist"}</p>
                   </div>
 
-                  <div className="space-y-2 text-sm text-purple-200 mb-4">
+                  <div className="space-y-2 text-sm text-[#f1f1f1] mb-4">
                     <p>⏱️ {sound.duration ? Math.floor(sound.duration / 60) : 0}:{String((sound.duration || 0) % 60).padStart(2, "0")}</p>
                     <p>👁️ {sound.uses} uses</p>
                     <p>❤️ {sound.likes} likes</p>
@@ -106,7 +106,7 @@ export function SoundLibrary() {
 
                   <Button
                     onClick={() => handlePlaySound(sound.id)}
-                    className="w-full bg-gradient-to-r from-purple-600 to-pink-600"
+                    className="w-full bg-gradient-to-r from-[#0866ff] to-[#0866ff]"
                     disabled={incrementUsesMutation.isPending}
                   >
                     🎵 Use Sound
@@ -115,14 +115,14 @@ export function SoundLibrary() {
               ))}
             </div>
           ) : (
-            <p className="text-purple-200">No sounds found</p>
+            <p className="text-[#f1f1f1]">No sounds found</p>
           )}
         </div>
 
         {/* Info */}
-        <Card className="mt-8 p-6 bg-slate-800 border-purple-500">
+        <Card className="mt-8 p-6 bg-[#272727] border-[#3f3f3f]">
           <h2 className="text-2xl font-bold text-white mb-4">About Sound Library</h2>
-          <div className="space-y-3 text-purple-200">
+          <div className="space-y-3 text-[#f1f1f1]">
             <p>
               <strong>Trending Sounds:</strong> Discover the most popular sounds being used on the platform.
             </p>

@@ -9,11 +9,11 @@ export default function SignUp() {
   const handleSignUp = () => setLocation("/login?returnTo=/verify");
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-gradient-to-br from-[#f2f2f2] via-[#f2f2f2] to-blue-50 flex items-center justify-center p-4">
       {/* Animated background elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-purple-200 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-pink-200 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000"></div>
+        <div className="absolute top-0 right-0 w-96 h-96 bg-[#e5e5e5] rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
+        <div className="absolute bottom-0 left-0 w-96 h-96 bg-[#e5e5e5] rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000"></div>
         <div className="absolute top-1/2 left-1/2 w-96 h-96 bg-blue-200 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-4000"></div>
       </div>
 
@@ -22,7 +22,7 @@ export default function SignUp() {
           {/* Left side - Benefits */}
           <div className="hidden md:flex flex-col justify-center space-y-8">
             <div>
-              <h1 className="text-5xl font-bold bg-gradient-to-r from-purple-600 via-pink-600 to-blue-600 bg-clip-text text-transparent mb-4">
+              <h1 className="text-5xl font-bold bg-gradient-to-r from-[#0866ff] via-[#0866ff] to-blue-600 bg-clip-text text-transparent mb-4">
                 Join TRILLIONER LINK
               </h1>
               <p className="text-xl text-gray-600">
@@ -33,7 +33,7 @@ export default function SignUp() {
             {/* Benefits cards */}
             <div className="space-y-4">
               <div className="flex items-center space-x-4 p-4 bg-white rounded-lg shadow-md hover:shadow-lg transition transform hover:scale-105">
-                <Users className="w-8 h-8 text-purple-500 flex-shrink-0" />
+                <Users className="w-8 h-8 text-[#3ea6ff] flex-shrink-0" />
                 <div>
                   <h3 className="font-semibold text-gray-900">Connect Globally</h3>
                   <p className="text-sm text-gray-600">Meet millions of creators worldwide</p>
@@ -41,7 +41,7 @@ export default function SignUp() {
               </div>
 
               <div className="flex items-center space-x-4 p-4 bg-white rounded-lg shadow-md hover:shadow-lg transition transform hover:scale-105">
-                <Sparkles className="w-8 h-8 text-pink-500 flex-shrink-0" />
+                <Sparkles className="w-8 h-8 text-[#3ea6ff] flex-shrink-0" />
                 <div>
                   <h3 className="font-semibold text-gray-900">Express Yourself</h3>
                   <p className="text-sm text-gray-600">Share your unique content and ideas</p>
@@ -76,7 +76,7 @@ export default function SignUp() {
             <div className="space-y-4">
               <Button
                 onClick={handleSignUp}
-                className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-semibold py-3 rounded-lg transition transform hover:scale-105"
+                className="w-full bg-gradient-to-r from-[#0866ff] to-[#0866ff] hover:from-[#0866ff] hover:to-[#0866ff] text-white font-semibold py-3 rounded-lg transition transform hover:scale-105"
               >
                 Sign Up with TRILLIONER LINK
               </Button>
@@ -117,7 +117,7 @@ export default function SignUp() {
                   <Button
                     variant="link"
                     onClick={handleSignUp}
-                    className="p-0 h-auto text-purple-600 font-semibold hover:text-purple-700 transition"
+                    className="p-0 h-auto text-[#3ea6ff] font-semibold hover:text-[#3ea6ff] transition"
                   >
                     Sign in
                   </Button>
@@ -127,11 +127,11 @@ export default function SignUp() {
               <div className="mt-6 text-center text-xs text-gray-500">
                 <p>
                   By signing up, you agree to our{" "}
-                  <a href="#" className="text-purple-600 hover:underline">
+                  <a href="#" className="text-[#3ea6ff] hover:underline">
                     Terms of Service
                   </a>{" "}
                   and{" "}
-                  <a href="#" className="text-purple-600 hover:underline">
+                  <a href="#" className="text-[#3ea6ff] hover:underline">
                     Privacy Policy
                   </a>
                 </p>

@@ -21,16 +21,16 @@ export default function ModeSelection() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-gradient-to-br from-[#f2f2f2] via-[#f2f2f2] to-blue-50 flex items-center justify-center p-4">
       {/* Background animations */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-purple-200 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-pink-200 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000"></div>
+        <div className="absolute top-0 right-0 w-96 h-96 bg-[#e5e5e5] rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
+        <div className="absolute bottom-0 left-0 w-96 h-96 bg-[#e5e5e5] rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000"></div>
       </div>
 
       <div className="relative z-10 w-full max-w-6xl">
         <div className="text-center mb-12">
-          <h1 className="text-5xl font-bold bg-gradient-to-r from-purple-600 via-pink-600 to-blue-600 bg-clip-text text-transparent mb-4">
+          <h1 className="text-5xl font-bold bg-gradient-to-r from-[#0866ff] via-[#0866ff] to-blue-600 bg-clip-text text-transparent mb-4">
             Choose Creator Mode
           </h1>
           <p className="text-xl text-gray-600">
@@ -64,7 +64,7 @@ export default function ModeSelection() {
                   <span className="text-gray-700">Channel analytics</span>
                 </div>
                 <div className="flex items-center space-x-3">
-                  <Zap className="w-5 h-5 text-purple-500 flex-shrink-0" />
+                  <Zap className="w-5 h-5 text-[#3ea6ff] flex-shrink-0" />
                   <span className="text-gray-700">Monetization options</span>
                 </div>
               </div>
@@ -92,11 +92,11 @@ export default function ModeSelection() {
 
               <div className="space-y-3 mb-8 text-left">
                 <div className="flex items-center space-x-3">
-                  <Share2 className="w-5 h-5 text-pink-500 flex-shrink-0" />
+                  <Share2 className="w-5 h-5 text-[#3ea6ff] flex-shrink-0" />
                   <span className="text-gray-700">Posts, stories & reels</span>
                 </div>
                 <div className="flex items-center space-x-3">
-                  <Users className="w-5 h-5 text-purple-500 flex-shrink-0" />
+                  <Users className="w-5 h-5 text-[#3ea6ff] flex-shrink-0" />
                   <span className="text-gray-700">Followers & friends</span>
                 </div>
                 <div className="flex items-center space-x-3">

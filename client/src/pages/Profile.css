@@ -228,7 +228,7 @@
 }
 
 .post-thumbnail:hover {
-  border-color: rgba(0, 212, 255, 0.3);
+  border-color: rgba(62,166,255, 0.3);
   transform: scale(1.02);
 }
 

@@ -27,7 +27,7 @@ export const WelcomeScreen: React.FC = () => {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-purple-50 to-blue-50">
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#f2f2f2] to-blue-50">
         <div className="animate-pulse">
           <div className="h-12 w-48 bg-gray-300 rounded-lg mb-4" />
           <div className="h-6 w-64 bg-gray-200 rounded-lg" />
@@ -37,12 +37,12 @@ export const WelcomeScreen: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-white to-blue-50 py-12 px-4">
+    <div className="min-h-screen bg-gradient-to-br from-[#f2f2f2] via-white to-blue-50 py-12 px-4">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="text-center mb-12">
           <div className="inline-block mb-4">
-            <div className="text-5xl font-bold bg-gradient-to-r from-purple-600 to-red-600 bg-clip-text text-transparent">
+            <div className="text-5xl font-bold bg-gradient-to-r from-[#0866ff] to-red-600 bg-clip-text text-transparent">
               TRILLIONER LINK
             </div>
           </div>
@@ -58,11 +58,11 @@ export const WelcomeScreen: React.FC = () => {
         <div className="mt-16 text-center text-gray-600 text-sm">
           <p>
             By choosing a mode, you agree to our{" "}
-            <a href="#" className="text-purple-600 hover:underline">
+            <a href="#" className="text-[#3ea6ff] hover:underline">
               Terms of Service
             </a>{" "}
             and{" "}
-            <a href="#" className="text-purple-600 hover:underline">
+            <a href="#" className="text-[#3ea6ff] hover:underline">
               Privacy Policy
             </a>
           </p>

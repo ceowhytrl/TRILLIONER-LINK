@@ -112,7 +112,7 @@ export function SocialLinking() {
       google: "bg-red-50 border-red-200",
       youtube: "bg-red-50 border-red-200",
       facebook: "bg-blue-50 border-blue-200",
-      instagram: "bg-pink-50 border-pink-200",
+      instagram: "bg-[#f2f2f2] border-[#3f3f3f]",
       tiktok: "bg-black/5 border-gray-200",
     };
     return colors[provider];
