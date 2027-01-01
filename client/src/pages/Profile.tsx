@@ -3,6 +3,7 @@ import { Heart, MessageCircle, Share2, Settings, Edit2, UserPlus, UserCheck, Shi
 import { ModeIndicator } from '@/components/ModeIndicator';
 import { DualModeButton } from '@/components/DualModeButton';
 import { ModeStatistics } from '@/components/ModeStatistics';
+import { LevelBadge } from '@/components/LevelBadge';
 import { trpc } from '@/lib/trpc';
 import { useLocation } from 'wouter';
 import './Profile.css';
@@ -33,6 +34,7 @@ export default function Profile() {
   const { data: profile } = trpc.profileEdit.getProfile.useQuery(undefined, { retry: false });
   const { data: livenessStatus } = trpc.humanVerification.getLivenessStatus.useQuery();
   const { data: kycStatus } = trpc.kyc.getKYCStatus.useQuery();
+  const { data: levelStats } = trpc.levels.getLevelStats.useQuery(undefined, { retry: false });
   const audiencePage = useMemo(() => ({ limit: 5, offset: 0 }), []);
   const { data: followersPreview } = trpc.dualMode.getFollowers.useQuery({ userId: profile?.id ?? 0, ...audiencePage }, { enabled: currentMode?.currentMode === "social" && !!profile?.id, retry: false });
   const { data: subscribersPreview } = trpc.dualMode.getSubscribers.useQuery({ creatorId: profile?.id ?? 0, ...audiencePage }, { enabled: currentMode?.currentMode === "creator" && !!profile?.id, retry: false });
@@ -68,9 +70,12 @@ export default function Profile() {
               <div className="flex items-center gap-3">
                 <h1>{user.name}</h1>
               </div>
-              <button type="button" aria-label="Open settings" className="settings-btn" onClick={() => setLocation("/settings")}>
-                <Settings size={20} />
-              </button>
+              <div className="flex items-center gap-2">
+                {levelStats && <button type="button" aria-label="Open level" onClick={() => setLocation("/level")}><LevelBadge level={levelStats.currentLevel} size="sm" /></button>}
+                <button type="button" aria-label="Open settings" className="settings-btn" onClick={() => setLocation("/settings")}>
+                  <Settings size={20} />
+                </button>
+              </div>
             </div>
             
             <div className="mb-2 flex flex-wrap items-center gap-2">
