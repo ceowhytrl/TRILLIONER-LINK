@@ -1,32 +1,60 @@
+/* Top-right controls, Facebook/YouTube style: a clean row of circular
+   icon buttons with no surrounding pill/bar. */
 .app-header {
   position: fixed;
   top: 0;
   right: 0;
   z-index: 999;
-  padding: 16px 24px;
+  padding: 12px 16px;
   display: flex;
   align-items: center;
-  gap: 12px;
 }
 
 .app-controls {
   display: flex;
   align-items: center;
-  gap: 12px;
-  background: rgba(26, 26, 46, 0.8);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(0, 212, 255, 0.2);
-  border-radius: 12px;
-  padding: 8px 12px;
+  gap: 8px;
+}
+
+.app-controls .theme-toggle,
+.app-controls .language-toggle {
+  height: 40px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(255, 255, 255, 0.08);
+  color: inherit;
+}
+
+.app-controls .theme-toggle {
+  width: 40px;
+}
+
+.app-controls .language-toggle {
+  padding: 0 14px;
+}
+
+.app-controls .theme-toggle:hover,
+.app-controls .language-toggle:hover {
+  background: rgba(255, 255, 255, 0.16);
+  transform: none;
+}
+
+.light .app-controls .theme-toggle,
+.light .app-controls .language-toggle {
+  background: rgba(15, 23, 42, 0.06);
+}
+
+.light .app-controls .theme-toggle:hover,
+.light .app-controls .language-toggle:hover {
+  background: rgba(15, 23, 42, 0.12);
 }
 
 @media (max-width: 768px) {
   .app-header {
-    padding: 12px 16px;
+    padding: 10px 12px;
   }
 
   .app-controls {
-    padding: 6px 8px;
-    gap: 8px;
+    gap: 6px;
   }
 }

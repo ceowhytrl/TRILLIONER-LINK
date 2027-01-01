@@ -33,21 +33,28 @@ export default function Home() {
     <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted">
       {/* Navigation */}
       <nav className="border-b border-muted bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-        <div className="container max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <Sparkles className="h-6 w-6 text-primary" />
-            <span className="text-xl font-bold">TRILLIONER LINK</span>
+        <div className="container max-w-6xl mx-auto px-4 pr-44 sm:pr-48 h-16 flex items-center justify-between gap-2">
+          <div className="flex min-w-0 items-center gap-2">
+            <Sparkles className="h-6 w-6 shrink-0 text-primary" />
+            <span className="truncate text-base font-bold sm:text-xl">TRILLIONER LINK</span>
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             {isAuthenticated && user ? (
               <>
-                <span className="text-sm text-muted-foreground">Welcome, {user.email}</span>
-                <Button variant="ghost" size="sm" onClick={() => setLocation("/family")}>
+                <Button variant="ghost" size="sm" className="hidden md:inline-flex" onClick={() => setLocation("/family")}>
                   Family Circles
                 </Button>
-                <Button variant="outline" size="sm" onClick={handleLogout}>
+                <Button variant="outline" size="sm" className="hidden md:inline-flex" onClick={handleLogout}>
                   Logout
                 </Button>
+                <button
+                  type="button"
+                  aria-label="Open profile"
+                  onClick={() => setLocation("/profile")}
+                  className="grid h-10 w-10 place-items-center rounded-full bg-primary text-sm font-bold text-primary-foreground"
+                >
+                  {(user.name || user.email || "T").trim().charAt(0).toUpperCase()}
+                </button>
               </>
             ) : (
               <>
