@@ -1,7 +1,7 @@
 export function getCameraPermissionMessage(error: unknown): string {
   const name = error instanceof DOMException ? error.name : "";
   if (name === "NotAllowedError" || name === "SecurityError") {
-    return "Camera access is blocked. Allow camera permission for TRILLIONER LINK, then try again.";
+    return "Camera access is blocked. In Chrome, open trillionerlink.vercel.app, tap the icon beside the address, choose Permissions, set Camera to Allow, then try again. You can also skip verification for now.";
   }
   if (name === "NotFoundError") {
     return "No camera was found. Connect a camera and try again.";

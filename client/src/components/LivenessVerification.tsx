@@ -27,6 +27,7 @@ export function LivenessVerification() {
   const [liveFeedback, setLiveFeedback] = useState("Center your face inside the guide.");
   const videoRef = useRef<HTMLVideoElement>(null);
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
+  const streamRef = useRef<MediaStream | null>(null);
   const chunksRef = useRef<BlobPart[]>([]);
   const previousFaceRef = useRef<FaceBounds | null>(null);
   const startChallengeMutation = trpc.humanVerification.startLivenessChallenge.useMutation();
@@ -43,36 +44,47 @@ export function LivenessVerification() {
       recorder.onstop = finalize;
       recorder.stop();
     } else if (afterStop && recordedVideo) afterStop(recordedVideo);
-    const stream = videoRef.current?.srcObject as MediaStream | null;
-    stream?.getTracks().forEach((track) => track.stop());
+    streamRef.current?.getTracks().forEach((track) => track.stop());
+    streamRef.current = null;
     if (videoRef.current) videoRef.current.srcObject = null;
     setCameraReady(false);
   };
 
-  const startCamera = async () => {
+  const startCamera = async (): Promise<boolean> => {
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } }, audio: false });
-      if (!videoRef.current) return;
-      videoRef.current.srcObject = stream;
+      streamRef.current = stream;
+      if (videoRef.current) videoRef.current.srcObject = stream;
       const recorder = new MediaRecorder(stream);
       mediaRecorderRef.current = recorder;
       chunksRef.current = [];
       recorder.ondataavailable = (event) => event.data.size > 0 && chunksRef.current.push(event.data);
       recorder.start();
       setCameraReady(true);
+      return true;
     } catch (cameraError) {
       setError(getCameraPermissionMessage(cameraError));
       setStep("failed");
+      return false;
     }
   };
 
   const handleStartChallenge = async () => {
     setLoading(true); setError(null);
+    // Request the camera first, directly from the tap: browsers only show
+    // the permission prompt for a fresh user gesture, so awaiting the
+    // challenge request first can silently block the prompt.
+    setStep("recording");
+    const cameraOk = await startCamera();
+    if (!cameraOk) { setLoading(false); return; }
     try {
       const result = await startChallengeMutation.mutateAsync();
-      setChallengeId(result.challengeId); setChallenges(result.challenges); setCurrentChallengeIndex(0); setStep("recording");
-      await startCamera();
-    } catch (err) { setError(err instanceof Error ? err.message : "Failed to start liveness challenge"); }
+      setChallengeId(result.challengeId); setChallenges(result.challenges); setCurrentChallengeIndex(0);
+    } catch (err) {
+      stopCamera();
+      setStep("failed");
+      setError(err instanceof Error ? err.message : "Failed to start liveness challenge");
+    }
     finally { setLoading(false); }
   };
 
@@ -107,6 +119,12 @@ export function LivenessVerification() {
     }
   };
   const handleRetry = () => { stopCamera(); setStep("instructions"); setChallengeId(null); setChallenges([]); setCurrentChallengeIndex(0); setRecordedVideo(null); setError(null); };
+  useEffect(() => {
+    if (step === "recording" && streamRef.current && videoRef.current && videoRef.current.srcObject !== streamRef.current) {
+      videoRef.current.srcObject = streamRef.current;
+    }
+  }, [step, cameraReady]);
+
   useEffect(() => {
     if (step !== "recording" || !cameraReady || !videoRef.current) return;
     let cancelled = false;
