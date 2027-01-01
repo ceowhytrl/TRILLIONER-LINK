@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { profilePath } from "@/lib/profileLink";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { useWebSocket } from "@/hooks/useWebSocket";
 import { Button } from "@/components/ui/button";
@@ -90,7 +91,7 @@ export default function Messages() {
               </div>
             ) : chats.map((chat) => (
               <div key={chat.id} className={`chat-item ${selectedChatId === chat.id ? "active" : ""}`} onClick={() => setSelectedChatId(chat.id)}>
-                <div className="chat-avatar overflow-hidden">{chat.avatar ? <img src={chat.avatar} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "50%" }} /> : chat.name.replace(/^@/, "").charAt(0).toUpperCase()}</div>
+                <button type="button" aria-label={`View ${chat.name} profile`} onClick={(e) => { e.stopPropagation(); setLocation(profilePath({ id: chat.otherId }, user?.id)); }} className="chat-avatar shrink-0 cursor-pointer overflow-hidden">{chat.avatar ? <img src={chat.avatar} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "50%" }} /> : chat.name.replace(/^@/, "").charAt(0).toUpperCase()}</button>
                 <div className="chat-info"><p className="chat-name">{chat.name}</p></div>
                 <div className="chat-meta"><p className="chat-time">{chat.timestamp}</p></div>
               </div>
@@ -103,11 +104,11 @@ export default function Messages() {
             <>
               <div className="chat-header">
                 <div className="chat-header-info">
-                  <div className="chat-avatar overflow-hidden">{selectedChat.avatar ? <img src={selectedChat.avatar} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "50%" }} /> : selectedChat.name.replace(/^@/, "").charAt(0).toUpperCase()}</div>
-                  <div>
+                  <button type="button" aria-label={`View ${selectedChat.name} profile`} onClick={() => setLocation(profilePath({ id: selectedChat.otherId }, user?.id))} className="chat-avatar shrink-0 cursor-pointer overflow-hidden">{selectedChat.avatar ? <img src={selectedChat.avatar} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "50%" }} /> : selectedChat.name.replace(/^@/, "").charAt(0).toUpperCase()}</button>
+                  <button type="button" onClick={() => setLocation(profilePath({ id: selectedChat.otherId }, user?.id))} className="cursor-pointer text-left">
                     <p className="chat-name">{selectedChat.name}</p>
                     <p className="chat-status">{isConnected ? "Active now" : "Reconnecting…"}</p>
-                  </div>
+                  </button>
                 </div>
               </div>
               <div className="messages-list">

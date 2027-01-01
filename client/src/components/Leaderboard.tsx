@@ -5,6 +5,9 @@ import { trpc } from "@/lib/trpc";
 import { LevelBadge } from "./LevelBadge";
 import { formatFollowers, getLevelEmoji } from "@/lib/levelUtils";
 import { Trophy, ChevronDown } from "lucide-react";
+import { Link } from "wouter";
+import { profilePath } from "@/lib/profileLink";
+import { useAuth } from "@/_core/hooks/useAuth";
 
 interface LeaderboardProps {
   limit?: number;
@@ -15,6 +18,7 @@ interface LeaderboardProps {
  * Displays top users ranked by level and followers
  */
 export const Leaderboard: React.FC<LeaderboardProps> = ({ limit = 20 }) => {
+  const { user: viewer } = useAuth();
   const [offset, setOffset] = useState(0);
   const { data: leaderboard, isLoading } = trpc.levels.getLeaderboard.useQuery({
     limit,
@@ -79,7 +83,7 @@ export const Leaderboard: React.FC<LeaderboardProps> = ({ limit = 20 }) => {
               </div>
 
               {/* User Info */}
-              <div className="flex min-w-0 flex-1 items-center gap-3">
+              <Link href={profilePath({ id: user.id, handle: user.userHandle }, viewer?.id)} aria-label={`View ${user.userName || "user"} profile`} className="flex min-w-0 flex-1 cursor-pointer items-center gap-3">
                 {user.userAvatar ? (
                   <img src={user.userAvatar} alt="" className="h-10 w-10 shrink-0 rounded-full object-cover" />
                 ) : (
@@ -99,7 +103,7 @@ export const Leaderboard: React.FC<LeaderboardProps> = ({ limit = 20 }) => {
                     {formatFollowers(user.totalFollowers)} followers
                   </div>
                 </div>
-              </div>
+              </Link>
 
               {/* Stats */}
               <div className="flex-shrink-0 text-right">

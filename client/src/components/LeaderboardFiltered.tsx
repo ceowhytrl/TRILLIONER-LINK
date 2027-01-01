@@ -6,6 +6,9 @@ import { LevelBadge } from "./LevelBadge";
 import { ModeIndicator } from "./ModeIndicator";
 import { formatFollowers, getLevelEmoji } from "@/lib/levelUtils";
 import { Trophy, ChevronDown, Filter } from "lucide-react";
+import { Link } from "wouter";
+import { profilePath } from "@/lib/profileLink";
+import { useAuth } from "@/_core/hooks/useAuth";
 
 interface LeaderboardFilteredProps {
   limit?: number;
@@ -18,6 +21,7 @@ type ModeFilter = "all" | "social" | "creator";
  * Displays top users ranked by level and followers with filtering options
  */
 export const LeaderboardFiltered: React.FC<LeaderboardFilteredProps> = ({ limit = 20 }) => {
+  const { user: viewer } = useAuth();
   const [offset, setOffset] = useState(0);
   const [modeFilter, setModeFilter] = useState<ModeFilter>("all");
   const [sortBy, setSortBy] = useState<"level" | "followers">("level");
@@ -169,7 +173,7 @@ export const LeaderboardFiltered: React.FC<LeaderboardFilteredProps> = ({ limit 
               </div>
 
               {/* User Info */}
-              <div className="flex min-w-0 flex-1 items-center gap-3">
+              <Link href={profilePath({ id: user.id, handle: user.userHandle }, viewer?.id)} aria-label={`View ${user.userName || "user"} profile`} className="flex min-w-0 flex-1 cursor-pointer items-center gap-3">
                 {user.userAvatar ? (
                   <img src={user.userAvatar} alt="" className="h-10 w-10 shrink-0 rounded-full object-cover" />
                 ) : (
@@ -189,7 +193,7 @@ export const LeaderboardFiltered: React.FC<LeaderboardFilteredProps> = ({ limit 
                     {formatFollowers(user.totalFollowers)} followers
                   </div>
                 </div>
-              </div>
+              </Link>
 
               {/* Stats */}
               <div className="flex-shrink-0 text-right">

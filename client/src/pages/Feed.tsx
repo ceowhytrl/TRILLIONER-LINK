@@ -9,9 +9,12 @@ import { appendListItem, removeListItem } from "@/lib/optimisticCache";
 import { ModerationAppealDialog } from "@/components/ModerationAppealDialog";
 import { Loader } from "lucide-react";
 import AdCard from "@/components/memberships/AdCard";
+import { profilePath } from "@/lib/profileLink";
 import "./Feed.css";
 
 function PostComments({ postId }: { postId: number }) {
+  const { user: viewer } = useAuth();
+  const [, setLocation] = useLocation();
   const utils = trpc.useUtils();
   const [text, setText] = useState("");
   const commentsQuery = trpc.comments.getPostComments.useQuery({ postId, limit: 50 }, { retry: false });
@@ -25,7 +28,7 @@ function PostComments({ postId }: { postId: number }) {
         : (commentsQuery.data ?? []).length === 0 ? <p style={{ opacity: 0.7 }}>No comments yet. Be the first!</p>
         : commentsQuery.data!.map((c) => (
           <div key={c.id} style={{ background: "rgba(127,127,127,0.12)", borderRadius: 10, padding: "8px 12px" }}>
-            <p style={{ margin: 0, fontWeight: 600, fontSize: 13 }}>{c.authorAvatar ? <img src={c.authorAvatar} alt="" style={{ width: 20, height: 20, borderRadius: "50%", verticalAlign: -4, marginRight: 6, objectFit: "cover" }} /> : <span style={{ display: "inline-grid", placeItems: "center", width: 20, height: 20, borderRadius: "50%", background: "#0866ff", color: "#fff", fontSize: 11, verticalAlign: -4, marginRight: 6 }}>{(c.authorName || "?").charAt(0).toUpperCase()}</span>}{c.authorName || (c.authorHandle ? `@${c.authorHandle}` : `User #${c.userId}`)}{c.authorHandle && c.authorName ? <span style={{ opacity: 0.6, fontWeight: 400 }}> @{c.authorHandle}</span> : null}{c.memberTierName ? <span title={`Channel member: ${c.memberTierName}`} style={{ marginLeft: 6, padding: "1px 7px", borderRadius: 999, background: "rgba(62,166,255,0.15)", color: "#3ea6ff", fontSize: 11, fontWeight: 700 }}>Member · {c.memberTierName}</span> : null}</p>
+            <p style={{ margin: 0, fontWeight: 600, fontSize: 13 }}><button type="button" aria-label="View commenter profile" onClick={() => setLocation(profilePath({ id: c.userId, handle: c.authorHandle }, viewer?.id))} style={{ cursor: "pointer", textAlign: "left", font: "inherit", color: "inherit" }}>{c.authorAvatar ? <img src={c.authorAvatar} alt="" style={{ width: 20, height: 20, borderRadius: "50%", verticalAlign: -4, marginRight: 6, objectFit: "cover" }} /> : <span style={{ display: "inline-grid", placeItems: "center", width: 20, height: 20, borderRadius: "50%", background: "#0866ff", color: "#fff", fontSize: 11, verticalAlign: -4, marginRight: 6 }}>{(c.authorName || "?").charAt(0).toUpperCase()}</span>}{c.authorName || (c.authorHandle ? `@${c.authorHandle}` : `User #${c.userId}`)}{c.authorHandle && c.authorName ? <span style={{ opacity: 0.6, fontWeight: 400 }}> @{c.authorHandle}</span> : null}{c.memberTierName ? <span title={`Channel member: ${c.memberTierName}`} style={{ marginLeft: 6, padding: "1px 7px", borderRadius: 999, background: "rgba(62,166,255,0.15)", color: "#3ea6ff", fontSize: 11, fontWeight: 700 }}>Member · {c.memberTierName}</span> : null}</button></p>
             <p style={{ margin: 0 }}>{c.content}</p>
             <p style={{ margin: 0, fontSize: 12, opacity: 0.6 }}>{new Date(c.createdAt).toLocaleString()}</p>
           </div>
@@ -265,7 +268,7 @@ export default function Feed() {
             <div className="post-card">
               {/* Post Header */}
               <div className="post-header">
-                <div className="post-author">
+                <button type="button" aria-label="View author profile" onClick={() => setLocation(profilePath({ id: post.userId, handle: post.authorHandle }, user?.id))} className="post-author cursor-pointer text-left">
                   <div className="author-avatar overflow-hidden">
                     {post.authorAvatar
                       ? <img src={post.authorAvatar} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "50%" }} />
@@ -277,7 +280,7 @@ export default function Feed() {
                       {new Date(post.createdAt).toLocaleDateString()}
                     </p>
                   </div>
-                </div>
+                </button>
                 <div style={{ position: "relative" }}>
                   <button className="post-menu" title="More options" aria-label="More options" onClick={() => setOpenMenuId(openMenuId === post.id ? null : post.id)}>⋯</button>
                   {openMenuId === post.id && (

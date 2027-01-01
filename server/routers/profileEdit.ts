@@ -28,21 +28,30 @@ async function getProfileMetrics(db: any, userId: number) {
   return { followers: Number(followers?.value ?? 0), following: Number(following?.value ?? 0), subscribers: Number(subscribers?.value ?? 0), videoUploads: Number(videoTotals?.uploads ?? 0), lifetimeViews: Number(videoTotals?.views ?? 0), videoLikes: Number(videoTotals?.likes ?? 0), videoComments: Number(videoTotals?.comments ?? 0), postCount: Number(postTotals?.value ?? 0) };
 }
 
+async function getPublicProfile(db: any, where: any, viewerId?: number) {
+  const [user] = await db.select({ id: users.id, name: users.name, handle: users.handle, profileImage: users.profileImage, coverImage: users.coverImage, bio: users.bio, accountMode: users.accountMode, activeProfileBadge: users.activeProfileBadge, activeProfileTheme: users.activeProfileTheme, linkedAccounts: users.linkedAccounts, createdAt: users.createdAt }).from(users).where(where).limit(1);
+  if (!user) return null;
+  const [metrics, viewerFollow, viewerSubscription] = await Promise.all([
+    getProfileMetrics(db, user.id),
+    viewerId && viewerId !== user.id ? db.select({ id: follows.id }).from(follows).where(sql`${follows.followerId} = ${viewerId} AND ${follows.followingId} = ${user.id}`).limit(1) : Promise.resolve([]),
+    viewerId && viewerId !== user.id ? db.select({ id: subscriptions.id }).from(subscriptions).where(sql`${subscriptions.subscriberId} = ${viewerId} AND ${subscriptions.creatorId} = ${user.id}`).limit(1) : Promise.resolve([]),
+  ]);
+  return { id: user.id, name: user.name, handle: user.handle, profileImage: user.profileImage, coverImage: user.coverImage, bio: user.bio, accountMode: user.accountMode, activeProfileBadge: user.activeProfileBadge, activeProfileTheme: user.activeProfileTheme, createdAt: user.createdAt, ...metrics, socialLinks: readPublicSocialLinks(user.linkedAccounts), customLinks: readPublicCustomLinks(user.linkedAccounts), isFollowing: viewerFollow.length > 0, isSubscribed: viewerSubscription.length > 0, isOwnProfile: Boolean(viewerId && viewerId === user.id) };
+}
+
 export const profileEditRouter = router({
   getByHandle: publicProcedure.input(z.object({ handle: z.string().trim().min(1).max(64) })).query(async ({ input, ctx }) => {
     const validation = validateHandle(input.handle);
     if (!validation.valid) return null;
     const db = await getDb();
     if (!db) throw new Error("Database not available");
-    const [user] = await db.select({ id: users.id, name: users.name, handle: users.handle, profileImage: users.profileImage, bio: users.bio, accountMode: users.accountMode, activeProfileBadge: users.activeProfileBadge, activeProfileTheme: users.activeProfileTheme, linkedAccounts: users.linkedAccounts, createdAt: users.createdAt }).from(users).where(eq(users.handleNormalized, validation.normalized)).limit(1);
-    if (!user) return null;
-    const viewerId = ctx.user?.id;
-    const [metrics, viewerFollow, viewerSubscription] = await Promise.all([
-      getProfileMetrics(db, user.id),
-      viewerId && viewerId !== user.id ? db.select({ id: follows.id }).from(follows).where(sql`${follows.followerId} = ${viewerId} AND ${follows.followingId} = ${user.id}`).limit(1) : Promise.resolve([]),
-      viewerId && viewerId !== user.id ? db.select({ id: subscriptions.id }).from(subscriptions).where(sql`${subscriptions.subscriberId} = ${viewerId} AND ${subscriptions.creatorId} = ${user.id}`).limit(1) : Promise.resolve([]),
-    ]);
-    return { id: user.id, name: user.name, handle: user.handle, profileImage: user.profileImage, bio: user.bio, accountMode: user.accountMode, activeProfileBadge: user.activeProfileBadge, activeProfileTheme: user.activeProfileTheme, createdAt: user.createdAt, ...metrics, socialLinks: readPublicSocialLinks(user.linkedAccounts), customLinks: readPublicCustomLinks(user.linkedAccounts), isFollowing: viewerFollow.length > 0, isSubscribed: viewerSubscription.length > 0 };
+    return getPublicProfile(db, eq(users.handleNormalized, validation.normalized), ctx.user?.id);
+  }),
+
+  getById: publicProcedure.input(z.object({ userId: z.number().int().positive() })).query(async ({ input, ctx }) => {
+    const db = await getDb();
+    if (!db) throw new Error("Database not available");
+    return getPublicProfile(db, eq(users.id, input.userId), ctx.user?.id);
   }),
 
   trackSocialLinkClick: publicProcedure.input(z.object({ handle: z.string().trim().min(1).max(64), provider: z.enum(socialProviders) })).mutation(async ({ input, ctx }: any) => {

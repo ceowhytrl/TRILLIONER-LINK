@@ -3,12 +3,15 @@ import { X, Plus } from 'lucide-react';
 import { useAuth } from "@/_core/hooks/useAuth";
 import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
+import { useLocation } from 'wouter';
+import { profilePath } from '@/lib/profileLink';
 import './Stories.css';
 
 type StoryRow = { id: number; userId: number; mediaUrl: string; mediaType: 'image' | 'video'; caption: string | null; views: number; createdAt: Date | string; authorName?: string | null; authorHandle?: string | null; authorAvatar?: string | null };
 
 export default function Stories() {
   const { user, isAuthenticated } = useAuth();
+  const [, setLocation] = useLocation();
   const utils = trpc.useUtils();
   const followingQuery = trpc.stories.getFollowingStories.useQuery(undefined, { enabled: isAuthenticated, retry: false });
   const ownQuery = trpc.stories.getUserStories.useQuery({ userId: user?.id ?? 0 }, { enabled: isAuthenticated && !!user?.id, retry: false });
@@ -71,7 +74,7 @@ export default function Stories() {
         <div className="story-viewer">
           <div className="story-progress-bar"><div className="story-progress-fill" style={{ width: `${storyProgress}%` }} /></div>
           <div className="story-header">
-            <div className="story-user-info">
+            <button type="button" aria-label="View story author profile" onClick={() => setLocation(profilePath({ id: selectedStory.userId, handle: selectedStory.authorHandle }, user?.id))} className="story-user-info cursor-pointer text-left">
               <span className="story-avatar overflow-hidden" style={{ borderRadius: "50%" }}>
                 {selectedStory.authorAvatar
                   ? <img src={selectedStory.authorAvatar} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "50%" }} />
@@ -81,7 +84,7 @@ export default function Stories() {
                 <p className="story-username">{storyName(selectedStory, "Your story")}</p>
                 <p className="story-time">{new Date(selectedStory.createdAt).toLocaleString()}</p>
               </div>
-            </div>
+            </button>
             <button className="story-close-btn" onClick={() => setSelectedStory(null)}><X size={24} /></button>
           </div>
           <div className="story-content">

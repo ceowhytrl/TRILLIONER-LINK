@@ -96,6 +96,7 @@ function Router() {
       <Route path={"/stories"} component={Stories} />
       <Route path={"/profile"} component={Profile} />
       <Route path="/@/:handle" component={HandleProfile} />
+      <Route path="/user/:id" component={HandleProfile} />
       <Route path="/invitations" component={Invitations} />
       <Route path="/profile-rewards" component={ProfileRewards} />
       <Route path="/level" component={Level} />
