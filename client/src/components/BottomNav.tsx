@@ -26,18 +26,18 @@ export default function BottomNav() {
       type="button"
       aria-label={label}
       onClick={() => go(path)}
-      className={`flex flex-1 flex-col items-center gap-0.5 py-2 text-[11px] font-medium ${
+      className={`flex flex-1 flex-col items-center gap-0.5 py-2.5 text-xs font-medium ${
         location === path ? "text-[#0866ff]" : "text-slate-500 dark:text-slate-300"
       }`}
     >
-      <Icon className="h-6 w-6" />
+      <Icon className="h-7 w-7" />
       {label}
     </button>
   );
 
   return (
     <>
-      <div className="h-20" aria-hidden="true" />
+      <div className="h-24" aria-hidden="true" />
       {sheetOpen && (
         <div className="fixed inset-0 z-[70] bg-black/50" onClick={() => setSheetOpen(false)}>
           <div
@@ -78,9 +78,9 @@ export default function BottomNav() {
               type="button"
               aria-label="Create"
               onClick={() => setSheetOpen(true)}
-              className="grid h-14 w-14 -translate-y-3 place-items-center rounded-full bg-[#0866ff] text-white shadow-lg shadow-blue-500/40 transition hover:bg-[#0756d6] active:scale-95"
+              className="grid h-16 w-16 -translate-y-4 place-items-center rounded-full bg-[#0866ff] text-white shadow-lg shadow-blue-500/40 transition hover:bg-[#0756d6] active:scale-95"
             >
-              <Plus className="h-8 w-8" />
+              <Plus className="h-9 w-9" />
             </button>
           </div>
           {item("/messages", "Messages", MessageCircle)}
@@ -88,11 +88,11 @@ export default function BottomNav() {
             type="button"
             aria-label="Profile"
             onClick={() => go("/profile")}
-            className={`flex flex-1 flex-col items-center gap-0.5 py-2 text-[11px] font-medium ${
+            className={`flex flex-1 flex-col items-center gap-0.5 py-2.5 text-xs font-medium ${
               location === "/profile" ? "text-[#0866ff]" : "text-slate-500 dark:text-slate-300"
             }`}
           >
-            <span className="grid h-6 w-6 place-items-center rounded-full bg-[#0866ff] text-[11px] font-bold text-white">
+            <span className="grid h-7 w-7 place-items-center rounded-full bg-[#0866ff] text-xs font-bold text-white">
               {(user.name || user.email || "T").trim().charAt(0).toUpperCase()}
             </span>
             Profile

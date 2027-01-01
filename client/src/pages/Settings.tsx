@@ -125,7 +125,7 @@ export default function Settings() {
             <p>{user?.email || "user@example.com"}</p>
           </div>
         </div>
-        <Button className="edit-profile-btn">Edit Profile</Button>
+        <Button className="edit-profile-btn" onClick={() => setLocation("/profile-edit")}>Edit Profile</Button>
       </div>
 
       {/* Tab Navigation */}
