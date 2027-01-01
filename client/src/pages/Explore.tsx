@@ -9,7 +9,7 @@ import "./Explore.css";
 export default function Explore() {
   const { isAuthenticated } = useAuth();
   const [, setLocation] = useLocation();
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchQuery, setSearchQuery] = useState(() => typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("q") ?? "" : "");
   const [activeTab, setActiveTab] = useState<"trending" | "suggested" | "categories">("trending");
   const [searchType, setSearchType] = useState<"all" | "users" | "posts" | "videos" | "hashtags">("all");
 

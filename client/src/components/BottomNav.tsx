@@ -52,7 +52,7 @@ export default function BottomNav() {
             </div>
             {[
               { label: "Upload video", detail: "Publish a video or short", path: "/creator-dashboard", Icon: Upload },
-              { label: "Create post", detail: "Share text and photos", path: "/feed", Icon: FileText },
+              { label: "Create post", detail: "Share text and photos", path: "/feed?create=1", Icon: FileText },
               { label: "Add story", detail: "Share a moment for 24 hours", path: "/stories", Icon: Sparkles },
               { label: "Go live", detail: "Start a live stream", path: "/live", Icon: Radio },
             ].map(({ label, detail, path, Icon }) => (

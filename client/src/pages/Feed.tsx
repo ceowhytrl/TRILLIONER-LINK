@@ -151,10 +151,21 @@ export default function Feed() {
   };
 
   const posts = feedData?.posts || [];
+  const [searchText, setSearchText] = useState("");
+  const showComposer = typeof window !== "undefined" && new URLSearchParams(window.location.search).get("create") === "1";
 
   return (
     <div className="feed-container">
-      {/* Create Post Section */}
+      {/* YouTube-style search bar */}
+      <header className="sticky top-0 z-20 -mx-4 mb-4 flex items-center gap-3 bg-background/95 px-4 py-3 backdrop-blur">
+        <span className="shrink-0 text-lg font-extrabold tracking-tight">TRILLIONER<span className="text-[#0866ff]"> LINK</span></span>
+        <form className="flex min-w-0 flex-1" onSubmit={(e) => { e.preventDefault(); if (searchText.trim()) setLocation(`/explore?q=${encodeURIComponent(searchText.trim())}`); }}>
+          <input value={searchText} onChange={(e) => setSearchText(e.target.value)} placeholder="Search" aria-label="Search" className="min-w-0 flex-1 rounded-l-full border border-border bg-card px-4 py-2.5 outline-none focus:border-[#0866ff]" />
+          <button type="submit" aria-label="Search" className="shrink-0 rounded-r-full border border-l-0 border-border bg-muted px-5 text-lg">⌕</button>
+        </form>
+      </header>
+      {/* Create Post Section (opened from + Create post) */}
+      {showComposer && (
       <div className="create-post-section">
         <form onSubmit={handleCreatePost} className="create-post-form">
           <div className="flex items-center gap-3">
@@ -190,6 +201,7 @@ export default function Feed() {
           </div>
         </form>
       </div>
+      )}
 
       {/* Posts Feed */}
       <div className="posts-feed">
